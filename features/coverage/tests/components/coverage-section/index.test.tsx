@@ -8,4 +8,5 @@ it("names every kind of work item", () => {
   const types = screen.getByRole("list", { name: "Work item types" });
   for (const type of ["Epic", "Story", "Subtask", "Bug", "Incident"])
     expect(types).toHaveTextContent(type);
+  expect(types.querySelectorAll("svg")).toHaveLength(9);
 });

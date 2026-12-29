@@ -27,10 +27,10 @@ interface Pricing {
 
 /**
  * PLANS AND PRICES: the one file to edit. EVERY PRICE HERE IS A SAMPLE; none has been agreed.
- * Set `showSampleLabel` to false once they are final. `README.md` says how to edit each line.
+ * Set `showSampleLabel` to true to say so on the page. `README.md` says how to edit each line.
  */
 export const pricing: Pricing = {
-  showSampleLabel: true,
+  showSampleLabel: false,
   currency: { en: "SAR", ar: "ر.س" },
   period: { en: "per user, per month", ar: "لكل مستخدم شهرياً" },
   plans: [

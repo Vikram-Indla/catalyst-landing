@@ -5,10 +5,45 @@
 }
 
 .item {
+  display: inline-flex;
+  gap: var(--c1-space-075);
+  align-items: center;
   padding: var(--c1-space-050) var(--c1-space-150);
   font-size: var(--c1-font-body-medium-size);
   font-weight: var(--c1-font-weight-medium);
   background: var(--c1-elevation-surface);
   border: var(--c1-border-width-default) solid var(--c1-color-border);
   border-radius: var(--c1-radius-full);
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.icon[data-tone="purple"] {
+  color: var(--c1-color-icon-accent-purple);
+}
+
+.icon[data-tone="teal"] {
+  color: var(--c1-color-icon-accent-teal);
+}
+
+.icon[data-tone="green"] {
+  color: var(--c1-color-icon-accent-green);
+}
+
+.icon[data-tone="blue"] {
+  color: var(--c1-color-icon-accent-blue);
+}
+
+.icon[data-tone="red"] {
+  color: var(--c1-color-icon-accent-red);
+}
+
+.icon[data-tone="orange"] {
+  color: var(--c1-color-icon-accent-orange);
+}
+
+.icon[data-tone="yellow"] {
+  color: var(--c1-color-icon-accent-yellow);
 }

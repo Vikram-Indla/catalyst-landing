@@ -10,7 +10,7 @@ interface OpeningFrameProps {
   readonly children: ReactNode;
 }
 
-/** The first screen: the headline, what goes with it, and the product below, with the line that leads into the story. */
+/** The first screen: the headline, what goes with it, and the product below. */
 export function OpeningFrame({ id, labelledBy, title, aside, children }: OpeningFrameProps) {
   return (
     <section id={id} className={styles.root} aria-labelledby={labelledBy}>
@@ -19,7 +19,6 @@ export function OpeningFrame({ id, labelledBy, title, aside, children }: Opening
         {aside}
       </div>
       <div className={styles.show}>{children}</div>
-      <span className={styles.line} aria-hidden="true" />
     </section>
   );
 }

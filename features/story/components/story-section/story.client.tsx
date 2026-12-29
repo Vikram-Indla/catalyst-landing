@@ -34,7 +34,8 @@ export function Story({ label, words, isRtl }: StoryProps) {
       label={label}
       modules={story.modules}
       steps={story.steps.map(({ title, body }, index) => ({
-        module: story.modules[nth(steps, index).module] ?? story.result,
+        module:
+          index === 0 ? story.before : (story.modules[nth(steps, index).module] ?? story.result),
         title,
         body,
       }))}

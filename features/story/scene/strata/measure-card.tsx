@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { Group } from "three";
+import type { Group, Mesh } from "three";
 
 import { nth } from "@/shared/functions/list/list";
 
@@ -27,11 +27,14 @@ interface MeasureCardProps {
   readonly n: number;
 }
 
+const isKnownAt = (n: number, t: number) => placedAt(n, t) > 0.85;
+
 interface TrendProps {
+  readonly n: number;
   readonly measure: Measure;
 }
 
-function Trend({ measure: { trend, health } }: TrendProps) {
+function Trend({ n, measure: { trend, health } }: TrendProps) {
   const { lead } = useSetting();
   const line = useMemo(() => {
     const height = through(trend);
@@ -40,12 +43,41 @@ function Trend({ measure: { trend, health } }: TrendProps) {
       y: (k) => (height(k) - 5) * 0.052,
     });
   }, [trend, lead]);
+  const mesh = useAct<Mesh>((item, t) => {
+    item.material = flat(isKnownAt(n, t) ? looks[health].line : "mute");
+  });
   return (
     <mesh
+      ref={mesh}
       geometry={line.geometry}
-      material={flat(looks[health].line)}
+      material={flat("mute")}
       position={[0, -0.24, 0.056]}
     />
+  );
+}
+
+function Origin({ n }: MeasureCardProps) {
+  const { lead, start, words } = useSetting();
+  const { file } = nth(words.story.scene.measures, n);
+  const names = [file, nth(words.opening.screen.areas, n)];
+  const both = useAct<Group>((group, t) => {
+    group.children.forEach((child, index) => {
+      child.visible = (index === 1) === isKnownAt(n, t);
+    });
+  });
+  return (
+    <group ref={both}>
+      {names.map((text) => (
+        <Label
+          key={text}
+          text={text}
+          size={0.076}
+          ink="soft"
+          align={start}
+          at={[-lead * 0.9, 0.47, 0.056]}
+        />
+      ))}
+    </group>
   );
 }
 
@@ -98,31 +130,22 @@ export function MeasureCard({ n }: MeasureCardProps) {
       loose * lead * (measure.mess.tilt + Math.sin(n + t * 1.8) * 0.1),
     );
   });
-  const area = useAct<Group>((group, t) => {
-    group.visible = placedAt(n, t) > 0.85;
-  });
   return (
     <group ref={card}>
       <Slab size={[2.06, 1.3, 0.1]} round={0.14} />
-      <group ref={area} visible={false}>
-        <Label
-          text={nth(words.opening.screen.areas, n)}
-          size={0.076}
-          ink="soft"
-          align={start}
-          at={[-lead * 0.9, 0.47, 0.056]}
-        />
-      </group>
+      <Origin n={n} />
       <Label text={name} size={0.1} weight={600} align={start} at={[-lead * 0.9, 0.27, 0.056]} />
       <Label text={value} size={0.2} weight={650} align={start} at={[-lead * 0.9, -0.05, 0.056]} />
       <Chip
         states={[
+          { text: words.story.scene.status.unknown, tone: "idle" },
           { text: words.story.scene.status[measure.health], tone: looks[measure.health].chip },
         ]}
+        now={(t) => (isKnownAt(n, t) ? 1 : 0)}
         align={start}
         at={[-lead * 0.88, -0.42, 0.06]}
       />
-      <Trend measure={measure} />
+      <Trend n={n} measure={measure} />
     </group>
   );
 }

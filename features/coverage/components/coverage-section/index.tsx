@@ -12,13 +12,17 @@ import {
 } from "@catalyst/design-system";
 import { useMessages } from "next-intl";
 
+import { nth } from "@/shared/functions/list/list";
 import { sections } from "@/shared/functions/site/site";
+
+import { workTypes } from "../../logic/work-types";
 
 const titleId = "more-title";
 
 /** What the modules share: the kinds of work item, planning and people, and administration. */
 export function CoverageSection() {
   const { coverage } = useMessages();
+  const types = coverage.types.map((name, index) => ({ name, ...nth(workTypes, index) }));
   return (
     <Section id={sections.more} labelledBy={titleId}>
       <SectionHeading id={titleId} title={coverage.title} lede={coverage.body} />
@@ -35,7 +39,7 @@ export function CoverageSection() {
                 <Text tone="subtle">{coverage.typesBody}</Text>
               </Stack>
             }
-            end={<TagList label={coverage.typesLabel} items={coverage.types} />}
+            end={<TagList label={coverage.typesLabel} items={types} />}
           />
         </Card>
         <Grid

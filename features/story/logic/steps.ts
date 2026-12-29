@@ -14,7 +14,7 @@ export const pieceCount = 6;
  */
 export const steps = [
   { at: 0, module: 0, rest: 0.5 },
-  { at: 0.95, module: 0, rest: 1.7 },
+  { at: 1.2, module: 0, rest: 1.6 },
   { at: 1.95, module: 1, rest: 2.36 },
   { at: 2.42, module: 1, rest: 2.8 },
   { at: 2.98, module: 2, rest: 3.6 },

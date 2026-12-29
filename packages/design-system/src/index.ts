@@ -35,6 +35,7 @@ export { Stack } from "./base/stack";
 export { StageFrame } from "./base/stage-frame";
 export { StoryFrame } from "./base/story-frame";
 export { TagList } from "./base/tag-list";
+export type { Tag } from "./base/tag-list/tag";
 export { Text } from "./base/text";
 export { TextField } from "./base/text-field";
 export { TextLink } from "./base/text-link";

@@ -25,7 +25,7 @@ The browser tests (`npm run test:e2e`), `npm run shots` and `npm run smooth` use
 | Where a request for access goes | `features/request-access/logic/adapter.ts` |
 | When things happen in the story | `features/story/logic/` (`steps.ts` first) |
 
-To edit a price, change `amount` in `plans.ts`. To hide the "Sample prices" label, set `showSampleLabel` to `false`.
+To edit a price, change `amount` in `plans.ts`. The "Sample prices" label is off; set `showSampleLabel` to `true` to show it.
 
 ## Before going live
 

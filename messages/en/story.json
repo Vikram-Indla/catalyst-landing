@@ -10,19 +10,20 @@
     "Tasks",
     "Folio"
   ],
+  "before": "Before Catalyst",
   "result": "The result",
   "steps": [
     {
       "title": "Strategy, spread over nine files.",
-      "body": "Goals, projects, savings, scores, decisions. Which ones are slipping?"
+      "body": "Goals in slides, savings in a spreadsheet, decisions in a document. Which ones are slipping? Nobody can say."
     },
     {
-      "title": "Now it is one page.",
+      "title": "With Catalyst, it is one page.",
       "body": "STRATA gives each its place, from the first goal to the board pack. It is an idea of our own: the strategy and the work behind it, together."
     },
     {
       "title": "Eight ideas to fix the worst one.",
-      "body": "Usually, the loudest wins."
+      "body": "In a meeting, the loudest one wins."
     },
     {
       "title": "Here, the useful ones win.",
@@ -54,7 +55,7 @@
     },
     {
       "title": "Nine minutes in production. A warning.",
-      "body": "Payments are slowing down."
+      "body": "Payments are slowing down. One incident is open, with an owner and a clock."
     },
     {
       "title": "Fixed before most people noticed.",
@@ -62,7 +63,7 @@
     },
     {
       "title": "The fix leaves twenty small jobs.",
-      "body": "Nine of them landed on one person."
+      "body": "Handed out by message, nine of them land on one person."
     },
     {
       "title": "By lunch, everyone has five.",
@@ -93,44 +94,54 @@
       "fail": "Failed",
       "wait": "Waiting",
       "yes": "Approved",
-      "live": "Live"
+      "live": "Live",
+      "unknown": "No status"
     },
     "measures": [
       {
         "name": "Permit approval",
-        "value": "30 days"
+        "value": "30 days",
+        "file": "permits-final-v3.xlsx"
       },
       {
         "name": "Digital services",
-        "value": "64%"
+        "value": "64%",
+        "file": "projects.pptx"
       },
       {
         "name": "Savings to date",
-        "value": "42%"
+        "value": "42%",
+        "file": "savings-old.xlsx"
       },
       {
         "name": "Overall score",
-        "value": "71"
+        "value": "71",
+        "file": "scorecard-q2.pdf"
       },
       {
         "name": "Values not entered",
-        "value": "6"
+        "value": "6",
+        "file": "kpi-values.xlsx"
       },
       {
         "name": "Decisions still open",
-        "value": "4"
+        "value": "4",
+        "file": "decisions.docx"
       },
       {
         "name": "Jira items matched",
-        "value": "98%"
+        "value": "98%",
+        "file": "jira-export.csv"
       },
       {
         "name": "Board pack sections",
-        "value": "5 of 8"
+        "value": "5 of 8",
+        "file": "board-pack-v7.pptx"
       },
       {
         "name": "Set-up changes",
-        "value": "2"
+        "value": "2",
+        "file": "changes.docx"
       }
     ],
     "waiting": [

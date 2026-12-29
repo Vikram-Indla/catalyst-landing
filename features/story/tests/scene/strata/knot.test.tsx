@@ -1,19 +1,13 @@
 import { Knot } from "@/features/story/scene/strata/knot";
-import { range } from "@/shared/functions/list/list";
 
-import { meshesOf, play, shownIn } from "../play";
+import { play, shownIn } from "../play";
 
-it("pulls straight as the cards find their places", async () => {
+it("ties the files up before Catalyst and is gone after", async () => {
   const { root, at } = await play(<Knot />);
-  const spread = () => {
-    const points = meshesOf(root)[0]?.geometry.getAttribute("position");
-    const across = range(points?.count ?? 0).map((index) => points?.getX(index) ?? 0);
-    return Math.max(...across) - Math.min(...across);
-  };
   await at(0.5);
-  expect(spread()).toBeGreaterThan(4);
+  expect(shownIn(root)).toBe(1);
   await at(1.5);
-  expect(spread()).toBeLessThan(0.1);
+  expect(shownIn(root)).toBe(0);
 });
 
 it("stays away on a phone, where it would cross the words", async () => {
