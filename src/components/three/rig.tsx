@@ -30,7 +30,7 @@ export function Rig() {
     wantAt.set(shot.px, shot.py, shot.pz);
     const { width, height } = state.size;
     const aspect = width / height;
-    const reach = story.narrow ? 1.12 : aspect < 1.5 ? 1.5 : 1.3;
+    const reach = story.narrow ? 1.12 : aspect < 1.5 ? 1.4 : 1.12;
     wantAt.sub(wantLook).multiplyScalar(reach).add(wantLook);
     if (!story.reduced) {
       const e = state.clock.elapsedTime;

@@ -1,10 +1,11 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { ArcCurve, Color, CubicBezierCurve3, type Group, type Mesh, type MeshStandardMaterial, Vector3 } from "three";
+import { ArcCurve, CubicBezierCurve3, type Group, type Mesh, type MeshStandardMaterial, Vector3 } from "three";
 
-import { anim, lerp, litModule, part, smooth, STATION, story } from "@/story/story";
+import { anim, lerp, part, smooth, STATION, story } from "@/story/story";
 
-import { bar, mat, rbox, reveal, tone, tubeAlong, tubeThrough } from "../kit";
+import { Label } from "../label";
+import { bar, mat, rbox, reveal, tubeAlong, tubeThrough } from "../kit";
 import { Sheet } from "./sheet";
 
 const bend = (x: number) => -x * x * 0.05;
@@ -31,17 +32,14 @@ const WINDOW: readonly (readonly [number, number])[] = [
   [0.5, 0.64],
   [0.6, 0.76],
 ];
-const MEASURED = [0.82, 0.64, 0.9, 0.55, 0.76, 0.7];
-const SEGMENTS = 9;
-const quiet = new Color(tone.dim);
-const visited = new Color(0x803fa5);
-const lit = new Color(tone.violet);
+/** Each KPI as a share of its goal. Against the 85% target: green on or above it, amber within 15 points, red below. */
+const MEASURED = [0.88, 0.72, 0.93, 0.58, 0.86, 0.79];
 
 const HOMES = [ROOT, ...THEMES, ...OKRS, ...CARDS];
 /** The share of work on track, needing attention and critical, as the results dashboard shows it. */
 const SHARE = [0.68, 0.22, 0.1];
 const TONES = ["green", "amber", "red"] as const;
-const STATUS = ["green", "green", "amber", "green", "red", "green"] as const;
+const STATUS = ["green", "amber", "green", "red", "green", "amber"] as const;
 
 /** The mess before STRATA: the same every visit, different for every piece. */
 const strewn = (i: number) => {
@@ -62,14 +60,14 @@ const strewn = (i: number) => {
 /**
  * Beats 1 and 2, STRATA. It opens on the mess: goals, projects, measures and loose papers strewn about with nothing
  * joined up. Then every piece finds its place, the links draw from the goal down to measured results, the results land on a
- * dashboard that shows what is on track, at risk and critical, and a dial of nine segments around the base lights one module at a time.
+ * dashboard that shows what is on track, at risk and critical.
  */
 export function Tree() {
   const levels = useRef<(Group | null)[]>([]);
-  const dial = useRef<Group>(null);
   const whole = useRef<Group>(null);
   const papers = useRef<Group>(null);
   const board = useRef<Group>(null);
+  const values = useRef<Group>(null);
   const shares = useRef<(Mesh | null)[]>([]);
   const results = useRef<(Mesh | null)[]>([]);
 
@@ -97,24 +95,6 @@ export function Tree() {
       56,
     );
   }, []);
-  const arcs = useMemo(
-    () =>
-      Array.from({ length: SEGMENTS }, (_, i) => {
-        const step = (Math.PI * 2) / SEGMENTS;
-        const start = Math.PI * 0.5 + i * step + 0.05;
-        const curve = new ArcCurve(0, 0, 4.5, start, start + step - 0.1, false);
-        const geometry = tubeThrough(
-          curve.getPoints(16).map((p) => new Vector3(p.x, 0, -p.y)),
-          0.06,
-          24,
-        );
-        const material = mat.dim.clone() as MeshStandardMaterial;
-        const mid = start + step / 2 - 0.05;
-        return { geometry, material, x: Math.cos(mid) * 4.5, z: -Math.sin(mid) * 4.5, turn: mid };
-      }),
-    [],
-  );
-
   const status = useMemo(() => {
     const make = (colour: number) => {
       const material = mat.green.clone() as MeshStandardMaterial;
@@ -131,12 +111,8 @@ export function Tree() {
       status.red.dispose();
       links.forEach((link) => link.geometry.dispose());
       gauge.dispose();
-      arcs.forEach((arc) => {
-        arc.geometry.dispose();
-        arc.material.dispose();
-      });
     },
-    [links, gauge, arcs, status],
+    [links, gauge, status],
   );
 
   useFrame(() => {
@@ -158,10 +134,11 @@ export function Tree() {
     });
     const read = smooth(part(a, 0.8, 1));
     reveal(gauge, read * 0.74);
+    if (values.current) values.current.visible = read > 0.92;
     if (board.current) {
       const up = smooth(part(a, 0.5, 0.72));
-      board.current.scale.setScalar(Math.max(0.001, up));
-      board.current.position.y = -2.35 - (1 - up) * 0.6;
+      board.current.scale.setScalar(Math.max(0.001, up * 1.25));
+      board.current.position.y = -2.75 - (1 - up) * 0.6;
     }
     shares.current.forEach((mesh, i) => {
       if (!mesh) return;
@@ -182,18 +159,6 @@ export function Tree() {
       });
     }
 
-    const current = litModule(story.t);
-    const shown = smooth(part(anim(2), 0, 0.12));
-    if (dial.current) {
-      dial.current.visible = shown > 0.01;
-      dial.current.scale.setScalar(0.9 + shown * 0.1);
-    }
-    arcs.forEach(({ material }, i) => {
-      const target = i === current ? lit : current > i || (current === -1 && story.t > 3) ? visited : quiet;
-      material.color.lerp(target, 0.18);
-      material.emissive.copy(material.color);
-      material.emissiveIntensity = i === current ? 0.9 : 0.25;
-    });
   });
 
   return (
@@ -249,7 +214,8 @@ export function Tree() {
         {SHARE.map((_, i) => (
           <group key={i} position={[0, 0.48 - i * 0.48, 0.09]}>
             <mesh geometry={rbox(0.16, 0.16, 0.03, 0.05)} material={status[TONES[i]!]} position={[-2.86, 0, 0]} />
-            <mesh geometry={rbox(0.44, 0.05, 0.02, 0.01)} material={mat.paper} position={[-2.46, 0, 0]} />
+            <Label text={["onTrack", "atRisk", "critical"][i]!} size={0.095} at={[-2.72, 0.02, 0]} />
+            <Label text={`${Math.round(SHARE[i]! * 100)}%`} size={0.095} mono weight={650} align="end" at={[-0.56, 0.15, 0]} />
             <mesh geometry={rbox(1.5, 0.1, 0.015, 0.02)} material={mat.dim} position={[-1.3, 0, 0]} />
             <mesh
               ref={(m) => void (shares.current[i] = m)}
@@ -269,25 +235,24 @@ export function Tree() {
           />
         ))}
         <mesh geometry={rbox(2.5, 0.016, 0.02, 0.005)} material={mat.paper} position={[0.92, 0.27, 0.2]} />
+        <Label text="status" size={0.075} color="#a9abaf" at={[-2.95, 0.8, 0.09]} />
+        <Label text="kpiTitle" size={0.075} color="#a9abaf" at={[-0.36, 0.63, 0.1]} />
+        <Label text="target" size={0.07} color="#e6e7ea" align="end" at={[2.2, 0.63, 0.1]} />
+        <group ref={values}>
+          {LEAF_X.map((x, i) => (
+            <group key={i} position={[x * 0.42 + 0.92, 0, 0.15]}>
+              <Label text={`${Math.round(MEASURED[i]! * 100)}%`} size={0.075} mono weight={650} align="center" at={[0, -0.62 + MEASURED[i]! * 1.05 + 0.08, 0]} />
+              <Label text={`KPI ${i + 1}`} size={0.06} color="#96999e" align="center" at={[0, -0.69, 0.02]} />
+            </group>
+          ))}
+        </group>
         <group position={[2.72, -0.08, 0.1]}>
           <mesh geometry={gauge} material={mat.green} />
-          <mesh geometry={rbox(0.3, 0.1, 0.02, 0.02)} material={mat.paper} />
+          <Label text="74%" size={0.16} weight={650} align="center" at={[0, 0.02, 0]} />
+          <Label text="overall" size={0.065} color="#a9abaf" align="center" at={[0, -0.2, 0]} />
         </group>
       </group>
 
-      <group ref={dial} position={[0, -3.1, 0]}>
-        {arcs.map((arc, i) => (
-          <group key={i}>
-            <mesh geometry={arc.geometry} material={arc.material} />
-            <mesh
-              geometry={rbox(0.5, 0.05, 0.22, 0.02)}
-              material={arc.material}
-              position={[arc.x * 0.9, 0, arc.z * 0.9]}
-              rotation={[0, arc.turn + Math.PI / 2, 0]}
-            />
-          </group>
-        ))}
-      </group>
     </group>
   );
 }

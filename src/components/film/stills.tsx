@@ -156,16 +156,15 @@ function List({ ticks }: { readonly ticks: boolean }) {
 const DRAWINGS = [
   <Dashboard key="0" />,
   <Tree key="1" dial={false} />,
-  <Tree key="2" dial />,
-  <Board key="3" />,
-  <Roadmap key="4" />,
-  <Approval key="5" />,
-  <Grid key="6" />,
-  <List key="7" ticks={false} />,
-  <List key="8" ticks />,
-  <Pack key="9" />,
+  <Board key="2" />,
+  <Roadmap key="3" />,
+  <Approval key="4" />,
+  <Grid key="5" />,
+  <List key="6" ticks={false} />,
+  <List key="7" ticks />,
+  <Pack key="8" />,
 ];
-const SIDES = [1, -1, -1, 1, -1, 1, -1, 1, -1, 1];
+const SIDES = [1, -1, 1, -1, 1, -1, 1, -1, 1];
 
 /**
  * Still drawings of each beat's scene. They are what the stage shows before the 3D scene loads, and all it shows

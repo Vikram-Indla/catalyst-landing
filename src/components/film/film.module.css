@@ -158,7 +158,12 @@
 .beat {
   position: relative;
   z-index: 1;
-  block-size: 180svh;
+  block-size: 340svh;
+}
+
+/* STRATA has the longest "before" to tell. */
+.beat[data-beat="1"] {
+  block-size: 420svh;
 }
 
 .beat[data-hero] {
@@ -296,12 +301,11 @@
 
 /* A story: its opening line, what is inside the module, and what it changes. */
 .open {
-  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
-  line-height: 1.5;
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
+  font-weight: var(--c1-font-heading-weight);
+  line-height: 1.3;
   color: var(--on-ink);
-  padding-inline-start: 1rem;
-  border-inline-start: 2px solid var(--ink-line);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .subs {
@@ -343,14 +347,112 @@
   letter-spacing: 0;
 }
 
-/* While the scene still shows how the story opens, only the opening line is lit; the rest follows as it resolves. */
+/* A story has two parts in one place: the problem, then the answer. They take turns as the page scrolls. */
+.text[data-story] {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.chapter {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+.stageName {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid currentcolor;
+  opacity: 0.8;
+}
+
+:global(.eyebrow)[data-tone="warn"] {
+  color: #fbc828;
+}
+
+.pains {
+  display: grid;
+  gap: 0.6rem;
+  counter-reset: pain;
+}
+
+.pains li {
+  position: relative;
+  padding: 0.7rem 0.9rem;
+  padding-inline-start: 2.6rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--c1-radius-large);
+  background: rgb(43 44 47 / 45%);
+  color: var(--on-ink);
+  font-size: 0.975rem;
+  line-height: 1.45;
+  counter-increment: pain;
+}
+
+.pains li::before {
+  content: counter(pain);
+  position: absolute;
+  inset-block-start: 0.72rem;
+  inset-inline-start: 0.85rem;
+  display: grid;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 50%;
+  background: rgb(248 113 104 / 22%);
+  color: #fd9891;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
 @media (min-width: 900px) {
-  .film[data-motion="full"] .beat[data-on="true"][data-phase="0"] .text > :not(.open, :global(.eyebrow)) {
-    opacity: 0.22;
+  /* Glass behind the words, so nothing in the scene can make them hard to read. */
+  .film[data-motion="full"] .text[data-story] > .chapter,
+  .film[data-motion="reduced"] .text[data-story] > .chapter {
+    grid-area: 1 / 1;
+    align-self: center;
+    padding: 1.75rem;
+    border: 1px solid var(--ink-line);
+    border-radius: var(--radius-lg);
+    background: rgb(31 31 33 / 62%);
+    backdrop-filter: var(--glass-blur);
+    transition:
+      opacity 0.45s ease,
+      transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s linear 0s;
   }
 
-  .film[data-motion="full"] .beat[data-on="true"][data-phase="1"] .open {
-    opacity: 0.6;
+  .beat[data-phase="0"] .text[data-story] > [data-chapter="1"],
+  .beat[data-phase="1"] .text[data-story] > [data-chapter="0"],
+  .beat:not([data-on="true"]) .text[data-story] > .chapter {
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0s, 0.45s;
+  }
+
+  .beat[data-phase="0"] .text[data-story] > [data-chapter="1"] {
+    transform: translateY(1.5rem);
+  }
+
+  .beat[data-phase="1"] .text[data-story] > [data-chapter="0"] {
+    transform: translateY(-1.5rem);
+  }
+
+  .film[data-motion="reduced"] .text[data-story] > .chapter {
+    transition: none;
+  }
+
+  /* The problem is told one point at a time. */
+  .film[data-motion="full"] .pains li {
+    opacity: 0.18;
+    transform: translateX(0.5rem);
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s ease;
+  }
+
+  .film[data-motion="full"] .pains li[data-lit="true"] {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -401,13 +503,6 @@
   color: var(--violet);
 }
 
-.row[data-lit="true"] {
-  border-block-end-color: var(--violet);
-}
-
-.row[data-lit="true"] > strong {
-  color: var(--violet);
-}
 
 .note {
   font-size: 0.9rem;
@@ -430,9 +525,15 @@
     border-block-end: 1px solid var(--ink-line);
   }
 
-  .beat {
+  .beat,
+  .beat[data-beat="1"] {
     block-size: auto;
     padding-block: 3svh 16svh;
+  }
+
+  .chapter + .chapter {
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--ink-line);
   }
 
   .beat[data-hero] {

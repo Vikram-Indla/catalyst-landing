@@ -13,7 +13,7 @@ import { Dashboard } from "./parts/dashboard";
 import { Incident, Product, Project, Tasks, Test } from "./parts/modules";
 import { Pack } from "./parts/pack";
 import { Tree } from "./parts/tree";
-import { Dust, Floor, Thread } from "./parts/world";
+import { Dust, Floor } from "./parts/world";
 import { Rig } from "./rig";
 
 export interface SceneProps {
@@ -74,7 +74,6 @@ export default function Scene({ live, still, maxDpr, onReady }: SceneProps) {
       <directionalLight position={[-7, 3, -8]} intensity={0.9} color={0x8fb8f6} />
       <Floor />
       <Dust />
-      <Thread />
       <Dashboard />
       <Tree />
       <Project />

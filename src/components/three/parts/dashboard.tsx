@@ -5,7 +5,12 @@ import { ArcCurve, type Group, type Mesh, Vector3 } from "three";
 import { clamp01, lerp, smooth, STATION, story } from "@/story/story";
 
 import { ball, bar, mat, rbox, reveal, tubeThrough } from "../kit";
+import { Label } from "../label";
 import { Sheet } from "./sheet";
+
+const KPI_NAME = ["onTrack", "milestones", "kpisReporting"];
+const KPI_VALUE = ["84%", "71%", "93%"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"];
 
 const FROM = [0.5, 0.78, 0.62, 1.02, 0.9, 1.26, 1.12, 1.46];
 const TO = [0.86, 0.7, 1.18, 1.0, 1.5, 1.34, 1.78, 1.96];
@@ -65,7 +70,7 @@ export function Dashboard() {
       mesh.position.x = -TRACK / 2 + (TRACK * v) / 2;
     });
     reveal(line, ease(story.intro * 1.3 - 0.2) * lerp(0.74, 1, s));
-    reveal(arc.path, lerp(0.42, 0.86, s) * intro);
+    reveal(arc.path, lerp(0.42, 0.74, s) * intro);
     if (dot.current) dot.current.scale.setScalar(s > 0.92 && intro > 0.9 ? 1 : 0.001);
     const group = root.current;
     if (!group) return;
@@ -85,8 +90,8 @@ export function Dashboard() {
         {KPI.map((_, i) => (
           <group key={i} position={[-2.1 + i * 2.1, 1.36, 0.1]}>
             <mesh geometry={rbox(1.9, 0.86, 0.05, 0.06)} material={mat.tile} />
-            <mesh geometry={rbox(0.6, 0.06, 0.02, 0.01)} material={mat.dim} position={[-0.41, 0.24, 0.035]} />
-            <mesh geometry={rbox(0.86, 0.15, 0.02, 0.02)} material={mat.paper} position={[-0.28, 0.02, 0.035]} />
+            <Label text={KPI_NAME[i]!} size={0.1} color="#a9abaf" at={[-0.72, 0.24, 0.04]} />
+            <Label text={KPI_VALUE[i]!} size={0.24} weight={650} at={[-0.72, -0.02, 0.04]} />
             <mesh geometry={rbox(TRACK, 0.05, 0.015, 0.01)} material={mat.dim} position={[0, -0.26, 0.035]} />
             <mesh
               ref={(m) => void (fills.current[i] = m)}
@@ -106,6 +111,18 @@ export function Dashboard() {
             position={[-1.3, BASE_Y + 0.5 * i, 0.13]}
           />
         ))}
+        <Label text="deliveredTitle" size={0.1} weight={600} at={[-3, 0.6, 0.14]} />
+        <mesh geometry={rbox(0.09, 0.09, 0.02, 0.02)} material={mat.blue} position={[-2.95, 0.38, 0.14]} />
+        <Label text="delivered" size={0.08} color="#a9abaf" at={[-2.86, 0.38, 0.14]} />
+        <mesh geometry={rbox(0.16, 0.025, 0.02, 0.01)} material={mat.paper} position={[-2.14, 0.38, 0.14]} />
+        <Label text="planned" size={0.08} color="#a9abaf" at={[-2.02, 0.38, 0.14]} />
+        {[0, 1, 2, 3].map((i) => (
+          <Label key={i} text={String(i * 10)} size={0.075} mono color="#96999e" align="end" at={[-2.96, BASE_Y + 0.5 * i + 0.06, 0.14]} />
+        ))}
+        {MONTHS.map((month, i) => (
+          <Label key={month} text={month} size={0.075} color="#96999e" align="center" at={[BAR_X + i * BAR_STEP, BASE_Y - 0.13, 0.14]} />
+        ))}
+        <Label text="39" size={0.1} weight={650} align="center" at={[BAR_X + 7 * BAR_STEP, BASE_Y + 0.12, 0.38]} color="#18191a" />
         {FROM.map((_, i) => (
           <mesh
             key={i}
@@ -123,13 +140,14 @@ export function Dashboard() {
           <group position={[0, 0.2, 0.1]}>
             <mesh geometry={arc.track} material={mat.dim} />
             <mesh geometry={arc.path} material={mat.blue} position={[0, 0, 0.02]} />
-            <mesh geometry={rbox(0.52, 0.16, 0.02, 0.02)} material={mat.paper} position={[0, 0.02, 0]} />
-            <mesh geometry={rbox(0.34, 0.05, 0.02, 0.01)} material={mat.dim} position={[0, -0.2, 0]} />
+            <Label text="74%" size={0.3} weight={650} align="center" at={[0, 0.04, 0]} />
+            <Label text="health" size={0.085} color="#a9abaf" align="center" at={[0, -0.26, 0]} />
           </group>
           {[0, 1].map((i) => (
             <group key={i} position={[-0.55, -0.86 - i * 0.2, 0.035]}>
               <mesh geometry={rbox(0.09, 0.09, 0.02, 0.02)} material={i ? mat.dim : mat.blue} />
-              <mesh geometry={rbox(0.8, 0.05, 0.02, 0.01)} material={mat.dim} position={[0.56, 0, 0]} />
+              <Label text={i ? "lastCycle" : "thisCycle"} size={0.08} color="#a9abaf" at={[0.1, 0, 0]} />
+              <Label text={i ? "61%" : "74%"} size={0.08} mono align="end" at={[1.1, 0, 0]} />
             </group>
           ))}
         </group>

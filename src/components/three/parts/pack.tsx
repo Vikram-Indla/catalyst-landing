@@ -33,7 +33,7 @@ export function Pack() {
   const clasp = useMemo(() => mat.dim.clone() as MeshStandardMaterial, []);
 
   useFrame(() => {
-    const a = anim(9);
+    const a = anim(8);
     LOOSE.forEach((from, i) => {
       const sheet = sheets.current[i];
       if (!sheet) return;
@@ -50,7 +50,7 @@ export function Pack() {
   });
 
   return (
-    <group position={[STATION[9]![0], STATION[9]![1], STATION[9]![2]]} rotation={[0, -0.32, 0]}>
+    <group position={[STATION[8]![0], STATION[8]![1], STATION[8]![2]]} rotation={[0, -0.32, 0]}>
       <mesh geometry={rbox(2.5, 0.1, 3.1, 0.05)} material={mat.frame} position={[0, -0.6, 0]} />
       {LOOSE.map((_, i) => (
         <Sheet key={i} ref={(g: Group | null) => void (sheets.current[i] = g)} w={2} h={2.7} lines={6} />

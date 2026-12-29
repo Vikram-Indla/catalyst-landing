@@ -5,6 +5,7 @@ import { Color, type Group, type Mesh, type MeshStandardMaterial } from "three";
 import { anim, lerp, part, smooth, STATION, story } from "@/story/story";
 
 import { mat, rbox, rod, tone } from "../kit";
+import { Label } from "../label";
 import { Sheet } from "./sheet";
 
 const GATES = [-1.7, 0, 1.7];
@@ -21,7 +22,7 @@ export function Approval() {
   const gates = useMemo(() => GATES.map(() => mat.dim.clone() as MeshStandardMaterial), []);
 
   useFrame((state) => {
-    const a = anim(5);
+    const a = anim(4);
     const x = lerp(START, END, smooth(part(a, 0.06, 0.88)));
     const e = story.reduced ? 0 : state.clock.elapsedTime;
     if (sheet.current) {
@@ -41,7 +42,7 @@ export function Approval() {
   });
 
   return (
-    <group position={[STATION[5]![0], STATION[5]![1], STATION[5]![2]]} rotation={[0, 0.42, 0]}>
+    <group position={[STATION[4]![0], STATION[4]![1], STATION[4]![2]]} rotation={[0, 0.42, 0]}>
       <mesh geometry={rbox(7.6, 0.08, 1.3, 0.04)} material={mat.glass} position={[0, -1.02, 0]} />
       <mesh geometry={rbox(7.2, 0.02, 0.05, 0.01)} material={mat.thread} position={[0, -0.97, 0]} />
       {GATES.map((x, i) => (
@@ -50,6 +51,9 @@ export function Approval() {
             <mesh key={z} geometry={rbox(0.1, 2.1, 0.1, 0.03)} material={gates[i]!} position={[0, 0.05, z]} />
           ))}
           <mesh geometry={rbox(0.1, 0.1, 1.34, 0.03)} material={gates[i]!} position={[0, 1.1, 0]} />
+          <group position={[0, 1.38, 0]} rotation={[0, -0.42, 0]}>
+            <Label text={["gateQa", "gateSecurity", "gateBusiness"][i]!} size={0.14} weight={600} align="center" />
+          </group>
           <mesh geometry={rbox(0.16, 0.05, 1.5, 0.02)} material={mat.frame} position={[0, -0.97, 0]} />
         </group>
       ))}

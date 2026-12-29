@@ -19,7 +19,7 @@ const errors = [];
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 page.on("pageerror", (e) => errors.push(String(e)));
 await page.goto(url, { waitUntil: "networkidle" });
-await page.waitForTimeout(3500);
+await page.waitForTimeout(7000);
 for (const at of list.split(",")) {
   const y = await page.evaluate((at) => {
     const film = document.querySelector("#top");
@@ -35,7 +35,7 @@ for (const at of list.split(",")) {
     return Number(at);
   }, at);
   await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y);
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(4000);
   await page.screenshot({ path: `shots/${name}-${at.replace(/[#+.]/g, "_")}.png` });
 }
 console.log(errors.length ? "ERRORS:\n" + errors.join("\n") : "no console errors");

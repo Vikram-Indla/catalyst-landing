@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef } from "react";
 
-import { anim, BEATS, clamp01, litModule, settled, story } from "@/story/story";
+import { BEATS, BEFORE, clamp01, settled, story } from "@/story/story";
 
 import styles from "./film.module.css";
 import { Stage } from "./stage";
@@ -31,10 +31,9 @@ export function Film({ rtl, label, children }: FilmProps) {
     const film = root.current;
     if (!film) return;
     const beats = Array.from(film.querySelectorAll<HTMLElement>("[data-beat]"));
-    const modules = Array.from(film.querySelectorAll<HTMLElement>("[data-module]"));
+    const pains = beats.map((beat) => Array.from(beat.querySelectorAll<HTMLElement>("[data-step]")));
     let spans: { top: number; height: number }[] = [];
     let frame = 0;
-    let lit = -2;
     let active = -1;
 
     const measure = () => {
@@ -52,22 +51,26 @@ export function Film({ rtl, label, children }: FilmProps) {
       const y = window.scrollY + (story.narrow ? view * 0.5 : 0);
       let t = 0;
       let now = 0;
+      let rest = 0.44;
       spans.forEach((span, i) => {
-        t += clamp01((y - span.top) / span.height);
+        const done = clamp01((y - span.top) / span.height);
+        t += done;
         if (y + view * (story.narrow ? 0.1 : 0.45) >= span.top) now = i;
-        beats[i]!.dataset.on = String(y > span.top - view * 0.62 && y < span.top + span.height - view * 0.4);
+        const beat = beats[i]!;
+        beat.dataset.on = String(y > span.top - view * 0.62 && y < span.top + span.height - view * 0.4);
+        // A story stays with the problem first, one point at a time, and then turns to what Catalyst does.
+        const phase = i === 0 || done >= BEFORE ? "1" : "0";
+        if (beat.dataset.phase !== phase) beat.dataset.phase = phase;
+        const steps = pains[i]!;
+        const reached = Math.floor((done / BEFORE) * (steps.length + 0.6) - 0.3);
+        steps.forEach((step, n) => (step.dataset.lit = String(n <= reached)));
+        if (story.reduced && i === now) rest = phase === "0" ? i + 0.12 : settled(i);
       });
-      story.target = story.reduced ? settled(now) : Math.min(t, BEATS);
+      story.target = story.reduced ? rest : Math.min(t, BEATS);
       if (story.reduced) story.t = story.target;
-      beats.forEach((beat, i) => (beat.dataset.phase = i === 0 || i === 2 || anim(i, story.target) > 0.45 ? "1" : "0"));
       if (now !== active) {
         active = now;
         film.dataset.beat = String(now);
-      }
-      const next = litModule(story.target);
-      if (next !== lit) {
-        lit = next;
-        modules.forEach((item, i) => (item.dataset.lit = String(i === next)));
       }
       const over = film.getBoundingClientRect().bottom <= 64 ? "page" : "film";
       if (document.documentElement.dataset.over !== over) document.documentElement.dataset.over = over;

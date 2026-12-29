@@ -1,6 +1,6 @@
 import type { Content } from "@/content";
 
-import { ArrowIcon, CheckIcon } from "../site/marks";
+import { CheckIcon } from "../site/marks";
 import styles from "./sections.module.css";
 
 /** What the modules share: the work item types, planning and people, administration, and STRATA above them. */
@@ -48,16 +48,6 @@ export function Coverage({ coverage }: { readonly coverage: Content["coverage"] 
           ))}
         </ul>
 
-        <a href="#strata" className={styles.strataBand}>
-          <span>
-            <strong>{coverage.strata.name}</strong>
-            <span>{coverage.strata.text}</span>
-          </span>
-          <span className={styles.strataLink}>
-            {coverage.strata.link}
-            <ArrowIcon className="arrow" />
-          </span>
-        </a>
       </div>
     </section>
   );

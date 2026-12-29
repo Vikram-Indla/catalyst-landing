@@ -1,0 +1,88 @@
+import { story } from "@/story/story";
+
+/** The short words drawn inside the 3D scenes. Every figure in the scenes is illustrative. */
+const EN = {
+  onTrack: "On track",
+  atRisk: "At risk",
+  critical: "Critical",
+  milestones: "Milestones met",
+  kpisReporting: "KPIs reporting",
+  delivered: "Delivered",
+  planned: "Planned",
+  deliveredTitle: "Work items delivered, by month",
+  health: "Strategy health",
+  thisCycle: "This cycle",
+  lastCycle: "Last cycle",
+  kpiTitle: "KPI results against target",
+  target: "Target 85%",
+  overall: "Overall",
+  status: "Status of 148 projects",
+  todo: "To do · 2",
+  doing: "In progress · 3",
+  review: "In review · 2",
+  done: "Done · 3",
+  coverage: "Coverage 92%  ·  22 passed  ·  1 failed  ·  1 blocked",
+  incidents: "Incident queue, worst first",
+  sla: "Time to resolve",
+  myTasks: "My tasks",
+  tasksDone: "4 of 6 done",
+  today: "Today",
+  tomorrow: "Tomorrow",
+  thursday: "Thu",
+  task1: "Review Q3 budget",
+  task2: "Approve vendor contract",
+  task3: "Update risk register",
+  task4: "Reply to audit query",
+  task5: "Prepare steering pack",
+  task6: "Onboard new analyst",
+  gateQa: "Quality",
+  gateSecurity: "Security",
+  gateBusiness: "Business",
+} as const;
+
+const AR: Record<keyof typeof EN, string> = {
+  onTrack: "وفق الخطة",
+  atRisk: "في خطر",
+  critical: "حرج",
+  milestones: "المعالم المنجزة",
+  kpisReporting: "مؤشرات مُحدَّثة",
+  delivered: "المُنجَز",
+  planned: "المخطط",
+  deliveredTitle: "عناصر العمل المنجزة شهرياً",
+  health: "صحة الاستراتيجية",
+  thisCycle: "هذه الدورة",
+  lastCycle: "الدورة السابقة",
+  kpiTitle: "نتائج المؤشرات مقابل المستهدف",
+  target: "المستهدف 85%",
+  overall: "الإجمالي",
+  status: "حالة 148 مشروعاً",
+  todo: "للتنفيذ · 2",
+  doing: "قيد التنفيذ · 3",
+  review: "قيد المراجعة · 2",
+  done: "منجز · 3",
+  coverage: "التغطية 92%  ·  22 ناجحاً  ·  1 فاشل  ·  1 متوقف",
+  incidents: "قائمة الحوادث، الأشد أولاً",
+  sla: "زمن الحل",
+  myTasks: "مهامي",
+  tasksDone: "أُنجز 4 من 6",
+  today: "اليوم",
+  tomorrow: "غداً",
+  thursday: "الخميس",
+  task1: "مراجعة ميزانية الربع الثالث",
+  task2: "اعتماد عقد المورّد",
+  task3: "تحديث سجل المخاطر",
+  task4: "الرد على استفسار التدقيق",
+  task5: "إعداد ملف اللجنة التوجيهية",
+  task6: "تهيئة المحلل الجديد",
+  gateQa: "الجودة",
+  gateSecurity: "الأمن",
+  gateBusiness: "الأعمال",
+};
+
+export type Word = keyof typeof EN;
+
+/** The scene word for a key in the page's language; anything else (a number, a code) is returned as it is. */
+export const say = (text: string): string => {
+  const words: Record<string, string> = story.rtl ? AR : EN;
+  return words[text] ?? text;
+};

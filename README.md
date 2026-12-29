@@ -35,6 +35,9 @@ To hide the "Sample prices" label, set `showSampleLabel: false` in `src/content/
 - The page asks search engines not to index it (`robots` in `src/app/[locale]/layout.tsx`). Remove that at launch.
 - Wording is a draft for the product owner. It claims only what the product does; no certificates, customers or figures.
 
+- The figures inside the 3D scenes (percentages, counts, ids such as `CAT-128`, task names) are illustrative, not
+  real data. They live in `src/components/three/words.ts` and the files in `src/components/three/parts/`.
+
 ## Look and feel
 
 Colours, fonts, radii, shadows and icons are Catalyst-One's own:

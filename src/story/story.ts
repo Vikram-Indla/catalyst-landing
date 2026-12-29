@@ -2,8 +2,11 @@
  * The film's shared state. The page writes `target` as it scrolls; the 3D scene reads it every frame.
  * Nothing here goes through React state, so scrolling never re-renders the page.
  */
-/** Hero, STRATA, its nine modules, then Project, Product, Release, Test, Incident, Tasks and Folio. */
-export const BEATS = 10;
+/** The hero, then one story for each module: STRATA, Project, Product, Release, Test, Incident, Tasks and Folio. */
+export const BEATS = 9;
+
+/** Each story opens on the problem. Up to this fraction of its beat the scene holds the "before"; then it resolves. */
+export const BEFORE = 0.3;
 
 export const story = {
   /** Where the scroll is: beat index plus the fraction of that beat scrolled past. 0..BEATS. */
@@ -27,27 +30,27 @@ export const smooth = (x: number): number => x * x * (3 - 2 * x);
 export const lerp = (a: number, b: number, k: number): number => a + (b - a) * k;
 
 /**
- * How far beat `i`'s own story has played, 0..1. It holds at 0 while the camera arrives, so the visitor first sees the
- * mess, then plays as they scroll on, and is done before the camera leaves.
+ * How far beat `i`'s own story has played, 0..1. It holds at 0 through the "before" part of the beat, so the visitor
+ * stays with the problem first, then plays as they scroll on, and is done before the camera leaves.
  */
-export const anim = (i: number, t: number = story.t): number => clamp01((t - (i + 0.04)) / 0.38);
+export const anim = (i: number, t: number = story.t): number => clamp01((t - (i + BEFORE)) / 0.4);
 
 /** A sub-window of an animation: 0 before `from`, 1 after `to`. */
 export const part = (a: number, from: number, to: number): number =>
   clamp01((a - from) / (to - from));
 
-/** The camera's move to the next beat, 0..1, given the fraction of the current beat scrolled past. */
-export const travel = (fraction: number): number => smooth(clamp01((fraction - 0.46) / 0.5));
+/** The camera's move to the next beat, 0..1, given the fraction of beat `i` scrolled past. The hero leaves sooner. */
+export const travel = (fraction: number, i: number): number =>
+  smooth(i === 0 ? clamp01((fraction - 0.46) / 0.5) : clamp01((fraction - 0.84) / 0.16));
 
 /** The settled point of a beat, used when motion is reduced: its animation finished, the camera at rest. */
-export const settled = (i: number): number => i + 0.44;
+export const settled = (i: number): number => (i === 0 ? 0.44 : i + 0.78);
 
 type Vec = readonly [number, number, number];
 
-/** Where each beat's objects stand in the world. Beats 1 and 2 share the strategy tree. */
+/** Where each beat's objects stand in the world. */
 export const STATION: readonly Vec[] = [
   [0, 0, 0],
-  [18, 1.1, -5],
   [18, 1.1, -5],
   [36, 0, 2],
   [54, 0, -4],
@@ -68,8 +71,7 @@ interface Pose {
 
 const POSES: readonly Pose[] = [
   { at: [-1.6, 0.9, 12.6], look: [0, 0.05, 0], side: 1 },
-  { at: [0.6, 0.6, 14.6], look: [0, 0.1, 0], side: -1 },
-  { at: [6.2, 7.4, 10.4], look: [0, -0.6, 0], side: -1 },
+  { at: [0.6, 0.2, 19.5], look: [0, -0.55, 0], side: -1 },
   { at: [-2.6, 8.2, 8.4], look: [0, -0.2, 0], side: 1 },
   { at: [2.4, 6.6, 10.2], look: [0, -0.1, 0], side: -1 },
   { at: [-2.8, 1.9, 12.4], look: [0.2, 0.2, 0], side: 1 },
@@ -104,7 +106,7 @@ const world = (i: number): { p: Vec; l: Vec; side: number } => {
 export function shotAt(t: number, out: Shot): Shot {
   const clamped = Math.min(Math.max(t, 0), BEATS);
   const i = Math.min(Math.floor(clamped), BEATS - 1);
-  const k = travel(clamped - i);
+  const k = travel(clamped - i, i);
   const a = world(i);
   const b = world(i + 1);
   out.px = lerp(a.p[0], b.p[0], k);
@@ -117,9 +119,3 @@ export function shotAt(t: number, out: Shot): Shot {
   return out;
 }
 
-/** Which of STRATA's nine modules is lit at film time `t` (beat 2), or -1. */
-export function litModule(t: number): number {
-  const a = anim(2, t);
-  if (a <= 0.02 || t > 3.3) return -1;
-  return Math.min(8, Math.floor(part(a, 0.02, 0.98) * 9));
-}

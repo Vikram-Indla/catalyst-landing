@@ -12,11 +12,13 @@ interface BeatProps {
   readonly labelledBy: string;
   readonly hero?: boolean;
   readonly wide?: boolean;
+  /** A story: its two parts share one place and take turns. */
+  readonly story?: boolean;
   readonly children: ReactNode;
 }
 
 /** One beat of the film: a tall stretch of page whose words stay in view while the scene behind them plays. */
-function Beat({ index, side, id, labelledBy, hero, wide, children }: BeatProps) {
+function Beat({ index, side, id, labelledBy, hero, wide, story, children }: BeatProps) {
   return (
     <section
       className={styles.beat}
@@ -29,7 +31,7 @@ function Beat({ index, side, id, labelledBy, hero, wide, children }: BeatProps) 
     >
       <div className={styles.pin}>
         <div className={`container ${styles.inner}`}>
-          <div className={styles.text} data-wide={wide || undefined}>
+          <div className={styles.text} data-wide={wide || undefined} data-story={story || undefined}>
             {children}
           </div>
         </div>
@@ -38,38 +40,12 @@ function Beat({ index, side, id, labelledBy, hero, wide, children }: BeatProps) 
   );
 }
 
-interface RowsProps {
-  readonly items: readonly { readonly name: string; readonly text: string }[];
-  readonly cols?: 1 | 2;
-  readonly tone?: "violet";
-  readonly label?: string;
-  readonly ordered?: boolean;
-  readonly modules?: boolean;
-}
+const SIDES: readonly (1 | -1)[] = [-1, 1, -1, 1, -1, 1, -1, 1];
 
-const two = (n: number) => String(n).padStart(2, "0");
-
-/** A list of named points, numbered: the one row style every beat uses. */
-function Rows({ items, cols = 1, tone, label, ordered, modules }: RowsProps) {
-  const List = ordered ? "ol" : "ul";
-  return (
-    <List className={styles.rows} data-cols={cols} data-tone={tone} aria-label={label}>
-      {items.map((item, i) => (
-        <li key={item.name} className={styles.row} data-module={modules ? i : undefined}>
-          <span className={styles.index} aria-hidden>
-            {two(i + 1)}
-          </span>
-          <strong>{item.name}</strong>
-          <span>{item.text}</span>
-        </li>
-      ))}
-    </List>
-  );
-}
-
-const SIDES: readonly (1 | -1)[] = [1, -1, 1, -1, 1, -1, 1, -1];
-
-/** One module's story: how it opens, what Catalyst does, what is inside the module, and what that changes. */
+/**
+ * One module's story, in two parts that take turns as the visitor scrolls: first the problem, one point at a time,
+ * then what the module does, what is inside it, and what that changes.
+ */
 function Story({ story, index, side, labels }: {
   readonly story: Content["stories"][number];
   readonly index: number;
@@ -78,34 +54,47 @@ function Story({ story, index, side, labels }: {
 }) {
   const titleId = `${story.id}-title`;
   return (
-    <Beat index={index} side={side} id={story.id} labelledBy={titleId} wide>
-      <p className="eyebrow" data-tone={story.id === "strata" ? "violet" : undefined}>
-        {story.name}
-      </p>
-      <p className={styles.open}>{story.open}</p>
-      <h2 id={titleId} className="title">
-        {story.title}
-      </h2>
-      <p className="lede">{story.body}</p>
-      {story.subs.length > 0 ? (
+    <Beat index={index} side={side} id={story.id} labelledBy={titleId} wide story>
+      <div className={styles.chapter} data-chapter="0">
+        <p className="eyebrow" data-tone="warn">
+          {story.name}
+          <span className={styles.stageName}>{labels.before}</span>
+        </p>
+        <p className={styles.open}>{story.open}</p>
+        <ul className={styles.pains}>
+          {story.pains.map((pain, i) => (
+            <li key={pain} data-step={i}>
+              {pain}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className={styles.chapter} data-chapter="1">
+        <p className="eyebrow">
+          {story.name}
+          <span className={styles.stageName}>{labels.after}</span>
+        </p>
+        <h2 id={titleId} className="title">
+          {story.title}
+        </h2>
+        <p className="lede">{story.body}</p>
         <ul className={styles.subs} aria-label={`${labels.subs}: ${story.name}`}>
           {story.subs.map((sub) => (
             <li key={sub}>{sub}</li>
           ))}
         </ul>
-      ) : null}
-      <p className={styles.impact}>
-        <strong>{labels.impact}</strong>
-        {story.impact}
-      </p>
+        <p className={styles.impact}>
+          <strong>{labels.impact}</strong>
+          {story.impact}
+        </p>
+      </div>
     </Beat>
   );
 }
 
-/** The film's beats, in order: the hero, STRATA and its nine modules, then one story for each other module. */
+/** The film's beats, in order: the hero, then one story for each module. */
 export function Beats({ content }: { readonly content: Content }) {
-  const { hero, stories, storyLabels, strata } = content;
-  const [first, ...rest] = stories;
+  const { hero, stories, storyLabels } = content;
   return (
     <>
       <Beat index={0} side={1} hero labelledBy="hero-title">
@@ -137,17 +126,8 @@ export function Beats({ content }: { readonly content: Content }) {
         </p>
       </Beat>
 
-      {first ? <Story story={first} index={1} side={-1} labels={storyLabels} /> : null}
-
-      <Beat index={2} side={-1} labelledBy="modules-title" wide>
-        <h3 id="modules-title" className="eyebrow" data-tone="violet">
-          {strata.modulesLabel}
-        </h3>
-        <Rows items={strata.modules} cols={2} tone="violet" ordered modules />
-      </Beat>
-
-      {rest.map((story, i) => (
-        <Story key={story.id} story={story} index={i + 3} side={SIDES[i] ?? 1} labels={storyLabels} />
+      {stories.map((story, i) => (
+        <Story key={story.id} story={story} index={i + 1} side={SIDES[i] ?? 1} labels={storyLabels} />
       ))}
     </>
   );

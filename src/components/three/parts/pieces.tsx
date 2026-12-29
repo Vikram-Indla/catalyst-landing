@@ -5,6 +5,7 @@ import { Color, type Group, type MeshStandardMaterial } from "three";
 import { anim, lerp, part, smooth, STATION, story } from "@/story/story";
 
 import { mat, rbox } from "../kit";
+import { Label, type LabelProps } from "../label";
 
 type Vec = readonly [number, number, number];
 type MatName = keyof typeof mat;
@@ -16,6 +17,9 @@ interface Detail {
   /** This detail takes the piece's changing colour. */
   readonly tinted?: boolean;
 }
+
+/** One solid of a module's scene may carry text: a title, a value, a code. */
+export type Caption = Omit<LabelProps, "at"> & { readonly at: Vec };
 
 /** One solid of a module's scene: where it ends up, and what it looks like. */
 export interface Piece {
@@ -30,6 +34,7 @@ export interface Piece {
   /** The colour its tinted details settle to as the story resolves. */
   readonly settle?: number;
   readonly details?: readonly Detail[];
+  readonly captions?: readonly Caption[];
 }
 
 /**
@@ -140,6 +145,7 @@ export function Pieces({ beat, motion, pieces, turn = [0, 0, 0], origin = [0, 0,
               position={[detail.at[0], detail.at[1], detail.at[2]]}
             />
           ))}
+          {piece.captions?.map((caption, n) => <Label key={n} {...caption} />)}
         </group>
       ))}
     </group>

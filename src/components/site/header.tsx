@@ -44,8 +44,7 @@ export function Header({ locale, nav }: HeaderProps) {
   const menuButton = useRef<HTMLButtonElement>(null);
   const other: Locale = locale === "en" ? "ar" : "en";
   const links = [
-    { href: "#strata", label: nav.strata },
-    { href: "#project", label: nav.modules },
+    { href: "#strata", label: nav.modules },
     { href: "#flow", label: nav.flow },
     { href: "#security", label: nav.security },
     { href: "#plans", label: nav.plans },
