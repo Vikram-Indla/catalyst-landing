@@ -1,6 +1,6 @@
 # Catalyst landing page
 
-The public page for Catalyst: one scroll-driven 3D film (a story for each module), then how it flows, security,
+The public page for Catalyst: a first screen that shows the product, one 3D story that follows a single goal, then security,
 plans, questions and a request-access form. English and Arabic (right to left), light and dark.
 
 It is a separate project on purpose, so three.js never enters the main app (`Catalyst-One`).
@@ -35,8 +35,9 @@ To hide the "Sample prices" label, set `showSampleLabel: false` in `src/content/
 - The page asks search engines not to index it (`robots` in `src/app/[locale]/layout.tsx`). Remove that at launch.
 - Wording is a draft for the product owner. It claims only what the product does; no certificates, customers or figures.
 
-- The figures inside the 3D scenes (percentages, counts, ids such as `CAT-128`, task names) are illustrative, not
-  real data. In the STRATA scene they add up: change `MEASURED` and `SPLIT` in `parts/tree.tsx` and the rest follows. They live in `src/components/three/words.ts` and the files in `src/components/three/parts/`.
+- The goal, its figures (30, 17 and 10 days), the six pieces of work and the owners' names are an example, not real
+  data. They live under `screen` and `goal` in `src/content/en.ts` and `ar.ts`; the chart's months are in
+  `src/components/hero/screen.tsx`. When things move in the story is set in `src/story/story.ts`.
 
 ## Look and feel
 

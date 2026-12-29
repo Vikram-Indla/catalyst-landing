@@ -7,86 +7,111 @@ import {
   type Curve,
   CylinderGeometry,
   DoubleSide,
+  ExtrudeGeometry,
   type Material,
   MeshBasicMaterial,
-  MeshPhysicalMaterial,
   MeshStandardMaterial,
+  Shape,
   SphereGeometry,
   TubeGeometry,
   Vector3,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 
-/** Catalyst-One's palette: the dark theme's surfaces, and the tones its dashboards draw charts in. */
-export const tone = {
-  night: 0x18191a,
-  glass: 0x1f1f21,
-  frame: 0x3d3f43,
-  tile: 0x2b2c2f,
-  lane: 0x242528,
-  dim: 0x4b4d51,
-  mute: 0x96999e,
-  paper: 0xe6e7ea,
-  blue: 0x4688ec,
-  sky: 0x8fb8f6,
-  violet: 0xc97cf4,
-  green: 0x94c748,
-  amber: 0xf5cd47,
-  red: 0xe2483d,
-  metal: 0xa9abaf,
+export type Theme = "light" | "dark";
+
+/** Catalyst-One's own values for each theme, from its design tokens: surfaces, neutrals, and the tones of its charts. */
+const TONES = {
+  light: {
+    air: 0xf3f7fd,
+    board: 0xffffff,
+    frame: 0xe4e6ea,
+    tile: 0xf5f6f8,
+    lane: 0xeef0f3,
+    dim: 0xd5d8dd,
+    mute: 0x7d818a,
+    paper: 0xffffff,
+    rule: 0x505258,
+    ink: 0xb7b9be,
+    blue: 0x357de8,
+    sky: 0x8fb8f6,
+    violet: 0x964ac0,
+    green: 0x82b536,
+    amber: 0xf5cd47,
+    red: 0xe2483d,
+  },
+  dark: {
+    air: 0x1b1c1e,
+    board: 0x242528,
+    frame: 0x3d3f43,
+    tile: 0x2f3034,
+    lane: 0x2b2c2f,
+    dim: 0x4b4d51,
+    mute: 0x96999e,
+    paper: 0xe6e7ea,
+    rule: 0xcecfd2,
+    ink: 0x9aa9c2,
+    blue: 0x4688ec,
+    sky: 0x8fb8f6,
+    violet: 0xc97cf4,
+    green: 0x94c748,
+    amber: 0xf5cd47,
+    red: 0xe2483d,
+  },
 } as const;
 
-const standard = (color: number, roughness: number, metalness: number, emissive = 0, glow = 0) =>
-  new MeshStandardMaterial({
-    color,
-    roughness,
-    metalness,
-    emissive,
-    emissiveIntensity: glow,
-  });
+export type ToneName = keyof (typeof TONES)["light"];
 
-/** The scene's lights add to a colour: this much of it, lit, comes out as the colour itself. */
-export const CHART_SHADE = 0.8;
+/** The colours text takes in each theme. The "on" ones sit on a coloured solid. */
+const INKS = {
+  light: { text: "#292a2e", soft: "#505258", faint: "#7d818a", good: "#4c6b1f", warn: "#9e4c00", onTone: "#18191a", onBlue: "#ffffff", onViolet: "#ffffff" },
+  dark: { text: "#e6e7ea", soft: "#a9abaf", faint: "#96999e", good: "#b3df72", warn: "#fbc828", onTone: "#18191a", onBlue: "#18191a", onViolet: "#18191a" },
+} as const;
 
-/** A chart tone: shaded enough to read as a solid, while its face keeps the exact colour the dashboards use. */
-const chart = (color: number) => {
-  const material = standard(color, 0.55, 0, color, 0.1);
-  material.color.multiplyScalar(CHART_SHADE);
-  material.toneMapped = false;
-  material.side = DoubleSide;
+export type InkName = keyof (typeof INKS)["light"];
+
+/** The palette in use. `applyTheme` fills it before the scene is built. */
+export const tone: Record<ToneName, number> = { ...TONES.light };
+export const inks: Record<InkName, string> = { ...INKS.light };
+
+const matte = (name: ToneName, roughness = 0.75) => {
+  const material = new MeshStandardMaterial({ color: tone[name], roughness, metalness: 0 });
+  material.name = name;
   return material;
 };
 
-/** Shared materials. A part that changes a colour over time clones the one it needs. */
+/**
+ * Shared materials: matte, so the light falls softly and every colour comes out as its token. A part that changes a
+ * colour over time clones the one it needs.
+ */
 export const mat = {
-  glass: new MeshPhysicalMaterial({
-    color: tone.glass,
-    roughness: 0.28,
-    metalness: 0.35,
-    clearcoat: 1,
-    clearcoatRoughness: 0.18,
-  }),
-  frame: standard(tone.frame, 0.35, 0.85),
-  tile: standard(tone.tile, 0.55, 0.3),
-  lane: standard(tone.lane, 0.7, 0.2),
-  dim: standard(tone.dim, 0.6, 0.2),
-  mute: standard(tone.mute, 0.6, 0.1),
-  paper: standard(tone.paper, 0.62, 0.02),
-  ink: standard(0x9aa9c2, 0.7, 0),
-  blue: chart(tone.blue),
-  sky: standard(tone.sky, 0.4, 0.1, tone.sky, 0.5),
-  violet: chart(tone.violet),
-  green: chart(tone.green),
-  amber: chart(tone.amber),
-  red: chart(tone.red),
-  /** The start of a colour that changes over time: a part clones it. */
-  tint: chart(tone.dim),
+  board: matte("board", 0.6),
+  frame: matte("frame", 0.6),
+  tile: matte("tile"),
+  lane: matte("lane"),
+  dim: matte("dim"),
+  mute: matte("mute"),
+  paper: matte("paper"),
+  rule: matte("rule"),
+  ink: matte("ink"),
+  blue: matte("blue", 0.5),
+  sky: matte("sky", 0.5),
+  violet: matte("violet", 0.5),
+  green: matte("green", 0.5),
+  amber: matte("amber", 0.5),
+  red: matte("red", 0.5),
   /** The soft fill under a line. */
-  wash: new MeshBasicMaterial({ color: tone.blue, transparent: true, opacity: 0.16, depthWrite: false, toneMapped: false, side: DoubleSide }),
-  washGreen: new MeshBasicMaterial({ color: tone.green, transparent: true, opacity: 0.16, depthWrite: false, toneMapped: false, side: DoubleSide }),
-  metal: standard(tone.metal, 0.28, 0.95),
-  thread: new MeshBasicMaterial({ color: tone.sky, transparent: true, opacity: 0.45 }),
+  wash: new MeshBasicMaterial({ name: "blue", transparent: true, opacity: 0.16, depthWrite: false, side: DoubleSide }),
+  washGreen: new MeshBasicMaterial({ name: "green", transparent: true, opacity: 0.16, depthWrite: false, side: DoubleSide }),
 } satisfies Record<string, Material>;
+
+/** Points the palette and every shared material at one theme's tokens. */
+export function applyTheme(theme: Theme): void {
+  Object.assign(tone, TONES[theme]);
+  Object.assign(inks, INKS[theme]);
+  Object.values(mat).forEach((material) => material.color.setHex(tone[material.name as ToneName]));
+}
 
 const cache = new Map<string, BufferGeometry>();
 
@@ -98,9 +123,43 @@ const cached = <T extends BufferGeometry>(key: string, make: () => T): T => {
   return made;
 };
 
-/** A box with softened edges: the scene's basic solid. */
+/** The corners a face gets: a pill for a thin strip, a generous round for a card. */
+const cornerOf = (a: number, b: number, asked: number): number => {
+  const short = Math.min(a, b);
+  if (short < 0.14 && Math.max(a, b) > short * 2) return short / 2;
+  return Math.min(short * 0.3, Math.max(asked, 0.22));
+};
+
+/**
+ * The scene's basic solid: a slab with round corners and a softened edge, however thin it is. It lies along its two
+ * longest sides.
+ */
 export const rbox = (w: number, h: number, d: number, r = 0.05): BufferGeometry =>
-  cached(`r${w}|${h}|${d}|${r}`, () => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2, h / 2, d / 2)));
+  cached(`r${w}|${h}|${d}|${r}`, () => {
+    const thin = Math.min(w, h, d);
+    if (thin === w && w !== d) return slab(d, h, w, r).rotateY(Math.PI / 2);
+    if (thin === h && h !== d) return slab(w, d, h, r).rotateX(Math.PI / 2);
+    return slab(w, h, d, r);
+  });
+
+const slab = (w: number, h: number, d: number, r: number): BufferGeometry => {
+  if (Math.min(w, h) < 0.03) return new BoxGeometry(w, h, d);
+  const round = cornerOf(w, h, r);
+  const bevel = Math.min(d * 0.35, round * 0.6, 0.035);
+  const x = w / 2 - bevel;
+  const y = h / 2 - bevel;
+  const c = Math.max(0.001, round - bevel);
+  const face = new Shape();
+  face.moveTo(-x + c, -y).lineTo(x - c, -y);
+  face.absarc(x - c, -y + c, c, -Math.PI / 2, 0, false).lineTo(x, y - c);
+  face.absarc(x - c, y - c, c, 0, Math.PI / 2, false).lineTo(-x + c, y);
+  face.absarc(-x + c, y - c, c, Math.PI / 2, Math.PI, false).lineTo(-x, -y + c);
+  face.absarc(-x + c, -y + c, c, Math.PI, Math.PI * 1.5, false);
+  const depth = Math.max(0.001, d - bevel * 2);
+  const made = new ExtrudeGeometry(face, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 7 });
+  made.translate(0, 0, -depth / 2);
+  return toCreasedNormals(made, 0.7);
+};
 
 /** A plain box that grows upward from its base: for bars. */
 export const bar = (w: number, d: number): BufferGeometry =>
@@ -108,7 +167,7 @@ export const bar = (w: number, d: number): BufferGeometry =>
 
 /** A column with softened corners. `stretch` sets its height without squashing them. */
 export const column = (w: number, d: number): BufferGeometry => {
-  const made = new RoundedBoxGeometry(w, 1, d, 3, Math.min(0.035, w / 4, d / 3));
+  const made = new RoundedBoxGeometry(w, 1, d, 3, Math.min(0.06, w / 4, d / 2.2));
   made.userData.rest = Float32Array.from(made.attributes.position!.array);
   made.boundingSphere = new Sphere(new Vector3(), 12);
   return made;

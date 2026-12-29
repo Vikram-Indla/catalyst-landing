@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { CHAPTERS, PIECES } from "@/story/story";
+
 import { ar } from "./ar";
 import { en } from "./en";
 import { pricing, priceText } from "./plans";
@@ -30,12 +32,11 @@ describe("page content", () => {
     expect([...strings(en), ...strings(ar)].filter((text) => text.trim() === "")).toEqual([]);
   });
 
-  it("tells one story for each of the eight modules", () => {
-    expect(en.stories.map((story) => story.id)).toEqual([
-      "strata", "project", "product", "release", "test", "incident", "tasks", "folio",
-    ]);
-    expect(en.stories[0]!.subs).toHaveLength(9);
-    expect(en.stories.every((story) => story.pains.length >= 3 && story.subs.length >= 5)).toBe(true);
+  it("shows the same six pieces of work on the first screen and in the story", () => {
+    expect(en.goal.work).toHaveLength(PIECES);
+    expect(en.journey.chapters).toHaveLength(CHAPTERS);
+    expect(en.screen.menu).toContain(en.screen.current);
+    expect(ar.screen.menu).toContain(ar.screen.current);
   });
 });
 

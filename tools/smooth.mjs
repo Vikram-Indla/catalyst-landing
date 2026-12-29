@@ -10,7 +10,8 @@ await page.waitForTimeout(5000);
 const result = await page.evaluate(async () => {
   const gl = document.createElement("canvas").getContext("webgl2");
   const info = gl.getExtension("WEBGL_debug_renderer_info");
-  const end = document.querySelector("#top").offsetHeight - innerHeight;
+  const story = document.querySelector("#story");
+  const end = story.offsetTop + story.offsetHeight - innerHeight;
   const times = [];
   const start = performance.now();
   let last = start;

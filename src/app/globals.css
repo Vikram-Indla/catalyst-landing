@@ -1,19 +1,21 @@
 /*
  * Every colour, font, radius and shadow here comes from Catalyst-One's design tokens (styles/catalyst-tokens.css).
- * The short names below only point at those tokens. The film is always dark, so it uses the dark theme's values.
+ * The short names below only point at those tokens. The film follows the page's theme.
  */
 :root {
-  --ink-950: #18191a; /* dark elevation-surface-sunken */
-  --ink-900: #1f1f21; /* dark elevation-surface */
-  --ink-800: #242528; /* dark elevation-surface-raised */
-  --ink-line: #e3e4f21f; /* dark color-border */
-  --on-ink: #e6e7ea;
-  --on-ink-soft: #a9abaf; /* dark color-text-subtle */
+  --film: #f3f7fd; /* elevation-surface-sunken under a wash of background-brand-subtlest */
+  --film-glow: #dbe8fd;
+  --ink-950: var(--c1-elevation-surface-sunken);
+  --ink-900: var(--c1-elevation-surface);
+  --ink-800: var(--c1-elevation-surface-sunken);
+  --ink-line: var(--c1-color-border);
+  --on-ink: var(--c1-color-text);
+  --on-ink-soft: var(--c1-color-text-subtle);
   --blue: #1868db; /* color-background-brand-bold */
   --blue-hover: #1558bc;
-  --sky: #8fb8f6; /* blue 300 */
-  --violet: #d8a0f7; /* dark color-text-accent-purple */
-  --green: #4bce97; /* green 400 */
+  --sky: var(--c1-color-link);
+  --violet: var(--c1-color-text-accent-purple);
+  --green: var(--c1-color-text-success);
 
   --bg: var(--c1-elevation-surface-sunken);
   --surface: var(--c1-elevation-surface);
@@ -46,7 +48,10 @@
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
+html:root[data-theme="dark"] {
+  --film: #1b1c1e;
+  --film-glow: #1c2b42;
+  --ink-800: var(--c1-elevation-surface-raised);
   color-scheme: dark;
 }
 
@@ -265,7 +270,7 @@ input {
 }
 
 .onInk .btn[data-look="quiet"] {
-  border-color: var(--quiet-line, rgb(227 228 242 / 32%));
+  border-color: var(--quiet-line, var(--c1-color-border-bold));
   color: var(--on-ink);
 }
 

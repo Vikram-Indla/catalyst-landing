@@ -20,7 +20,7 @@ export function Footer({ content, locale }: { readonly content: Content; readonl
           </div>
           <nav className={styles.footerCol} aria-label={footer.product}>
             <h2>{footer.product}</h2>
-            <a href="#strata">{nav.modules}</a>
+            <a href="#story">{nav.story}</a>
             <a href="#more">{nav.more}</a>
             <a href="#security">{nav.security}</a>
             <a href="#plans">{nav.plans}</a>

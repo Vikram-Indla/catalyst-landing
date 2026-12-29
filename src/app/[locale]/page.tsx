@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation";
 
-import { Beats } from "@/components/film/beats";
-import { Film } from "@/components/film/film";
+import { Hero } from "@/components/hero/hero";
+import { Journey } from "@/components/journey/journey";
 import { Coverage } from "@/components/sections/coverage";
 import { Faq } from "@/components/sections/faq";
-import { Flow } from "@/components/sections/flow";
 import { Plans } from "@/components/sections/plans";
 import { Request } from "@/components/sections/request";
 import { Security } from "@/components/sections/security";
@@ -24,10 +23,8 @@ export default async function LandingPage({ params }: { readonly params: Promise
       </a>
       <Header locale={locale} nav={content.nav} />
       <main id="main">
-        <Film rtl={directionOf(locale) === "rtl"} label={content.stage.label}>
-          <Beats content={content} />
-        </Film>
-        <Flow flow={content.flow} />
+        <Hero content={content} rtl={directionOf(locale) === "rtl"} />
+        <Journey content={content} rtl={directionOf(locale) === "rtl"} />
         <Coverage coverage={content.coverage} />
         <Security security={content.security} />
         <Plans content={content} locale={locale} />

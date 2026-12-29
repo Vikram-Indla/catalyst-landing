@@ -1,5 +1,5 @@
 // Takes screenshots of the running site for review. Usage: node tools/shots.mjs <name> <url> <width> <height> <y1,y2,...>
-// y values are fractions of the film (0..1) when prefixed with "f", otherwise pixels; "end" scrolls to the bottom.
+// Each y is pixels, "#id", "end", or "t1.5": that moment of the story.
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
 
@@ -19,18 +19,15 @@ const errors = [];
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 page.on("pageerror", (e) => errors.push(String(e)));
 await page.goto(url, { waitUntil: "networkidle" });
-await page.waitForTimeout(7000);
+await page.waitForTimeout(3000);
 for (const at of list.split(",")) {
   const y = await page.evaluate((at) => {
-    const film = document.querySelector("#top");
     const total = document.documentElement.scrollHeight - innerHeight;
     if (at === "end") return total;
-    if (at.startsWith("f")) return Math.round((film.offsetHeight - innerHeight) * Number(at.slice(1)));
     if (at.startsWith("#")) return Math.round(document.querySelector(at).getBoundingClientRect().top + scrollY - 70);
-    if (at.startsWith("b")) {
-      const [i, p = "0"] = at.slice(1).split("+");
-      const beat = document.querySelector(`section[data-beat="${i}"]`);
-      return Math.round(beat.offsetTop + beat.offsetHeight * Number(p));
+    if (at.startsWith("t")) {
+      const story = document.querySelector("#story");
+      return Math.round(story.offsetTop + ((story.offsetHeight - innerHeight) * Number(at.slice(1))) / 3);
     }
     return Number(at);
   }, at);

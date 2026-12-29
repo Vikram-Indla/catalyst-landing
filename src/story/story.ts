@@ -1,20 +1,17 @@
 /**
- * The film's shared state. The page writes `target` as it scrolls; the 3D scene reads it every frame.
+ * The story's shared state. The page writes `target` as it scrolls; the 3D scene reads `t` every frame.
  * Nothing here goes through React state, so scrolling never re-renders the page.
  */
-/** The hero, then one story for each module: STRATA, Project, Product, Release, Test, Incident, Tasks and Folio. */
-export const BEATS = 9;
 
-/** Each story opens on the problem. Up to this fraction of its beat the scene holds the "before"; then it resolves. */
-export const BEFORE = 0.3;
+/** One goal; the six pieces of work it becomes; those pieces moving across a board. */
+export const CHAPTERS = 3;
+export const PIECES = 6;
 
 export const story = {
-  /** Where the scroll is: beat index plus the fraction of that beat scrolled past. 0..BEATS. */
+  /** Where the scroll is: chapter index plus the fraction of it scrolled past. 0..CHAPTERS. */
   target: 0,
-  /** `target`, smoothed. The scene reads this one. */
+  /** `target`, smoothed. */
   t: 0,
-  /** 0..1 over the first seconds after the scene appears. */
-  intro: 0,
   /** Pointer position, -1..1, for a slight parallax. */
   px: 0,
   py: 0,
@@ -26,101 +23,71 @@ export const story = {
 };
 
 export const clamp01 = (x: number): number => (x < 0 ? 0 : x > 1 ? 1 : x);
-export const smooth = (x: number): number => x * x * (3 - 2 * x);
+/** An unhurried ease: it leaves gently, carries its speed, and settles slowly. */
+export const glide = (x: number): number => 1 - Math.pow(1 - x * x * (3 - 2 * x), 1.7);
 export const lerp = (a: number, b: number, k: number): number => a + (b - a) * k;
+/** 0 before `from`, 1 after `to`, eased between. */
+export const span = (t: number, from: number, to: number): number => glide(clamp01((t - from) / (to - from)));
 
-/**
- * How far beat `i`'s own story has played, 0..1. It holds at 0 through the "before" part of the beat, so the visitor
- * stays with the problem first, then plays as they scroll on, and is done before the camera leaves.
- */
-export const anim = (i: number, t: number = story.t): number => clamp01((t - (i + BEFORE)) / 0.4);
+/** The chapter whose words are on screen. */
+export const chapterAt = (t: number): number => Math.min(CHAPTERS - 1, Math.max(0, Math.floor(t + 0.06)));
+/** The moment that stands for a chapter when motion is reduced. */
+export const settled = (chapter: number): number => [0.7, 1.75, 3][chapter] ?? CHAPTERS;
 
-/** A sub-window of an animation: 0 before `from`, 1 after `to`. */
-export const part = (a: number, from: number, to: number): number =>
-  clamp01((a - from) / (to - from));
-
-/** The camera's move to the next beat, 0..1, given the fraction of beat `i` scrolled past. The hero leaves sooner. */
-export const travel = (fraction: number, i: number): number =>
-  smooth(i === 0 ? clamp01((fraction - 0.46) / 0.5) : clamp01((fraction - 0.84) / 0.16));
-
-/** The settled point of a beat, used when motion is reduced: its animation finished, the camera at rest. */
-export const settled = (i: number): number => (i === 0 ? 0.44 : i + 0.78);
-
-type Vec = readonly [number, number, number];
-
-/** Where each beat's objects stand in the world. */
-export const STATION: readonly Vec[] = [
-  [0, 0, 0],
-  [18, 1.95, -5],
-  [36, 0, 2],
-  [54, 0, -4],
-  [72, 0, 3],
-  [90, 0.9, -3],
-  [108, 0.9, 2],
-  [126, 0.9, -4],
-  [144, 0, 2],
-];
-
-interface Pose {
-  /** Camera position and look-at point, relative to the beat's station. */
-  readonly at: Vec;
-  readonly look: Vec;
-  /** +1 puts the objects on the trailing side of the page, -1 on the leading side. */
-  readonly side: number;
-  /** How far the camera stands on a phone, as a share of its distance: smaller is closer. */
-  readonly phone?: number;
+export interface Place {
+  x: number;
+  y: number;
+  z: number;
+  /** How far the piece has come out from behind the goal, 0..1. */
+  out: number;
+  /** 0 to do, 1 in progress, 2 done. */
+  state: number;
 }
 
-const POSES: readonly Pose[] = [
-  { at: [-1.7, 0.95, 13.4], look: [0, 0.05, 0], side: 1 },
-  { at: [0.6, 0.1, 17.8], look: [0, -0.45, 0], side: -1, phone: 0.84 },
-  { at: [-2.2, 9.6, 10], look: [0, 0.2, -0.7], side: 1 },
-  { at: [2.2, 8.4, 11], look: [0, 0.2, -0.7], side: -1 },
-  { at: [-2.8, 1.9, 12.4], look: [0.2, 0.2, 0], side: 1 },
-  { at: [1.8, 1.4, 14.2], look: [0, -0.65, 0], side: -1, phone: 0.82 },
-  { at: [-1.8, 1.4, 13.6], look: [0, -0.65, 0], side: 1, phone: 0.8 },
-  { at: [1.8, 1.4, 13.8], look: [0, -0.65, 0], side: -1, phone: 0.82 },
-  { at: [-3.4, 3.4, 6.9], look: [0, 0.2, 0], side: 1 },
-  { at: [3.4, 9.5, 17], look: [0, 0, 0], side: 0 },
-];
+/** The board's lanes, across; the slots in a lane, down. */
+export const LANE = 2.16;
+const slot = (row: number): number => 0.62 - row * 0.68;
+const COLUMN = 2.16;
 
-export interface Shot {
-  px: number;
-  py: number;
-  pz: number;
-  tx: number;
-  ty: number;
-  tz: number;
-  side: number;
-  phone: number;
-}
+/** Later than the story lasts. */
+const NEVER = 99;
+/** When piece `n` starts and is done, in story time. The fifth is still being worked on at the end, the sixth waits. */
+const starts = (n: number): number => (n < 5 ? 2.28 + n * 0.08 : NEVER);
+const finishes = (n: number): number => (n < 4 ? 2.46 + n * 0.1 : NEVER);
 
-const world = (i: number): { p: Vec; l: Vec; side: number; phone: number } => {
-  const pose = POSES[Math.min(i, POSES.length - 1)]!;
-  const s = STATION[Math.min(i, STATION.length - 1)]!;
-  return {
-    p: [s[0] + pose.at[0], s[1] + pose.at[1], s[2] + pose.at[2]],
-    l: [s[0] + pose.look[0], s[1] + pose.look[1], s[2] + pose.look[2]],
-    side: pose.side,
-    phone: pose.phone ?? 0.92,
-  };
-};
+const begunAt = (n: number, t: number): number => span(t, starts(n), starts(n) + 0.16);
+const endedAt = (n: number, t: number): number => span(t, finishes(n), finishes(n) + 0.16);
 
-/** The camera at film time `t`: at rest on a beat, then easing to the next. Writes into `out`. */
-export function shotAt(t: number, out: Shot): Shot {
-  const clamped = Math.min(Math.max(t, 0), BEATS);
-  const i = Math.min(Math.floor(clamped), BEATS - 1);
-  const k = travel(clamped - i, i);
-  const a = world(i);
-  const b = world(i + 1);
-  out.px = lerp(a.p[0], b.p[0], k);
-  out.py = lerp(a.p[1], b.p[1], k) + Math.sin(k * Math.PI) * 1.1;
-  out.pz = lerp(a.p[2], b.p[2], k) + Math.sin(k * Math.PI) * 2.2;
-  out.tx = lerp(a.l[0], b.l[0], k);
-  out.ty = lerp(a.l[1], b.l[1], k);
-  out.tz = lerp(a.l[2], b.l[2], k);
-  out.side = lerp(a.side, b.side, k);
-  out.phone = lerp(a.phone, b.phone, k);
+/** Where piece `n` is at story time `t`. Writes into `out`. */
+export function placeOf(n: number, t: number, out: Place): Place {
+  const born = span(t, 0.92 + n * 0.05, 1.4 + n * 0.05);
+  const across = ((n % 3) - 1) * COLUMN;
+  const down = n < 3 ? -0.1 : -1.5;
+  const onBoard = span(t, 1.86 + n * 0.03, 2.2 + n * 0.03);
+  const begun = begunAt(n, t);
+  const ended = endedAt(n, t);
+  // As the pieces ahead leave a lane, the ones behind move up.
+  let waiting = n;
+  let ahead = 0;
+  for (let m = 0; m < n; m++) {
+    waiting -= begunAt(m, t);
+    ahead += begunAt(m, t) - endedAt(m, t);
+  }
+  const lane = -LANE + (begun + ended) * LANE;
+  const row = lerp(lerp(slot(waiting), slot(ahead), begun), slot(n), ended);
+  out.x = lerp(lerp(0, across, born), lane, onBoard);
+  out.y = lerp(lerp(1.9, down, born), row, onBoard);
+  const carried = Math.sin(begun * Math.PI) + Math.sin(ended * Math.PI) + Math.sin(onBoard * Math.PI) * 0.6;
+  out.z = lerp(-0.35, 0, born) + carried * 0.45;
+  out.out = born;
+  out.state = begun + ended;
   return out;
 }
 
+const seen: Place = { x: 0, y: 0, z: 0, out: 0, state: 0 };
+/** How many pieces are done at story time `t`, counting a piece on its way as a part. */
+export const doneAt = (t: number): number => {
+  let total = 0;
+  for (let n = 0; n < PIECES; n++) total += Math.max(0, placeOf(n, t, seen).state - 1);
+  return total;
+};

@@ -2,6 +2,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 
 import { BOX as TALL, inkMaterial, inkTexture, PX } from "./ink";
+import { type InkName, inks } from "./kit";
 import { GROW, sceneFont } from "./label";
 
 const WIDE = 384;
@@ -15,11 +16,11 @@ interface CountProps {
   readonly size?: number;
   readonly at?: readonly [number, number, number];
   readonly align?: "start" | "center" | "end";
-  readonly color?: string;
+  readonly color?: InkName;
 }
 
 /** A number in the scene that counts as the story plays. It redraws only when the figure it shows changes. */
-export function Count({ value, suffix = "", tenths, size = 0.1, at = [0, 0, 0], align = "start", color = "#e6e7ea" }: CountProps) {
+export function Count({ value, suffix = "", tenths, size = 0.1, at = [0, 0, 0], align = "start", color = "text" }: CountProps) {
   const shown = useRef("");
   const drawn = useMemo(() => {
     const canvas = document.createElement("canvas");
@@ -46,7 +47,7 @@ export function Count({ value, suffix = "", tenths, size = 0.1, at = [0, 0, 0], 
     pen.clearRect(0, 0, WIDE, TALL);
     pen.font = `653 ${PX}px ${sceneFont(false)}`;
     pen.fillStyle = "#fff";
-    drawn.material.color.set(now === null ? "#96999e" : color);
+    drawn.material.color.set(inks[now === null ? "faint" : color]);
     pen.textBaseline = "middle";
     pen.textAlign = align === "center" ? "center" : align === "start" ? "left" : "right";
     pen.direction = "ltr";

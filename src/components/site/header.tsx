@@ -8,26 +8,12 @@ import { type Locale, site } from "@/content/site";
 
 import { BrandMark, CloseIcon, GlobeIcon, MenuIcon, MoonIcon, SunIcon } from "./marks";
 import styles from "./site.module.css";
-
-const THEME_EVENT = "catalyst-theme";
-const subscribe = (notify: () => void) => {
-  window.addEventListener(THEME_EVENT, notify);
-  return () => window.removeEventListener(THEME_EVENT, notify);
-};
-const isDark = () => document.documentElement.dataset.theme === "dark";
+import { isDark, setTheme, subscribeTheme } from "./theme";
 
 function ThemeToggle({ nav }: { readonly nav: Content["nav"] }) {
-  const dark = useSyncExternalStore(subscribe, isDark, () => false);
-  const toggle = () => {
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("catalyst-theme", next);
-    } catch {}
-    window.dispatchEvent(new Event(THEME_EVENT));
-  };
+  const dark = useSyncExternalStore(subscribeTheme, isDark, () => false);
   return (
-    <button type="button" className={styles.iconButton} onClick={toggle} aria-label={dark ? nav.themeLight : nav.themeDark}>
+    <button type="button" className={styles.iconButton} onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? nav.themeLight : nav.themeDark}>
       {dark ? <SunIcon /> : <MoonIcon />}
     </button>
   );
@@ -44,8 +30,7 @@ export function Header({ locale, nav }: HeaderProps) {
   const menuButton = useRef<HTMLButtonElement>(null);
   const other: Locale = locale === "en" ? "ar" : "en";
   const links = [
-    { href: "#strata", label: nav.modules },
-    { href: "#flow", label: nav.flow },
+    { href: "#story", label: nav.story },
     { href: "#security", label: nav.security },
     { href: "#plans", label: nav.plans },
     { href: "#questions", label: nav.questions },

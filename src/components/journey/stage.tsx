@@ -1,16 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { isDark, subscribeTheme } from "@/components/site/theme";
+import type { Content } from "@/content";
 import { story } from "@/story/story";
 
-import styles from "./film.module.css";
-import { Stills } from "./stills";
+import styles from "./journey.module.css";
 
 const Scene = dynamic(() => import("../three/scene"), { ssr: false });
-
-type Mode = "pending" | "scene" | "stills";
 
 const canUseWebGL = (): boolean => {
   if (new URLSearchParams(location.search).get("webgl") === "0") return false;
@@ -23,26 +22,28 @@ const canUseWebGL = (): boolean => {
 };
 
 /**
- * What stays in view behind the beats. It paints still drawings at once; then, after the first paint and only where
- * WebGL works, it loads the 3D scene and fades it in over them. The scene renders only while the stage is on screen
- * and the tab is visible, at a capped pixel ratio.
+ * The objects beside the words. A plain drawing of the goal and its work stands there first, and stays where WebGL
+ * does not work; elsewhere the 3D scene takes its place. The scene runs only while it is on screen.
  */
-export function Stage({ label }: { readonly label: string }) {
+export function Stage({ content }: { readonly content: Content }) {
   const element = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<Mode>("pending");
+  const [scene, setScene] = useState(false);
   const [ready, setReady] = useState(false);
-  const [live, setLive] = useState(true);
+  const [live, setLive] = useState(false);
   const [still, setStill] = useState(false);
   const [maxDpr, setMaxDpr] = useState(1.5);
+  const [shadows, setShadows] = useState(true);
+  const dark = useSyncExternalStore(subscribeTheme, isDark, () => false);
 
   useEffect(() => {
     let cancelled = false;
     const start = () => {
       if (cancelled) return;
       const coarse = matchMedia("(pointer: coarse)").matches;
-      setMaxDpr(Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.5));
+      setMaxDpr(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 1.75));
+      setShadows(!coarse);
       setStill(story.reduced);
-      setMode(canUseWebGL() ? "scene" : "stills");
+      setScene(canUseWebGL());
     };
     const idle = window.requestIdleCallback?.(start, { timeout: 1200 }) ?? window.setTimeout(start, 300);
     return () => {
@@ -55,12 +56,15 @@ export function Stage({ label }: { readonly label: string }) {
   useEffect(() => {
     const node = element.current;
     if (!node) return;
-    let seen = true;
+    let seen = false;
     const sync = () => setLive(seen && document.visibilityState === "visible");
-    const observer = new IntersectionObserver(([entry]) => {
-      seen = entry?.isIntersecting ?? true;
-      sync();
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        seen = entry?.isIntersecting ?? true;
+        sync();
+      },
+      { rootMargin: "30% 0px" },
+    );
     observer.observe(node);
     document.addEventListener("visibilitychange", sync);
     const onPointer = (event: PointerEvent) => {
@@ -79,14 +83,20 @@ export function Stage({ label }: { readonly label: string }) {
   const onReady = useCallback(() => setReady(true), []);
 
   return (
-    <div ref={element} className={styles.stage} role="img" aria-label={label} data-ready={ready} data-mode={mode}>
-      <Stills />
-      {mode === "scene" ? (
+    <div ref={element} className={styles.stage} role="img" aria-label={content.journey.label} data-ready={ready}>
+      <div className={styles.drawing}>
+        <p className={styles.drawnGoal}>{content.goal.title}</p>
+        <ul>
+          {content.goal.work.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      </div>
+      {scene ? (
         <div className={styles.canvas}>
-          <Scene live={live} still={still} maxDpr={maxDpr} onReady={onReady} />
+          <Scene live={live} still={still} maxDpr={maxDpr} theme={dark ? "dark" : "light"} shadows={shadows} onReady={onReady} />
         </div>
       ) : null}
-      <div className={styles.shade} />
     </div>
   );
 }
