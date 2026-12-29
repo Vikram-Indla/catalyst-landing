@@ -20,7 +20,8 @@ export function Rig() {
   const frame = useRef("");
 
   useFrame((state, delta) => {
-    const dt = Math.min(delta, 0.05);
+    // The spring is exact for any step, so a slow computer still arrives on time; the cap is for a tab that was away.
+    const dt = Math.min(delta, 0.25);
     if (story.reduced || !started.current) {
       story.t = story.target;
       speed.current = 0;

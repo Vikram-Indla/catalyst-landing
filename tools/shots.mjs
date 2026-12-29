@@ -27,7 +27,7 @@ for (const at of list.split(",")) {
     if (at.startsWith("#")) return Math.round(document.querySelector(at).getBoundingClientRect().top + scrollY - 70);
     if (at.startsWith("t")) {
       const story = document.querySelector("#story");
-      return Math.round(story.offsetTop + ((story.offsetHeight - innerHeight) * Number(at.slice(1))) / 3);
+      return Math.round(story.offsetTop + ((story.offsetHeight - innerHeight) * Number(at.slice(1))) / 11);
     }
     return Number(at);
   }, at);

@@ -9,7 +9,6 @@ export function Coverage({ coverage }: { readonly coverage: Content["coverage"] 
     <section className="section" id="more" aria-labelledby="more-title">
       <div className="container">
         <div className="sectionHead">
-          <p className="eyebrow">{coverage.eyebrow}</p>
           <h2 id="more-title" className="title">
             {coverage.title}
           </h2>
@@ -29,11 +28,8 @@ export function Coverage({ coverage }: { readonly coverage: Content["coverage"] 
         </div>
 
         <ul className={styles.hubGrid}>
-          {coverage.hubs.map((hub, i) => (
+          {coverage.hubs.map((hub) => (
             <li key={hub.name} className={styles.card}>
-              <span className={`${styles.cardIndex} num`} aria-hidden>
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <h3>{hub.name}</h3>
               <p>{hub.text}</p>
               <ul className={styles.ticks}>

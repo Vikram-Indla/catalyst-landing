@@ -11,7 +11,6 @@ export function Request({ content }: { readonly content: Content }) {
     <section className="section" data-band id="request" aria-labelledby="request-title">
       <div className={`container ${styles.request}`}>
         <div className={styles.requestAside}>
-          <p className="eyebrow">{request.eyebrow}</p>
           <h2 id="request-title" className="title">
             {request.title}
           </h2>

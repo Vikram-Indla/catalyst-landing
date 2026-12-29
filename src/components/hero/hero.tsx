@@ -28,7 +28,6 @@ export function Hero({ content, rtl }: { readonly content: Content; readonly rtl
       </div>
       <div className={`container ${styles.show}`}>
         <Screen content={content} rtl={rtl} />
-        <p className={styles.example}>{hero.example}</p>
       </div>
       <span className={styles.line} aria-hidden />
     </section>

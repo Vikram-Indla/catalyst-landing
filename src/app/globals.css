@@ -154,43 +154,6 @@ input {
 }
 
 /* Type */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.eyebrow::before {
-  content: "";
-  inline-size: 1.5rem;
-  block-size: 1px;
-  background: currentcolor;
-}
-
-:lang(ar) .eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  letter-spacing: 0;
-}
-
-.onInk .eyebrow {
-  color: var(--sky);
-}
-
-.eyebrow[data-tone="violet"] {
-  color: var(--violet-text);
-}
-
-.onInk .eyebrow[data-tone="violet"] {
-  color: var(--violet);
-}
-
 .title {
   font-size: clamp(1.9rem, 3.4vw, 2.9rem);
   font-weight: var(--c1-font-heading-weight);

@@ -8,7 +8,6 @@ export function Faq({ faq }: { readonly faq: Content["faq"] }) {
     <section className="section" id="questions" aria-labelledby="questions-title">
       <div className={`container ${styles.faq}`}>
         <div className="sectionHead">
-          <p className="eyebrow">{faq.eyebrow}</p>
           <h2 id="questions-title" className="title">
             {faq.title}
           </h2>

@@ -31,7 +31,6 @@ export const en = {
     lede: "Catalyst is one system for strategy, projects, releases, incidents and results. Set a goal, see who is delivering it, and see whether it worked.",
     primary: "Request access",
     secondary: "Follow one goal",
-    example: "Example data",
   },
   /** The product screen on the first view. Menu names are the product's own; the goal and its figures are an example. */
   screen: {
@@ -39,7 +38,8 @@ export const en = {
     search: "Search catalyst",
     create: "Create",
     hub: "STRATA",
-    menu: ["Command Centre", "Themes", "OKRs", "Project cards", "Risks", "KPI library", "Executive Review"],
+    areas: ["Strategy Management","Strategy Execution","Value Management","Balanced Scorecard","Measurement","Governance","Integration","Reporting","Administration"],
+    menu: ["Command Centre","Themes","OKRs"],
     current: "OKRs",
     status: "On track",
     owner: "Owner",
@@ -64,27 +64,57 @@ export const en = {
     work: ["Application form", "Document check", "Fee payment", "Status messages", "Site visit booking", "Reviewer screen"],
   },
   journey: {
-    label: "The goal card, the six pieces of work it becomes, and those pieces moving across a board.",
-    chapters: [
-      {
-        module: "Strategy",
-        title: "It starts with one goal.",
-        body: "A permit takes 30 days. It should take 10. In Catalyst that goal has an owner, a measure and a date.",
-      },
-      {
-        module: "Projects",
-        title: "The goal becomes work.",
-        body: "Six pieces, each with an owner. Every one stays tied to the goal, so nobody has to ask why it exists.",
-      },
-      {
-        module: "Boards",
-        title: "Work moves. The goal knows.",
-        body: "Teams move their own cards. Leaders open the goal and see how much is finished, without asking for a report.",
-      },
+    label: "One goal followed through every module: STRATA, ideas, project, test, release, incident, tasks and Folio.",
+    modules: ["STRATA", "Ideation and Product", "Project", "Test", "Release", "Incident", "Tasks", "Folio"],
+    result: "The result",
+    /** What each step says. When each one appears is set by `STEPS` in src/story/story.ts. */
+    steps: [
+      { title: "Strategy, spread over nine files.", body: "Goals, projects, savings, scores, decisions. Which ones are slipping?" },
+      { title: "Now it is one page.", body: "STRATA gives each its place, from the first goal to the board pack. It is an idea of our own: the strategy and the work behind it, together." },
+      { title: "Eight ideas to fix the worst one.", body: "Usually, the loudest wins." },
+      { title: "Here, the useful ones win.", body: "Ideas are scored side by side. Six go forward, two wait, and anyone can see why." },
+      { title: "Six ideas become six pieces of work.", body: "Each has an owner, and stays tied to the goal it serves." },
+      { title: "You can watch it move.", body: "Teams move their own cards. Open the goal to see what is finished, without asking for a report." },
+      { title: "Finished is not the same as working.", body: "So every piece is turned over and checked." },
+      { title: "One of the six was not ready.", body: "Fee payment failed three checks. The team fixed it and ran it again, before the public ever saw it." },
+      { title: "Thursday, 21:00. Can it go live?", body: "Not yet. Three people still have to say yes." },
+      { title: "Three yeses, then live.", body: "Quality, security and the business sign off in turn. You always know who is holding it." },
+      { title: "Nine minutes in production. A warning.", body: "Payments are slowing down." },
+      { title: "Fixed before most people noticed.", body: "One incident, one owner, one clock. Back to normal with 22 minutes to spare." },
+      { title: "The fix leaves twenty small jobs.", body: "Nine of them landed on one person." },
+      { title: "By lunch, everyone has five.", body: "The team shares one list, so work goes to whoever has room." },
+      { title: "A year later, someone asks why.", body: "The people who fixed it have moved on." },
+      { title: "The answer is still here.", body: "Folio keeps the page beside the work it explains. One search finds it." },
+      { title: "30 days became 10.", body: "The same goal, now on track. You can walk back through everything that moved it." },
     ],
   },
+  /** Words and figures inside the 3D scene. All of them are an example. */
+  scene: {
+    status: { off: "Off track", risk: "At risk", late: "Overdue", good: "On track", critical: "Critical", fixed: "Resolved", pass: "Passed", fail: "Failed", wait: "Waiting", yes: "Approved", live: "Live", next: "Go", later: "Later" },
+    /** One from each STRATA area, in the order of `screen.areas`. */
+    measures: [
+      { name: "Permit approval", value: "30 days" },
+      { name: "Digital services", value: "64%" },
+      { name: "Savings to date", value: "42%" },
+      { name: "Overall score", value: "71" },
+      { name: "Values not entered", value: "6" },
+      { name: "Decisions still open", value: "4" },
+      { name: "Jira items matched", value: "98%" },
+      { name: "Board pack sections", value: "5 of 8" },
+      { name: "Set-up changes", value: "2" },
+    ],
+    waiting: ["Mobile app", "Chat assistant"],
+    checks: "checks passed",
+    gates: ["Quality", "Security", "Business"],
+    release: "Release 1.0",
+    response: "Payment time, seconds",
+    clock: "minutes left to fix",
+    people: ["Sara", "Omar", "Lina", "Fahad"],
+    overdue: "overdue",
+    query: "why did payments slow down",
+    found: "What happened, and how we fixed it",
+  },
   coverage: {
-    eyebrow: "More in Catalyst",
     title: "And the rest of what the work needs.",
     body: "The modules share one set of work item types, one view of people and capacity, and one place to shape it all to your organisation.",
     typesLabel: "Work item types",
@@ -104,7 +134,6 @@ export const en = {
     ],
   },
   security: {
-    eyebrow: "Security and governance",
     title: "Built so the record can be trusted.",
     body: "Governance is part of how Catalyst works, in every module.",
     points: [
@@ -136,7 +165,6 @@ export const en = {
     note: "Hosting, data location and any certification depend on how Catalyst is deployed for you. Ask us in your request.",
   },
   plans: {
-    eyebrow: "Plans",
     title: "A plan for where you are now.",
     body: "Start with the work hubs, add STRATA when strategy comes in, or pay as you go across the whole organisation.",
     sample: "Sample prices",
@@ -145,7 +173,6 @@ export const en = {
     includes: "Includes",
   },
   faq: {
-    eyebrow: "Questions",
     title: "Good questions, short answers.",
     items: [
       {
@@ -175,7 +202,6 @@ export const en = {
     ],
   },
   request: {
-    eyebrow: "Request access",
     title: "Ask for access to Catalyst.",
     body: "Tell us who is asking and where to reply. That is all we need to start.",
     asideTitle: "What happens next",

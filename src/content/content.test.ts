@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CHAPTERS, PIECES } from "@/story/story";
+import { MEASURES, PIECES } from "@/story/story";
 
 import { ar } from "./ar";
 import { en } from "./en";
@@ -34,7 +34,8 @@ describe("page content", () => {
 
   it("shows the same six pieces of work on the first screen and in the story", () => {
     expect(en.goal.work).toHaveLength(PIECES);
-    expect(en.journey.chapters).toHaveLength(CHAPTERS);
+    expect(en.screen.areas).toHaveLength(MEASURES);
+    expect(en.scene.measures).toHaveLength(MEASURES);
     expect(en.screen.menu).toContain(en.screen.current);
     expect(ar.screen.menu).toContain(ar.screen.current);
   });

@@ -6,8 +6,11 @@ import { type Group, Mesh, MeshStandardMaterial, PCFShadowMap } from "three";
 
 import { story } from "@/story/story";
 
-import { Gap, Goal, goalAt } from "./goal";
-import { applyTheme, disposeKit, mat, rod, type Theme } from "./kit";
+import { Goal, Result } from "./goal";
+import { applyTheme, disposeKit, type Theme } from "./kit";
+import { Incident, Release } from "./live";
+import { Measures } from "./measures";
+import { Folio, Tasks } from "./people";
 import { Rig } from "./rig";
 import { Work } from "./work";
 
@@ -24,18 +27,7 @@ interface SceneProps {
 
 const REACH = 7;
 
-/** The line the goal hangs from. It meets the line below the first screen; on a narrow page the words are there instead. */
-function Hanger() {
-  const line = useRef<Mesh>(null);
-  useFrame(() => {
-    if (!line.current) return;
-    line.current.visible = !story.narrow;
-    line.current.position.y = goalAt(story.t).y + 6.6;
-  });
-  return <mesh ref={line} geometry={rod(0.017, 12)} material={mat.sky} position={[0, 8, 0]} />;
-}
-
-/** The whole world: one goal and its work, lit softly, turning a little as the story moves on. */
+/** The whole world: one goal and everything that happens to it, lit softly, turning a little as the story moves on. */
 function World({ theme, shadows, onReady }: Pick<SceneProps, "theme" | "shadows" | "onReady">) {
   useState(() => applyTheme(theme));
   const { scene, invalidate } = useThree();
@@ -61,7 +53,7 @@ function World({ theme, shadows, onReady }: Pick<SceneProps, "theme" | "shadows"
     if (!group.current) return;
     const time = story.reduced ? 0 : state.clock.elapsedTime;
     const lead = story.rtl ? -1 : 1;
-    const turn = lead * (-0.3 + story.t * 0.07) + (time ? story.px * 0.05 + Math.sin(time * 0.3) * 0.012 : 0);
+    const turn = lead * (Math.sin(story.t * 0.85 - 1.3) * 0.2) + (time ? story.px * 0.05 + Math.sin(time * 0.3) * 0.012 : 0);
     const nod = 0.1 + (time ? story.py * 0.025 + Math.sin(time * 0.37) * 0.006 : 0);
     const k = story.reduced ? 1 : 1 - Math.exp(-Math.min(delta, 0.05) * 5);
     group.current.rotation.y += (turn - group.current.rotation.y) * k;
@@ -86,15 +78,19 @@ function World({ theme, shadows, onReady }: Pick<SceneProps, "theme" | "shadows"
         shadow-camera-top={REACH}
         shadow-camera-bottom={-REACH}
       />
-      <group ref={group} rotation={[0.1, story.rtl ? 0.3 : -0.3, 0]}>
+      <group ref={group} rotation={[0.1, story.rtl ? 0.19 : -0.19, 0]}>
         <mesh position={[0, 0, -0.5]} receiveShadow>
           <planeGeometry args={[40, 30]} />
           <shadowMaterial transparent opacity={theme === "dark" ? 0.3 : 0.075} />
         </mesh>
-        <Hanger />
+        <Measures />
         <Goal />
-        <Gap />
         <Work />
+        <Release />
+        <Incident />
+        <Tasks />
+        <Folio />
+        <Result />
       </group>
     </>
   );

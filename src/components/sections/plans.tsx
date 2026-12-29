@@ -17,7 +17,6 @@ export function Plans({ content, locale }: PlansProps) {
     <section className="section" data-band id="plans" aria-labelledby="plans-title">
       <div className="container">
         <div className="sectionHead">
-          <p className="eyebrow">{plans.eyebrow}</p>
           <h2 id="plans-title" className="title">
             {plans.title}
           </h2>

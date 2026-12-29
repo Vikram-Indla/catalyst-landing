@@ -24,11 +24,6 @@
   font-size: 0.95rem;
 }
 
-.cardIndex {
-  font-size: 0.72rem;
-  color: var(--accent);
-}
-
 .ticks {
   display: grid;
   gap: 0.55rem;

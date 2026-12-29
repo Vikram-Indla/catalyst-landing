@@ -77,7 +77,38 @@
   font-size: 0.75rem;
 }
 
+.area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.6rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The fold mark at the end of an area: down when open, along when closed. */
+.area::after {
+  content: "";
+  flex: none;
+  inline-size: 0.35rem;
+  block-size: 0.35rem;
+  border-block-end: 1.5px solid var(--text-soft);
+  border-inline-end: 1.5px solid var(--text-soft);
+  transform: rotate(-45deg);
+}
+
+[dir="rtl"] .area::after {
+  transform: rotate(45deg);
+}
+
+.area[data-open]::after,
+[dir="rtl"] .area[data-open]::after {
+  transform: translateY(-2px) rotate(45deg);
+}
+
 .item {
+  margin-inline-start: 0.6rem;
   padding: 0.42rem 0.6rem;
   border-radius: var(--c1-radius-medium, 6px);
   color: var(--text-soft);

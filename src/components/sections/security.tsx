@@ -8,7 +8,6 @@ export function Security({ security }: { readonly security: Content["security"] 
     <section className="section" id="security" aria-labelledby="security-title">
       <div className="container">
         <div className="sectionHead">
-          <p className="eyebrow">{security.eyebrow}</p>
           <h2 id="security-title" className="title">
             {security.title}
           </h2>

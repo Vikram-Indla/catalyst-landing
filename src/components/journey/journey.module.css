@@ -1,6 +1,6 @@
 .journey {
   position: relative;
-  block-size: 520vh;
+  block-size: 1350vh;
 }
 
 .pin {
@@ -68,7 +68,7 @@
   pointer-events: none;
 }
 
-.chapter {
+.step {
   grid-area: 1 / 1;
   display: grid;
   gap: 1rem;
@@ -76,16 +76,52 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(1rem);
-  transition: opacity 0.25s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.25s;
+  transition: opacity 0.2s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.25s;
 }
 
-.journey[data-chapter="0"] [data-n="0"],
-.journey[data-chapter="1"] [data-n="1"],
-.journey[data-chapter="2"] [data-n="2"] {
+.step[data-on="true"] {
   opacity: 1;
   visibility: visible;
   transform: none;
   transition-delay: 0.15s, 0.15s, 0s;
+}
+
+/* One mark for each module: where the story is, and a way to jump. */
+.rail {
+  position: absolute;
+  inset-block-end: clamp(1rem, 4vh, 2.5rem);
+  inset-inline-start: var(--gutter);
+  display: flex;
+  gap: 0.35rem;
+  inline-size: 21rem;
+  pointer-events: auto;
+}
+
+.rail button {
+  flex: 1;
+  block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.rail button::before {
+  content: "";
+  display: block;
+  block-size: 0.25rem;
+  border-radius: 1rem;
+  background: var(--c1-color-border);
+  transition: background-color 0.3s;
+}
+
+.rail button:hover::before,
+.rail button[data-module="past"]::before {
+  background: #8fb8f6;
+}
+
+.rail button[data-module="now"]::before {
+  background: var(--accent);
 }
 
 .module {
@@ -99,9 +135,14 @@
     padding-block-start: calc(var(--header) + 1.75rem);
   }
 
-  .chapter {
+  .step {
     gap: 0.6rem;
     max-inline-size: none;
+  }
+
+  .rail {
+    inset-inline: var(--gutter);
+    inline-size: auto;
   }
 
   .drawing {

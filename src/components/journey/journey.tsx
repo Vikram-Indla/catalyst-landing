@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import type { Content } from "@/content";
-import { chapterAt, CHAPTERS, clamp01, settled, story } from "@/story/story";
+import { clamp01, LENGTH, stepAt, STEPS, story } from "@/story/story";
 
 import styles from "./journey.module.css";
 import { Stage } from "./stage";
@@ -23,22 +23,42 @@ interface JourneyProps {
 /** The story of the goal on the first screen. The view stays still while scrolling moves the story on. */
 export function Journey({ content, rtl }: JourneyProps) {
   const root = useRef<HTMLElement>(null);
+  const { journey } = content;
+
+  /** Scrolls to where a module's part of the story begins. */
+  const goTo = (module: number) => {
+    const section = root.current;
+    if (!section) return;
+    const { at } = STEPS.find((step) => step.module === module)!;
+    window.scrollTo({ top: section.offsetTop + ((at + 0.08) / LENGTH) * (section.offsetHeight - window.innerHeight), behavior: "instant" });
+  };
 
   useEffect(() => {
     const section = root.current;
     if (!section) return;
     let frame = 0;
+    let shown = -1;
     const update = () => {
       frame = 0;
       story.rtl = rtl;
       story.narrow = matchMedia(NARROW).matches;
       story.reduced = wantsReducedMotion();
       const box = section.getBoundingClientRect();
-      const t = clamp01(-box.top / (box.height - window.innerHeight)) * CHAPTERS;
-      const chapter = chapterAt(t);
-      section.dataset.chapter = String(chapter);
-      story.target = story.reduced ? settled(chapter) : t;
-      story.invalidate?.();
+      const t = clamp01(-box.top / (box.height - window.innerHeight)) * LENGTH;
+      const step = stepAt(t);
+      if (step !== shown) {
+        shown = step;
+        section.querySelectorAll<HTMLElement>("[data-step]").forEach((words, i) => (words.dataset.on = String(i === step)));
+        const { module } = STEPS[step]!;
+        section.querySelectorAll<HTMLElement>("[data-module]").forEach((mark, i) => {
+          mark.dataset.module = i < module ? "past" : i === module ? "now" : "next";
+          if (i === module) mark.setAttribute("aria-current", "step");
+          else mark.removeAttribute("aria-current");
+        });
+      }
+      story.target = story.reduced ? STEPS[step]!.rest : t;
+      // Parts of the scene read each other, so a still scene needs a few frames to agree.
+      story.invalidate?.(4);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -57,17 +77,22 @@ export function Journey({ content, rtl }: JourneyProps) {
   }, [rtl]);
 
   return (
-    <section ref={root} id="story" className={styles.journey} data-chapter="0" aria-label={content.nav.story}>
+    <section ref={root} id="story" className={styles.journey} aria-label={content.nav.story}>
       <div className={styles.pin}>
         <Stage content={content} />
         <div className={`container ${styles.words}`}>
-          {content.journey.chapters.map((chapter, i) => (
-            <div key={chapter.module} className={styles.chapter} data-n={i}>
-              <p className={styles.module}>{chapter.module}</p>
-              <h2 className="title">{chapter.title}</h2>
-              <p className="lede">{chapter.body}</p>
+          {journey.steps.map((step, i) => (
+            <div key={step.title} className={styles.step} data-step={i} data-on={i === 0}>
+              <p className={styles.module}>{journey.modules[STEPS[i]!.module] ?? journey.result}</p>
+              <h2 className="title">{step.title}</h2>
+              <p className="lede">{step.body}</p>
             </div>
           ))}
+          <nav className={styles.rail} aria-label={content.nav.story}>
+            {journey.modules.map((name, i) => (
+              <button key={name} type="button" data-module={i === 0 ? "now" : "next"} title={name} aria-label={name} onClick={() => goTo(i)} />
+            ))}
+          </nav>
         </div>
       </div>
     </section>

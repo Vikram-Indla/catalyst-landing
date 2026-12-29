@@ -75,10 +75,19 @@ export function Screen({ content, rtl }: { readonly content: Content; readonly r
             <span>{screen.hub.charAt(0)}</span>
             {screen.hub}
           </p>
-          {screen.menu.map((name) => (
-            <p key={name} className={styles.item} data-current={name === screen.current || undefined}>
-              {name}
-            </p>
+          {screen.areas.map((area, i) => (
+            <div key={area}>
+              <p className={styles.area} data-open={i === 0 || undefined}>
+                {area}
+              </p>
+              {i === 0
+                ? screen.menu.map((name) => (
+                    <p key={name} className={styles.item} data-current={name === screen.current || undefined}>
+                      {name}
+                    </p>
+                  ))
+                : null}
+            </div>
           ))}
         </div>
         <div className={styles.page}>
