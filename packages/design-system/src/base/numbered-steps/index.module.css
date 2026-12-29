@@ -1,0 +1,20 @@
+.root {
+  display: grid;
+  gap: var(--c1-space-150);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--c1-space-150);
+  color: var(--c1-color-text-subtle);
+}
+
+.number {
+  composes: disc from "../../shapes.module.css";
+  inline-size: var(--c1-space-350);
+  block-size: var(--c1-space-350);
+  font-size: var(--c1-font-body-small-size);
+  color: var(--c1-color-text-selected);
+  border: var(--c1-border-width-default) solid var(--c1-color-border);
+}

@@ -1,0 +1,12 @@
+.root {
+  display: flex;
+  gap: var(--c1-space-075);
+  align-items: flex-start;
+  font-size: var(--c1-font-body-medium-size);
+  line-height: var(--c1-font-body-medium-line-height);
+  color: var(--c1-color-text-danger);
+}
+
+.root svg {
+  margin-block-start: var(--c1-space-025);
+}

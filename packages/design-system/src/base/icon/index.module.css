@@ -1,0 +1,14 @@
+.root {
+  flex: none;
+  inline-size: var(--c1-icon);
+  block-size: var(--c1-icon);
+}
+
+.root[data-size="large"] {
+  inline-size: var(--c1-icon-lg);
+  block-size: var(--c1-icon-lg);
+}
+
+.root[data-turned="true"]:dir(rtl) {
+  transform: scaleX(-1);
+}

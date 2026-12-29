@@ -1,0 +1,9 @@
+.root {
+  font-size: var(--c1-font-body-medium-size);
+  font-weight: var(--c1-font-weight-medium);
+}
+
+.mark {
+  margin-inline-start: var(--c1-space-025);
+  color: var(--c1-color-text-danger);
+}

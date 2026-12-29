@@ -1,0 +1,9 @@
+.root {
+  display: inline-flex;
+  gap: var(--c1-space-125);
+  align-items: center;
+  font-size: var(--c1-font-heading-medium-size);
+  font-weight: var(--c1-font-heading-weight);
+  color: var(--c1-color-text);
+  text-decoration: none;
+}

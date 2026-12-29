@@ -1,0 +1,33 @@
+.root {
+  display: grid;
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.root[data-gap="050"] {
+  gap: var(--c1-space-050);
+}
+
+.root[data-gap="100"] {
+  gap: var(--c1-space-100);
+}
+
+.root[data-gap="150"] {
+  gap: var(--c1-space-150);
+}
+
+.root[data-gap="200"] {
+  gap: var(--c1-space-200);
+}
+
+.root[data-gap="300"] {
+  gap: var(--c1-space-300);
+}
+
+.root[data-gap="400"] {
+  gap: var(--c1-space-400);
+}
+
+.root[data-gap="600"] {
+  gap: var(--c1-space-600);
+}

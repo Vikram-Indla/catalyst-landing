@@ -1,0 +1,24 @@
+.root {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--c1-space-150);
+  padding: var(--c1-space-150) var(--c1-space-200);
+  font-size: var(--c1-font-body-medium-size);
+  color: var(--c1-color-text-danger);
+  background: var(--c1-color-background-danger);
+  border-radius: var(--c1-radius-medium);
+}
+
+.root svg {
+  margin-block-start: var(--c1-space-050);
+}
+
+.root[data-tone="warning"] {
+  color: var(--c1-color-text-warning);
+  background: var(--c1-color-background-warning);
+}
+
+.title {
+  display: block;
+  font-weight: var(--c1-font-weight-bold);
+}

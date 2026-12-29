@@ -1,0 +1,17 @@
+.root {
+  composes: raised from "../../shapes.module.css";
+  display: grid;
+  gap: var(--c1-space-200);
+  justify-items: start;
+  padding: var(--c1-space-400);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  inline-size: var(--c1-space-600);
+  block-size: var(--c1-space-600);
+  color: var(--c1-color-icon-success);
+  background: var(--c1-color-background-success);
+  border-radius: 50%;
+}

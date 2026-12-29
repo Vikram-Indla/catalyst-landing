@@ -1,0 +1,7 @@
+.root {
+  display: grid;
+  gap: var(--c1-space-075);
+  align-content: start;
+  padding-block-start: var(--c1-space-200);
+  border-block-start: var(--c1-border-width-default) solid var(--c1-color-border);
+}

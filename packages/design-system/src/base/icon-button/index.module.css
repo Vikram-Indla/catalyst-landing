@@ -1,0 +1,27 @@
+.root {
+  display: inline-flex;
+  gap: var(--c1-space-075);
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--c1-page-control);
+  min-block-size: var(--c1-page-control);
+  padding-inline: var(--c1-space-100);
+  font-size: var(--c1-font-body-medium-size);
+  color: var(--c1-color-text-subtle);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--c1-radius-medium);
+}
+
+.root:hover {
+  color: var(--c1-color-text);
+  background: var(--c1-color-background-neutral-subtle-hovered);
+}
+
+@media (max-width: 767px) {
+  .words {
+    display: none;
+  }
+}

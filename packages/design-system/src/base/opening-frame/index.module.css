@@ -1,0 +1,46 @@
+.root {
+  position: relative;
+  padding-block: calc(var(--c1-page-bar) + var(--c1-space-600)) calc(var(--c1-space-1000) * 1.4);
+  background: linear-gradient(
+    var(--c1-color-background-brand-subtlest),
+    transparent var(--c1-page-glow)
+  );
+}
+
+.words {
+  composes: container from "../../shapes.module.css";
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--c1-space-400) var(--c1-space-800);
+  align-items: end;
+}
+
+.show {
+  composes: container from "../../shapes.module.css";
+  position: relative;
+  z-index: var(--c1-z-page);
+  margin-block-start: var(--c1-space-600);
+}
+
+.line {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 72%;
+  inline-size: var(--c1-border-width-selected);
+  block-size: calc(var(--c1-space-1000) * 2);
+  background: var(--c1-page-thread);
+}
+
+@media (max-width: 767px) {
+  .root {
+    padding-block: calc(var(--c1-page-bar) + var(--c1-space-400)) var(--c1-space-800);
+  }
+
+  .words {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .line {
+    display: none;
+  }
+}

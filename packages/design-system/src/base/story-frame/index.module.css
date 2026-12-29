@@ -1,0 +1,123 @@
+.root {
+  position: relative;
+  block-size: var(--c1-page-story);
+}
+
+.pin {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: var(--c1-page-view);
+  overflow: hidden;
+}
+
+.words {
+  composes: container from "../../shapes.module.css";
+  position: relative;
+  display: grid;
+  align-items: center;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.step {
+  display: grid;
+  grid-area: 1 / 1;
+  gap: var(--c1-space-200);
+  max-inline-size: var(--c1-page-story-words);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--c1-space-200));
+  transition:
+    opacity var(--c1-duration-medium) var(--c1-motion-ease-standard),
+    transform var(--c1-duration-xlarge) var(--c1-page-ease-settle),
+    visibility var(--c1-duration-medium) step-end;
+}
+
+.step[data-on="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--c1-duration-medium) var(--c1-motion-ease-standard),
+    transform var(--c1-duration-xlarge) var(--c1-page-ease-settle),
+    visibility var(--c1-duration-small) step-start;
+}
+
+.module {
+  font-weight: var(--c1-font-weight-bold);
+  color: var(--c1-color-text-selected);
+}
+
+.rail {
+  position: absolute;
+  inset-block-end: var(--c1-space-300);
+  inset-inline-start: 0;
+  display: flex;
+  gap: var(--c1-space-075);
+  inline-size: calc(var(--c1-space-1000) * 4.2);
+  pointer-events: auto;
+}
+
+.mark {
+  position: relative;
+  flex: 1;
+  block-size: var(--c1-space-300);
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.track {
+  display: block;
+  block-size: var(--c1-space-050);
+  background: linear-gradient(var(--c1-color-border-selected), var(--c1-color-border-selected))
+    no-repeat var(--c1-color-background-accent-gray-subtler);
+  background-size: calc(var(--c1-page-filled, 0) * 100%) 100%;
+  border-radius: var(--c1-radius-full);
+}
+
+.track:dir(rtl) {
+  background-position: 100% 0;
+}
+
+.name {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 0;
+  padding: var(--c1-space-025) var(--c1-space-100);
+  font-size: var(--c1-font-body-small-size);
+  color: var(--c1-color-text-inverse);
+  white-space: nowrap;
+  visibility: hidden;
+  background: var(--c1-color-background-neutral-bold);
+  border-radius: var(--c1-radius-small);
+}
+
+.mark:hover .name,
+.mark:focus-visible .name {
+  visibility: visible;
+}
+
+@media (max-width: 767px) {
+  .words {
+    align-items: start;
+    padding-block-start: calc(var(--c1-page-bar) + var(--c1-space-300));
+  }
+
+  .step {
+    gap: var(--c1-space-100);
+    max-inline-size: none;
+  }
+
+  .rail {
+    inset-inline: 0;
+    inline-size: auto;
+  }
+
+  .mark:last-child .name,
+  .mark:nth-last-child(2) .name,
+  .mark:nth-last-child(3) .name {
+    inset-inline: auto 0;
+  }
+}

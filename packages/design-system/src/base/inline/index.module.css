@@ -1,0 +1,10 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--c1-space-150) var(--c1-space-300);
+  align-items: center;
+}
+
+.root[data-spread="between"] {
+  justify-content: space-between;
+}

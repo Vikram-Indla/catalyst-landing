@@ -1,0 +1,14 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--c1-space-100);
+}
+
+.item {
+  padding: var(--c1-space-050) var(--c1-space-150);
+  font-size: var(--c1-font-body-medium-size);
+  font-weight: var(--c1-font-weight-medium);
+  background: var(--c1-elevation-surface);
+  border: var(--c1-border-width-default) solid var(--c1-color-border);
+  border-radius: var(--c1-radius-full);
+}

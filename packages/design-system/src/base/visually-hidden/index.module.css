@@ -1,0 +1,8 @@
+.root {
+  position: absolute;
+  inline-size: var(--c1-border-width-default);
+  block-size: var(--c1-border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

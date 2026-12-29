@@ -1,0 +1,56 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { Mesh } from "three";
+
+import { type Align, Inscription, shiftOf } from "../kit/ink";
+import type { Ink } from "../kit/palette";
+import { useSetting } from "../kit/setting";
+import { useMade } from "../kit/use-act";
+import type { Point } from "./slab";
+
+interface LabelProps {
+  readonly text: string;
+  readonly size?: number | undefined;
+  readonly at?: Point | undefined;
+  readonly align?: Align | undefined;
+  readonly ink?: Ink | undefined;
+  readonly weight?: number | undefined;
+}
+
+const newInscription = () => new Inscription();
+
+/** Text inside the scene in the page's own font, drawn once and shown on a flat strip, so it stays sharp. */
+export function Label({
+  text,
+  size = 0.1,
+  at = [0, 0, 0],
+  align = "left",
+  ink = "text",
+  weight = 500,
+}: LabelProps) {
+  const [x, y, z] = at;
+  const { isRtl } = useSetting();
+  const inscription = useMade(newInscription);
+  const mesh = useRef<Mesh>(null);
+  const [hasFonts, setHasFonts] = useState(false);
+  useEffect(() => {
+    let isHere = true;
+    void document.fonts.ready.then(() => {
+      if (isHere) setHasFonts(true);
+    });
+    return () => {
+      isHere = false;
+    };
+  }, []);
+  useLayoutEffect(() => {
+    inscription.forget();
+    inscription.write({ text, weight, align: "center", isRtl }, ink);
+    const [wide, tall] = inscription.sizeFor(size);
+    mesh.current?.scale.set(wide, tall, 1);
+    mesh.current?.position.set(x + shiftOf(align, wide), y, z);
+  }, [inscription, text, weight, isRtl, ink, size, align, x, y, z, hasFonts]);
+  return (
+    <mesh ref={mesh} material={inscription.material} renderOrder={2}>
+      <planeGeometry />
+    </mesh>
+  );
+}

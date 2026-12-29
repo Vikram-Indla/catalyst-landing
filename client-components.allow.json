@@ -1,0 +1,23 @@
+[
+  {
+    "file": "app/[locale]/error.tsx",
+    "reason": "Next.js runs an error boundary in the browser"
+  },
+  { "file": "app/global-error.tsx", "reason": "Next.js runs an error boundary in the browser" },
+  {
+    "file": "features/request-access/components/request-form/form.client.tsx",
+    "reason": "Holds what the visitor types and checks it"
+  },
+  {
+    "file": "features/shell/components/theme-toggle/toggle.client.tsx",
+    "reason": "Reads and changes the theme in the browser"
+  },
+  {
+    "file": "features/story/components/story-section/story.client.tsx",
+    "reason": "Follows the scroll and draws the 3D scene"
+  },
+  {
+    "file": "packages/design-system/src/base/top-bar/frame.client.tsx",
+    "reason": "Opens and closes the menu on a narrow screen"
+  }
+]

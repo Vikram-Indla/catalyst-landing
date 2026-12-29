@@ -1,0 +1,39 @@
+{
+  "title": "And the rest of what the work needs.",
+  "body": "The modules share one set of work item types, one view of people and capacity, and one place to shape it all to your organisation.",
+  "typesLabel": "Work item types",
+  "typesBody": "Work breaks down the way delivery teams expect, and each type keeps its own workflow.",
+  "types": [
+    "Epic",
+    "Feature",
+    "Story",
+    "Task",
+    "Subtask",
+    "Bug",
+    "Incident",
+    "Change request",
+    "Business request"
+  ],
+  "hubs": [
+    {
+      "name": "Planning and people",
+      "text": "Match the work to the capacity.",
+      "items": [
+        "Capacity planning",
+        "Budget planning",
+        "Resource 360 view of each team",
+        "Dependencies across the portfolio"
+      ]
+    },
+    {
+      "name": "Administration",
+      "text": "Shape Catalyst to your organisation.",
+      "items": [
+        "Roles and permissions",
+        "Fields and layouts",
+        "Workflows and statuses",
+        "Connections, such as Jira"
+      ]
+    }
+  ]
+}

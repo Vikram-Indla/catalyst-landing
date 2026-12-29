@@ -1,0 +1,18 @@
+.root {
+  padding-block: calc(var(--c1-space-1000) * 1.4);
+}
+
+.root[data-band="true"] {
+  background: var(--c1-elevation-surface);
+  border-block: var(--c1-border-width-default) solid var(--c1-color-border);
+}
+
+.inner {
+  composes: container from "../../shapes.module.css";
+}
+
+@media (max-width: 767px) {
+  .root {
+    padding-block: var(--c1-space-800);
+  }
+}

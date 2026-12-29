@@ -1,0 +1,37 @@
+.root {
+  display: grid;
+  gap: var(--c1-space-075);
+}
+
+.input {
+  composes: outlined from "../../shapes.module.css";
+  inline-size: 100%;
+  min-block-size: var(--c1-page-control);
+  padding-inline: var(--c1-space-150);
+  background: var(--c1-color-background-input);
+}
+
+.input:hover {
+  background: var(--c1-color-background-input-hovered);
+}
+
+.input::placeholder {
+  color: var(--c1-color-text-subtlest);
+  opacity: 1;
+}
+
+.input[dir="ltr"]:dir(ltr) {
+  text-align: start;
+}
+
+:dir(rtl) > .input[dir="ltr"] {
+  text-align: end;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--c1-color-border-danger);
+}
+
+.input:read-only {
+  opacity: 0.7;
+}

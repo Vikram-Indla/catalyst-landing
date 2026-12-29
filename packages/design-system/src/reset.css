@@ -1,0 +1,75 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-block-start: calc(var(--c1-page-bar) + var(--c1-space-200));
+  color: var(--c1-color-text);
+  background: var(--c1-elevation-surface-sunken);
+  color-scheme: light dark;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--c1-font-family-body);
+  font-size: var(--c1-font-body-large-size);
+  line-height: var(--c1-font-page-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+fieldset {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--c1-border-width-focused) solid var(--c1-color-border-focused);
+  outline-offset: var(--c1-border-width-focused);
+  border-radius: var(--c1-radius-small);
+}
+
+[tabindex="-1"]:focus {
+  outline-style: none;
+}
+
+label:has(input:focus-visible) {
+  outline: var(--c1-border-width-focused) solid var(--c1-color-border-focused);
+  outline-offset: var(--c1-border-width-focused);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "minTokens": 50,
+  "minLines": 5,
+  "threshold": 0,
+  "mode": "strict",
+  "format": ["typescript", "tsx", "css"],
+  "ignore": [
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/generated/**",
+    "**/tokens.css",
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/icons/glyphs.ts"
+  ],
+  "reporters": ["consoleFull"],
+  "gitignore": true
+}

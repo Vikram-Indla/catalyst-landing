@@ -1,0 +1,26 @@
+.root {
+  text-wrap: pretty;
+}
+
+.root[data-size="lede"] {
+  max-inline-size: var(--c1-page-lede-measure);
+  font-size: var(--c1-font-lede-size);
+}
+
+.root[data-size="medium"] {
+  font-size: var(--c1-font-body-medium-size);
+}
+
+.root[data-tone="subtle"] {
+  color: var(--c1-color-text-subtle);
+}
+
+.root[data-reserve="2"] {
+  min-block-size: calc(2lh);
+}
+
+@media (max-width: 767px) {
+  .root[data-reserve="2"] {
+    min-block-size: 0;
+  }
+}

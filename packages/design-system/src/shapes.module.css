@@ -1,0 +1,23 @@
+.container {
+  inline-size: min(calc(100% - 2 * var(--c1-page-gutter)), var(--c1-page-width));
+  margin-inline: auto;
+}
+
+.raised {
+  background: var(--c1-elevation-surface-raised);
+  border-radius: var(--c1-radius-xxlarge);
+  box-shadow: var(--c1-elevation-shadow-overlay);
+}
+
+.disc {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  font-weight: var(--c1-font-weight-medium);
+  border-radius: 50%;
+}
+
+.outlined {
+  border: var(--c1-border-width-default) solid var(--c1-color-border-input);
+  border-radius: var(--c1-radius-medium);
+}

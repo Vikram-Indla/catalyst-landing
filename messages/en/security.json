@@ -1,0 +1,31 @@
+{
+  "title": "Built so the record can be trusted.",
+  "body": "Governance is part of how Catalyst works, in every module.",
+  "points": [
+    {
+      "name": "Roles and permissions",
+      "text": "Every page and action checks what the signed-in person may do."
+    },
+    {
+      "name": "Each organisation kept apart",
+      "text": "One organisation's data is separated from another's in the database itself."
+    },
+    {
+      "name": "Approval before effect",
+      "text": "Governed changes wait for approval, under rules that say who may decide."
+    },
+    {
+      "name": "Audit history",
+      "text": "Who did what, and when, is written to a trail that is only ever added to."
+    },
+    {
+      "name": "Records controls",
+      "text": "Retention rules and legal holds for the records that must be kept."
+    },
+    {
+      "name": "Protected sign-in",
+      "text": "Passwords are stored hashed, and repeated failed attempts lock the account."
+    }
+  ],
+  "note": "Hosting, data location and any certification depend on how Catalyst is deployed for you. Ask us in your request."
+}

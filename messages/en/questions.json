@@ -1,0 +1,29 @@
+{
+  "title": "Good questions, short answers.",
+  "items": [
+    {
+      "q": "Is Catalyst only for strategy?",
+      "a": "No. Catalyst is a work management product with hubs for projects, releases, tests, incidents and tasks. STRATA is its strategy module, and the two share the same projects and people."
+    },
+    {
+      "q": "Do our teams have to leave Jira?",
+      "a": "No. Catalyst connects to Jira, so delivery teams can keep working there while leadership sees the whole portfolio in Catalyst."
+    },
+    {
+      "q": "Does it work fully in Arabic?",
+      "a": "Yes. Every screen is available in Arabic and English, with a true right-to-left layout, and each person chooses their own language."
+    },
+    {
+      "q": "Who can see our data?",
+      "a": "Only people in your organisation, and only what their role allows. Each organisation's data is kept apart from every other's."
+    },
+    {
+      "q": "How do we get started?",
+      "a": "Send a request below. Once it is accepted, your organisation is set up and your people are invited by email to set their own passwords."
+    },
+    {
+      "q": "How does pay as you go work?",
+      "a": "The Enterprise plan is priced on what your organisation uses, such as modules and people. The details are agreed with you before you start."
+    }
+  ]
+}

@@ -1,61 +1,56 @@
 # Catalyst landing page
 
-The public page for Catalyst: a first screen that shows the product, one 3D story that follows a single goal through all eight modules, then security,
-plans, questions and a request-access form. English and Arabic (right to left), light and dark.
-
-It is a separate project on purpose, so three.js never enters the main app (`Catalyst-One`).
+The public page for Catalyst: a first screen that shows the product, one 3D story that follows a single goal through all
+eight modules, then security, plans, questions and a request-access form. English and Arabic (right to left), light and
+dark. It is a project of its own, so three.js never enters the main app.
 
 ## Run it
 
 ```
 npm install
-npm run dev      # http://localhost:3400  (opens /en; Arabic is /ar)
-npm run verify   # types, lint, tests and a production build
-npm run start    # serve the production build on port 3400
+npm run dev      # http://localhost:3400 (English at /en, Arabic at /ar)
+npm run build    # then: npm run start
+npm run verify   # every check, test and the production build
 ```
+
+The browser tests (`npm run test:e2e`), `npm run shots` and `npm run smooth` use the Google Chrome of the computer.
 
 ## Where to edit
 
 | What | File |
 | --- | --- |
-| Plan names, prices, currency, period, feature lines, the "Sample prices" label | `src/content/plans.ts` |
-| All other page text | `src/content/en.ts` and `src/content/ar.ts` (same keys in both) |
-| Sign-in link and site address | `src/content/site.ts`, or `NEXT_PUBLIC_SIGN_IN_URL` and `NEXT_PUBLIC_SITE_URL` |
-| Where the access request goes | `src/lib/request-access/adapter.ts` |
+| Plans, prices, currency, feature lines, the "Sample prices" label | `features/plans/plans.ts` |
+| All other text | `messages/en/*.json` and `messages/ar/*.json`, one file for each part of the page |
+| Sign-in address and site address | `SIGN_IN_URL` and `SITE_URL`, read when the page is built (`server/config.ts`) |
+| Where a request for access goes | `features/request-access/logic/adapter.ts` |
+| When things happen in the story | `features/story/logic/` (`steps.ts` first) |
 
-To hide the "Sample prices" label, set `showSampleLabel: false` in `src/content/plans.ts`.
+To edit a price, change `amount` in `plans.ts`. To hide the "Sample prices" label, set `showSampleLabel` to `false`.
 
-## Placeholders: change before going live
+## Before going live
 
-- **Every price is a sample** (SAR 49 and SAR 99 per user per month). Plan features are a first draft.
-- **The request form is not connected.** `adapter.ts` has `send = null`, so the form checks the details and then says,
-  truthfully, that nothing was sent. Set `send` to a function that posts to a real endpoint and the success message
-  appears on its own. There is no public endpoint in the API yet (`access_requests.go` is for people already signed in).
-- The sign-in link points to `/sign-in` and the site address to `http://localhost:3400` until the two variables are set.
-- The page asks search engines not to index it (`robots` in `src/app/[locale]/layout.tsx`). Remove that at launch.
-- Wording is a draft for the product owner. It claims only what the product does; no certificates, customers or figures.
+- **Every price is a sample** (SAR 49 and SAR 99 per user, per month). The feature lines are a first draft.
+- **The request form is not connected.** It checks the details and then says, truthfully, that nothing was sent. Set
+  `sender` in `adapter.ts` to a function that delivers the request, and the thank-you message appears on its own.
+- The sign-in link points to `/sign-in` until `SIGN_IN_URL` is set.
+- Search engines are asked not to list the page (`robots` in `app/[locale]/layout.tsx`). Remove that at launch.
+- Every figure, name and piece of work in the product screen and the story is an example. None is a customer's.
 
-- Every figure in the story (the nine STRATA measures, idea scores, checks, times, task counts, the 30, 17 and 10 days),
-  the six pieces of work and the people's names are an example, not real
-  data. They live under `screen` and `goal` in `src/content/en.ts` and `ar.ts`; the chart's months are in
-  `src/components/hero/screen.tsx`. When things move in the story is set in `src/story/story.ts`.
+## How the code is arranged
 
-## Look and feel
+`app/` holds the routes, `features/<name>/` one part of the page each, `shared/` what they share, and
+`packages/design-system/` the tokens and base components. Each source file has a test at the same path in a `tests/`
+folder. The rules are Catalyst-One's own, copied: ESLint, Stylelint, Prettier and the checks in `tools/checks/`.
 
-Colours, fonts, radii, shadows and icons are Catalyst-One's own:
+Where this project differs from Catalyst-One, and why:
 
-- `src/styles/catalyst-tokens.css` is a copy of `Catalyst-One/packages/design-system/src/tokens/tokens.css`.
-- `src/fonts/` holds Atlassian Sans and Atlassian Mono, copied from `Catalyst-One/shared/fonts/screen` (SIL Open Font
-  License, see `src/fonts/OFL.txt`). Arabic uses Noto Sans Arabic (SIL Open Font License) through `next/font`.
-- Icons in `src/components/site/marks.tsx` are copied from `Catalyst-One/packages/design-system/src/icons`.
+- three.js elements are written in `features/story/scene/`, the one place outside the design system with bare elements,
+  and that folder may change objects in place (`react-hooks/immutability`): a scene does that every frame.
+- Plans and prices are in one two-language file instead of the message files, so their owner edits one place.
+- `page-tokens.css` adds the page's and the scene's own sizes and colours beside the copy of Catalyst-One's `tokens.css`.
 
-If those change in Catalyst-One, copy them again.
+## Licences
 
-## 3D
-
-All models are built in code with three.js (MIT) and @react-three/fiber (MIT). There are no downloaded models,
-textures or images. The scene loads after the first paint, caps the pixel ratio, pauses off screen and frees its
-resources. Without WebGL, or with reduced motion, the page shows still drawings or settled scenes instead.
-Add `?webgl=0` or `?motion=reduce` to the address to see those.
-
-`tools/shots.mjs` takes review screenshots of a running copy (it borrows Playwright from `Catalyst-One`).
+- three.js and @react-three/fiber: MIT. Every 3D object is built in code; there are no downloaded models or pictures.
+- Atlassian Sans and Mono: SIL Open Font License, see `shared/fonts/OFL.txt`. Noto Sans Arabic: the same licence.
+- The tokens, icons and mark are Catalyst-One's. If they change there, copy them again.

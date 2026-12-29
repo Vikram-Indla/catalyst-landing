@@ -1,0 +1,7 @@
+.root {
+  max-inline-size: var(--c1-page-measure);
+  margin-block-start: var(--c1-space-500);
+  padding-inline-start: var(--c1-space-200);
+  color: var(--c1-color-text-subtle);
+  border-inline-start: var(--c1-border-width-selected) solid var(--c1-color-border-selected);
+}

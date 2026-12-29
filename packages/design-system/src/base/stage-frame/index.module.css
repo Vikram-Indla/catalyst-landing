@@ -1,0 +1,56 @@
+.root,
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.scene {
+  opacity: 0;
+  transition: opacity var(--c1-duration-xlarge) var(--c1-motion-ease-standard);
+}
+
+.root[data-ready="true"] .scene {
+  opacity: 1;
+}
+
+.drawing {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 8%;
+  inline-size: var(--c1-page-aside);
+  transform: translateY(-50%);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--c1-space-150);
+  margin-block-start: var(--c1-space-300);
+}
+
+.goal,
+.item {
+  padding: var(--c1-space-200);
+  font-weight: var(--c1-font-weight-medium);
+  background: var(--c1-elevation-surface-raised);
+  border-radius: var(--c1-radius-xlarge);
+  box-shadow: var(--c1-elevation-shadow-overlay);
+}
+
+.goal {
+  color: var(--c1-color-text-inverse);
+  background: var(--c1-color-background-brand-bold);
+}
+
+.root[data-ready="true"] .drawing {
+  visibility: hidden;
+}
+
+@media (max-width: 767px) {
+  .drawing {
+    inset-block: auto 12%;
+    inset-inline: var(--c1-space-250);
+    inline-size: auto;
+    transform: none;
+  }
+}

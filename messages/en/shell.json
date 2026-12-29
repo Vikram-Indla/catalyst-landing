@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Catalyst: work and strategy management",
+    "description": "Catalyst brings strategy, projects, delivery and governance into one workspace, in Arabic and English."
+  },
+  "nav": {
+    "label": "Main",
+    "story": "How it works",
+    "more": "More in Catalyst",
+    "security": "Security",
+    "plans": "Plans",
+    "questions": "Questions",
+    "signIn": "Sign in",
+    "requestAccess": "Request access",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close menu",
+    "language": "العربية",
+    "languageLabel": "Switch to Arabic",
+    "themeDark": "Use dark theme",
+    "themeLight": "Use light theme",
+    "home": "Catalyst home"
+  },
+  "footer": {
+    "tagline": "Work and strategy management, in one workspace.",
+    "product": "Product",
+    "company": "Access",
+    "rights": "© {year} Catalyst. All rights reserved.",
+    "top": "Back to top"
+  }
+}

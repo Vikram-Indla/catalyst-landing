@@ -1,0 +1,12 @@
+package-lock.json
+packages/design-system/src/tokens/tokens.css
+packages/design-system/src/base/icon/glyphs.ts
+/coverage/
+.cache/
+.next/
+shots/
+test-results/
+playwright-report/
+next-env.d.ts
+*.md
+messages/

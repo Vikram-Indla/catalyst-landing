@@ -1,0 +1,9 @@
+{
+  "loading": "Opening Catalyst",
+  "errorTitle": "This page did not load",
+  "errorBody": "Something went wrong. Your connection may have dropped.",
+  "retry": "Try again",
+  "missingTitle": "There is no page here",
+  "missingBody": "The address may be old or mistyped.",
+  "home": "Go to the first page"
+}

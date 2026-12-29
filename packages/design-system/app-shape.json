@@ -1,0 +1,28 @@
+{
+  "banned": [
+    "utils",
+    "util",
+    "helpers",
+    "helper",
+    "common",
+    "shared",
+    "misc",
+    "stuff",
+    "tmp",
+    "temp",
+    "data",
+    "manager",
+    "service",
+    "services",
+    "provider",
+    "providers",
+    "core",
+    "v2",
+    "new",
+    "old",
+    "final"
+  ],
+  "sharedAt": ["shared"],
+  "bannedOutsideDesignSystem": ["base"],
+  "options": { "session": false }
+}

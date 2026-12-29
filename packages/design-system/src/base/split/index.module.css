@@ -1,0 +1,25 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--c1-space-300) var(--c1-space-800);
+  align-items: start;
+}
+
+.root[data-share="end"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+}
+
+.root[data-align="center"] {
+  align-items: center;
+}
+
+.part {
+  min-inline-size: 0;
+}
+
+@media (max-width: 767px) {
+  .root,
+  .root[data-share="end"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,9 @@
+.root {
+  display: grid;
+  gap: var(--c1-space-200);
+  align-content: center;
+  justify-items: center;
+  min-block-size: var(--c1-page-view);
+  padding: var(--c1-space-300);
+  text-align: center;
+}

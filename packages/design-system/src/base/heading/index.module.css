@@ -1,0 +1,27 @@
+.root {
+  font-family: var(--c1-font-family-heading);
+  font-weight: var(--c1-font-heading-weight);
+  text-wrap: balance;
+}
+
+.root[data-size="display"] {
+  font-size: var(--c1-font-display-size);
+  line-height: var(--c1-font-display-line-height);
+  letter-spacing: var(--c1-font-display-spacing);
+}
+
+.root[data-size="title"] {
+  font-size: var(--c1-font-title-size);
+  line-height: var(--c1-font-title-line-height);
+  letter-spacing: var(--c1-font-title-spacing);
+}
+
+.root[data-size="card"] {
+  font-size: var(--c1-font-heading-medium-size);
+  line-height: var(--c1-font-heading-medium-line-height);
+}
+
+.root[data-size="item"] {
+  font-size: var(--c1-font-heading-small-size);
+  line-height: var(--c1-font-heading-small-line-height);
+}

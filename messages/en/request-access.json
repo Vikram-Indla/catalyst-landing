@@ -1,0 +1,67 @@
+{
+  "title": "Ask for access to Catalyst.",
+  "body": "Tell us who is asking and where to reply. That is all we need to start.",
+  "asideTitle": "What happens next",
+  "aside": [
+    "We read your request and reply to the email you give.",
+    "We agree the plan that fits and set up your organisation.",
+    "Your people are invited by email and set their own passwords."
+  ],
+  "kindLabel": "I am asking for",
+  "kinds": {
+    "organisation": {
+      "name": "An organisation",
+      "hint": "A ministry, authority or company"
+    },
+    "individual": {
+      "name": "Myself",
+      "hint": "One person, in my own name"
+    }
+  },
+  "fields": {
+    "organisationName": {
+      "label": "Organisation name",
+      "placeholder": "For example, Northwind Authority"
+    },
+    "individualName": {
+      "label": "Full name",
+      "placeholder": "For example, Sara Al-Harbi"
+    },
+    "organisationEmail": {
+      "label": "Work email",
+      "placeholder": "name@organisation.gov.sa"
+    },
+    "individualEmail": {
+      "label": "Email",
+      "placeholder": "name@example.com"
+    }
+  },
+  "errors": {
+    "kind": "Choose who is asking.",
+    "nameMissingOrganisation": "Enter the organisation's name.",
+    "nameMissingIndividual": "Enter your full name.",
+    "nameShort": "That name is too short. Enter at least 2 characters.",
+    "nameLong": "That name is too long. Use 120 characters or fewer.",
+    "emailMissing": "Enter an email address.",
+    "emailInvalid": "Enter a full email address, such as name@organisation.gov.sa.",
+    "summary": "Check the marked fields and try again."
+  },
+  "submit": "Send request",
+  "sending": "Sending…",
+  "required": "Required",
+  "consent": "We use these details only to answer your request.",
+  "success": {
+    "title": "Request sent",
+    "body": "Thank you. We will reply to this address:",
+    "again": "Send another request"
+  },
+  "failed": {
+    "title": "The request was not sent",
+    "body": "Something went wrong on our side. Your details are still here. Please try again in a moment."
+  },
+  "notConnected": {
+    "title": "Online requests are not open yet",
+    "body": "Your details look right, but this form is not connected yet, so nothing was sent. Please ask your Catalyst contact for access."
+  },
+  "haveAccount": "Already have an account?"
+}

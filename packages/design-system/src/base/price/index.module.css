@@ -1,0 +1,16 @@
+.root {
+  display: grid;
+  gap: var(--c1-space-025);
+}
+
+.amount {
+  font-family: var(--c1-font-family-metric);
+  font-size: var(--c1-font-price-size);
+  font-weight: var(--c1-font-metric-weight);
+  line-height: var(--c1-font-tight-line-height);
+}
+
+.note {
+  font-size: var(--c1-font-body-medium-size);
+  color: var(--c1-color-text-subtle);
+}

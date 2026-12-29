@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["tools/**/*.mjs", "packages/design-system/src/test/*.ts"],
+  "ignoreDependencies": ["jscpd"],
+  "ignoreExportsUsedInFile": true
+}

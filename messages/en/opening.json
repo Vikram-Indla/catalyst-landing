@@ -1,0 +1,69 @@
+{
+  "title": "Every goal, with the work behind it.",
+  "lede": "Catalyst is one system for strategy, projects, releases, incidents and results. Set a goal, see who is delivering it, and see whether it worked.",
+  "primary": "Request access",
+  "secondary": "Follow one goal",
+  "screen": {
+    "label": "The Catalyst goal page: a goal with its measure, its trend against the plan, and the six pieces of work that deliver it.",
+    "search": "Search catalyst",
+    "create": "Create",
+    "hub": "STRATA",
+    "areas": [
+      "Strategy Management",
+      "Strategy Execution",
+      "Value Management",
+      "Balanced Scorecard",
+      "Measurement",
+      "Governance",
+      "Integration",
+      "Reporting",
+      "Administration"
+    ],
+    "menu": [
+      "Command Centre",
+      "Themes",
+      "OKRs"
+    ],
+    "current": "OKRs",
+    "status": "On track",
+    "owner": "Owner",
+    "ownerName": "Sara Al-Harbi",
+    "due": "Due",
+    "dueDate": "31 August",
+    "measure": "Average days to approve a permit",
+    "now": "Now",
+    "start": "Start",
+    "target": "Target",
+    "actual": "Actual",
+    "plan": "Plan",
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug"
+    ],
+    "work": "Online permit service",
+    "done": "4 of 6 done",
+    "states": {
+      "done": "Done",
+      "doing": "In progress",
+      "todo": "To do"
+    }
+  },
+  "goal": {
+    "title": "Approve permits in 10 days",
+    "unit": "days today",
+    "work": [
+      "Application form",
+      "Document check",
+      "Fee payment",
+      "Status messages",
+      "Site visit booking",
+      "Reviewer screen"
+    ]
+  }
+}

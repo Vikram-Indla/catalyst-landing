@@ -1,0 +1,12 @@
+.root {
+  composes: raised from "../../shapes.module.css";
+  display: grid;
+  gap: var(--c1-space-250);
+  padding: var(--c1-space-400);
+}
+
+@media (max-width: 767px) {
+  .root {
+    padding: var(--c1-space-250);
+  }
+}

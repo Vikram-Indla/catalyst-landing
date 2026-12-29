@@ -1,0 +1,13 @@
+.root {
+  display: grid;
+  gap: var(--c1-space-200);
+  justify-items: start;
+  max-inline-size: var(--c1-page-measure);
+  margin-block-end: var(--c1-space-600);
+}
+
+@media (max-width: 767px) {
+  .root {
+    margin-block-end: var(--c1-space-400);
+  }
+}
