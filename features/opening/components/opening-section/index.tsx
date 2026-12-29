@@ -10,18 +10,13 @@ import {
 import { useMessages } from "next-intl";
 
 import { sections } from "@/shared/functions/site/site";
-import type { Locale } from "@/shared/i18n/locale";
 
 import { ProductScreen } from "../product-screen";
 
-interface OpeningSectionProps {
-  readonly locale: Locale;
-}
-
 const titleId = "opening-title";
 
-/** The first view: what Catalyst is in one sentence, and the product itself, open on one goal. */
-export function OpeningSection({ locale }: OpeningSectionProps) {
+/** The first view: what Catalyst is in one sentence, and the product itself, open on its Command Centre. */
+export function OpeningSection() {
   const { opening } = useMessages();
   return (
     <OpeningFrame
@@ -48,7 +43,7 @@ export function OpeningSection({ locale }: OpeningSectionProps) {
         </Stack>
       }
     >
-      <ProductScreen locale={locale} />
+      <ProductScreen />
     </OpeningFrame>
   );
 }

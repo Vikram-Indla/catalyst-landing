@@ -26,7 +26,7 @@ export const measures: readonly Measure[] = [
   { health: "risk", trend: [6, 7, 5, 6, 4, 5], mess: { x: -1.2, y: 0.75, z: 0.45, tilt: -0.32 } },
   { health: "late", trend: [1, 2, 4, 4, 6, 8], mess: { x: 2.15, y: -0.45, z: 0.2, tilt: 0.34 } },
   { health: "late", trend: [3, 3, 5, 6, 6, 8], mess: { x: -2.1, y: -0.75, z: 0.25, tilt: 0.14 } },
-  { health: "good", trend: [5, 6, 7, 7, 8, 8], mess: { x: 0.95, y: -1.55, z: 0.5, tilt: -0.12 } },
+  { health: "good", trend: [8, 7, 5, 4, 3, 2], mess: { x: 0.95, y: -1.55, z: 0.5, tilt: -0.12 } },
   { health: "risk", trend: [4, 6, 5, 5, 4, 4], mess: { x: -0.75, y: -2.15, z: 0.15, tilt: 0.3 } },
   { health: "good", trend: [7, 6, 5, 3, 3, 2], mess: { x: -0.2, y: 2.65, z: 0.35, tilt: 0.1 } },
 ];

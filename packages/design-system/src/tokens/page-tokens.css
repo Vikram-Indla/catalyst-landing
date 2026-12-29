@@ -19,15 +19,11 @@
   --c1-page-brand-hovered: #1558bc;
   --c1-page-brand-pressed: #144794;
   --c1-page-lozenge-text: var(--c1-neutral-opaque-neutral1000);
-  --c1-page-lozenge-idle: var(--c1-neutral-opaque-neutral300);
   --c1-page-lozenge-done: var(--c1-lime-lime300);
-  --c1-page-lozenge-doing: var(--c1-blue-blue300);
-  --c1-page-ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
   --c1-page-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
   --c1-elevation-shadow-window:
     0 2px 4px rgb(30 31 33 / 0.06), 0 28px 64px -12px rgb(30 31 33 / 0.22);
   --c1-elevation-shadow-chosen: inset 0 0 0 1px var(--c1-color-border-selected);
-  --c1-duration-draw: 1400ms;
   --c1-font-display-size: clamp(2.4rem, 4.6vw, 4rem);
   --c1-font-display-line-height: 1.06;
   --c1-font-display-spacing: -0.015em;
@@ -38,8 +34,6 @@
   --c1-font-page-line-height: 1.6;
   --c1-font-tight-line-height: 1.2;
   --c1-font-price-size: 2.1rem;
-  --c1-font-drawing-size: 15px;
-  --c1-font-drawing-figure-size: 17px;
   --c1-font-initials-size: 0.625rem;
   --c1-scene-board: #ffffff;
   --c1-scene-frame: #e4e6ea;
@@ -112,10 +106,4 @@
   --c1-font-title-spacing: 0;
   --c1-font-page-line-height: 1.85;
   --c1-font-tight-line-height: 1.4;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --c1-duration-draw: 1ms;
-  }
 }

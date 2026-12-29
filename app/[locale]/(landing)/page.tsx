@@ -26,7 +26,7 @@ export default async function LandingPage({ params }: PageProps) {
       <SkipLink href={`#${sections.main}`}>{messagesFor(locale).shell.nav.skip}</SkipLink>
       <PageHeader locale={locale} />
       <Landmark id={sections.main}>
-        <OpeningSection locale={locale} />
+        <OpeningSection />
         <StorySection />
         <CoverageSection />
         <SecuritySection />

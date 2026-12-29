@@ -18,7 +18,7 @@
       "body": "Goals in slides, savings in a spreadsheet, decisions in a document. Which ones are slipping? Nobody can say."
     },
     {
-      "title": "With Catalyst, it is one page.",
+      "title": "With Catalyst, it is one place.",
       "body": "STRATA gives each its place, from the first goal to the board pack. It is an idea of our own: the strategy and the work behind it, together."
     },
     {
@@ -51,7 +51,7 @@
     },
     {
       "title": "Three yeses, then live.",
-      "body": "Quality, security and the business sign off in turn. You always know who is holding it."
+      "body": "Quality, security and the business each sign off. You always know who has not answered yet."
     },
     {
       "title": "Nine minutes in production. A warning.",
@@ -129,8 +129,8 @@
         "file": "decisions.docx"
       },
       {
-        "name": "Jira items matched",
-        "value": "98%",
+        "name": "Jira items unmatched",
+        "value": "2",
         "file": "jira-export.csv"
       },
       {

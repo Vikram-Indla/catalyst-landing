@@ -3,7 +3,7 @@ import styles from "./index.module.css";
 
 interface IconProps {
   readonly name: IconName;
-  readonly size?: "medium" | "large" | undefined;
+  readonly size?: "small" | "medium" | "large" | undefined;
   readonly isTurned?: boolean | undefined;
 }
 

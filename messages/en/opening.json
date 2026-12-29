@@ -4,7 +4,7 @@
   "primary": "Request access",
   "secondary": "Follow one goal",
   "screen": {
-    "label": "The Catalyst goal page: a goal with its measure, its trend against the plan, and the six pieces of work that deliver it.",
+    "label": "The Command Centre in Catalyst: a map of the strategy, from each theme to its OKRs and their key results, with the status of each.",
     "search": "Search catalyst",
     "create": "Create",
     "hub": "STRATA",
@@ -21,21 +21,88 @@
     ],
     "menu": [
       "Command Centre",
+      "Cycles & periods",
       "Themes",
-      "OKRs"
+      "OKRs",
+      "Executive Review"
     ],
-    "current": "OKRs",
-    "status": "On track",
-    "owner": "Owner",
-    "ownerName": "Sara Al-Harbi",
-    "due": "Due",
-    "dueDate": "31 August",
-    "measure": "Average days to approve a permit",
-    "now": "Now",
-    "start": "Start",
-    "target": "Target",
-    "actual": "Actual",
-    "plan": "Plan",
+    "current": "Command Centre",
+    "state": "Activated",
+    "views": [
+      "Strategy Map",
+      "Executive",
+      "Strategy Execution Office"
+    ],
+    "cycle": "FY2027",
+    "filter": "Filter",
+    "kinds": {
+      "theme": "Theme",
+      "okr": "OKR",
+      "keyResult": "Key result"
+    },
+    "statuses": {
+      "good": "On track",
+      "risk": "At risk"
+    },
+    "calm": "Nothing needs you now",
+    "map": {
+      "overview": "Map overview",
+      "zoom": "100%",
+      "legend": {
+        "customer": "Customer",
+        "financial": "Financial",
+        "link": "Theme to OKR"
+      }
+    },
+    "cards": [
+      {
+        "name": "Faster public services",
+        "owner": "Sara Al-Harbi",
+        "beside": "60% of the cycle",
+        "summary": "1 on track, 1 needs attention, 0 awaiting data",
+        "next": "Review 1 OKR needing attention"
+      },
+      {
+        "name": "Approve permits in 10 days",
+        "owner": "Sara Al-Harbi",
+        "summary": "2 of 2 key results measured, 64% achieved"
+      },
+      {
+        "name": "Average days to approve a permit",
+        "beside": "Actual 17",
+        "expected": "Expected by May 31: 19",
+        "summary": "Weight 60%, Read May 31"
+      },
+      {
+        "name": "Permits decided on time (%)",
+        "beside": "Actual 79",
+        "expected": "Expected by May 31: 77",
+        "summary": "Weight 40%, Read May 31"
+      },
+      {
+        "name": "Halve repeat visits to service centres",
+        "owner": "Omar Khalid",
+        "summary": "1 of 1 key results measured, 40% achieved",
+        "next": "Review the key results off course"
+      },
+      {
+        "name": "Average visits for each request",
+        "beside": "Actual 1.6",
+        "expected": "Expected by May 31: 1.4",
+        "summary": "Weight 100%, Read May 31"
+      },
+      {
+        "name": "Lower cost to serve",
+        "owner": "Lina Mansour",
+        "beside": "40% of the cycle",
+        "summary": "1 on track, 0 need attention, 0 awaiting data"
+      },
+      {
+        "name": "Move payments online",
+        "owner": "Lina Mansour",
+        "summary": "1 of 1 key results measured, 70% achieved"
+      }
+    ],
     "months": [
       "Jan",
       "Feb",
@@ -46,13 +113,12 @@
       "Jul",
       "Aug"
     ],
-    "work": "Online permit service",
-    "done": "4 of 6 done",
     "states": {
       "done": "Done",
       "doing": "In progress",
       "todo": "To do"
-    }
+    },
+    "target": "Target"
   },
   "goal": {
     "title": "Approve permits in 10 days",

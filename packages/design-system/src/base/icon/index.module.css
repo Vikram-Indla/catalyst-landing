@@ -4,6 +4,11 @@
   block-size: var(--c1-icon);
 }
 
+.root[data-size="small"] {
+  inline-size: var(--c1-icon-sm);
+  block-size: var(--c1-icon-sm);
+}
+
 .root[data-size="large"] {
   inline-size: var(--c1-icon-lg);
   block-size: var(--c1-icon-lg);

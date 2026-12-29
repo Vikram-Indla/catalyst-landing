@@ -53,4 +53,5 @@ Where this project differs from Catalyst-One, and why:
 
 - three.js and @react-three/fiber: MIT. Every 3D object is built in code; there are no downloaded models or pictures.
 - Atlassian Sans and Mono: SIL Open Font License, see `shared/fonts/OFL.txt`. Noto Sans Arabic: the same licence.
+- `public/hubs/strata.png`: the STRATA mark, from Catalyst-One itself.
 - The tokens, icons and mark are Catalyst-One's. If they change there, copy them again.
