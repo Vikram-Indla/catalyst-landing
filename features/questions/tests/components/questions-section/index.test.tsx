@@ -6,5 +6,5 @@ import { show } from "@/shared/tests/fixtures/show";
 it("answers the first question at once", () => {
   show(<QuestionsSection />);
   expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Good questions,");
-  expect(screen.getByText(/Catalyst is a work management product/)).toBeVisible();
+  expect(screen.getByText(/Strategy is the heart of it/)).toBeVisible();
 });

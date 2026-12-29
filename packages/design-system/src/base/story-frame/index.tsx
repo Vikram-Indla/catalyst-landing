@@ -5,7 +5,7 @@ import { Text } from "../text";
 import styles from "./index.module.css";
 
 interface StoryStep {
-  readonly module: string;
+  readonly label: string;
   readonly title: string;
   readonly body: string;
 }
@@ -33,7 +33,7 @@ export function StoryFrame(props: StoryFrameProps) {
         <div className={styles.words}>
           {steps.map((step, index) => (
             <div key={step.title} className={styles.step} data-step={index} data-on={index === 0}>
-              <p className={styles.module}>{step.module}</p>
+              <p className={styles.label}>{step.label}</p>
               <Heading as="h2" size="title">
                 {step.title}
               </Heading>

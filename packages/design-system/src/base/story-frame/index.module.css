@@ -43,7 +43,7 @@
     visibility var(--c1-duration-small) step-start;
 }
 
-.module {
+.label {
   font-weight: var(--c1-font-weight-bold);
   color: var(--c1-color-text-selected);
 }

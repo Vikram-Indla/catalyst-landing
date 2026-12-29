@@ -1,28 +1,27 @@
 import type { Group } from "three";
 
 import { during } from "../../logic/easing";
-import { goalAt, turnedAt } from "../../logic/measures";
-import { doneAt } from "../../logic/pieces";
+import { doneAt, projectCount } from "../../logic/projects";
 import { daysAt, targetDays } from "../../logic/result";
-import { pieceCount } from "../../logic/steps";
+import { goalAt, type Health, turnedAt } from "../../logic/strategy";
 import { useSetting } from "../kit/setting";
 import { unfold, useAct } from "../kit/use-act";
-import { Chip } from "../parts/chip";
 import { Count } from "../parts/count";
 import { Fill } from "../parts/fill";
 import { Label } from "../parts/label";
 import { Slab } from "../parts/slab";
+import { Standing } from "../parts/standing";
 
 const track = 4.4;
 
-function standing(t: number): number {
-  if (t > 10.5) return 2;
-  return t > 6.84 ? 1 : 0;
+function standing(t: number): Health {
+  if (t > 10.5) return "good";
+  return t > 4.3 ? "risk" : "off";
 }
 
 function Progress() {
   const bar = useAct<Group>((group, t) => {
-    unfold(group, during(t, 3.9, 9.98));
+    unfold(group, during(t, 3.3, 9.98));
   });
   return (
     <group ref={bar} position={[0, -0.52, 0.085]}>
@@ -30,7 +29,7 @@ function Progress() {
       <Fill
         size={[track, 0.09, 0.03]}
         tone="paper"
-        share={(t) => doneAt(t) / pieceCount}
+        share={(t) => doneAt(t) / projectCount}
         at={[0, 0, 0.008]}
       />
     </group>
@@ -77,10 +76,9 @@ function Facts() {
 
 /** The goal: the one card that stays to the end of the story. */
 export function Goal() {
-  const { lead, end, isNarrow, words } = useSetting();
-  const { status } = words.story.scene;
+  const { lead, end } = useSetting();
   const card = useAct<Group>((group, t) => {
-    const { x, y, size } = goalAt(t, isNarrow);
+    const { x, y, size } = goalAt(t);
     const turned = turnedAt(t);
     group.visible = turned > 0.5;
     group.position.set(x * lead, y, 0.1);
@@ -91,17 +89,7 @@ export function Goal() {
     <group ref={card} visible={false}>
       <Slab size={[5, 1.5, 0.16]} round={0.2} tone="blue" />
       <Facts />
-      <Chip
-        states={[
-          { text: status.off, tone: "bad" },
-          { text: status.risk, tone: "warn" },
-          { text: status.good, tone: "good" },
-        ]}
-        now={standing}
-        size={0.1}
-        align={end}
-        at={[lead * 2.2, 0.42, 0.1]}
-      />
+      <Standing now={standing} size={0.1} align={end} at={[lead * 2.2, 0.42, 0.1]} />
       <Progress />
     </group>
   );

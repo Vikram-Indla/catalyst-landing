@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test";
 
 const origin = process.env.SITE ?? "http://localhost:3400";
 const screens = { desktop: [1440, 900], phone: [390, 844] };
-const moments = [0.5, 1.7, 2.8, 3.6, 4.79, 5.58, 6.9, 7.4, 8.36, 9.86, 11];
+const moments = [0.5, 1.5, 1.8, 2.8, 3.7, 4.5, 5.1, 5.86, 6.55, 7.2, 8, 8.78, 9.5, 11];
 const places = ["top", ...moments, "more", "security", "plans", "questions", "request"];
 
 function goTo(place) {

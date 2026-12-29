@@ -1,83 +1,80 @@
 {
-  "label": "One goal followed through every module: STRATA, ideas, project, test, release, incident, tasks and Folio.",
+  "label": "The four parts of STRATA: strategy, execution, value and the scorecard, each going from messy to arranged. Then the daily work around them.",
   "modules": [
-    "STRATA",
-    "Ideation and Product",
-    "Project",
-    "Test",
-    "Release",
-    "Incident",
-    "Tasks",
-    "Folio"
+    "Strategy Management",
+    "Strategy Execution",
+    "Value Management",
+    "Balanced Scorecard",
+    "Everyday work"
   ],
-  "before": "Before Catalyst",
-  "result": "The result",
   "steps": [
     {
-      "title": "Strategy, spread over nine files.",
-      "body": "Goals in slides, savings in a spreadsheet, decisions in a document. Which ones are slipping? Nobody can say."
+      "label": "Before Catalyst",
+      "title": "The strategy is spread over eight files.",
+      "body": "Goals in slides, targets in a spreadsheet, results in an email. Ask which goal is slipping, and nobody can say."
     },
     {
-      "title": "With Catalyst, it is one place.",
-      "body": "STRATA gives each its place, from the first goal to the board pack. It is an idea of our own: the strategy and the work behind it, together."
+      "label": "STRATA: Strategy Management",
+      "title": "STRATA puts it on one map.",
+      "body": "Every theme leads to its OKRs, and every OKR to the key result that measures it."
     },
     {
-      "title": "Eight ideas to fix the worst one.",
-      "body": "In a meeting, the loudest one wins."
+      "label": "STRATA: Strategy Management",
+      "title": "Now the weak point is easy to see.",
+      "body": "A permit takes 30 days. That puts one goal off track, and its theme at risk. Follow that goal."
     },
     {
-      "title": "Here, the useful ones win.",
-      "body": "Ideas are scored side by side. Six go forward, two wait, and anyone can see why."
+      "label": "Before Catalyst",
+      "title": "Six projects. All of them say “on track”.",
+      "body": "Each has its own plan and its own calendar. The goal is still late, and nobody knows why."
     },
     {
-      "title": "Six ideas become six pieces of work.",
-      "body": "Each has an owner, and stays tied to the goal it serves."
+      "label": "STRATA: Strategy Execution",
+      "title": "One calendar shows the real delay.",
+      "body": "Document check will be 45 days late, and two other projects are waiting for it."
     },
     {
-      "title": "You can watch it move.",
-      "body": "Teams move their own cards. Open the goal to see what is finished, without asking for a report."
+      "label": "STRATA: Strategy Execution",
+      "title": "Fix one project, and the rest move.",
+      "body": "The team clears the blocker and sets a new forecast. The first plan stays under it, so you can always compare."
     },
     {
-      "title": "Finished is not the same as working.",
-      "body": "So every piece is turned over and checked."
+      "label": "Before Catalyst",
+      "title": "Three teams claim SAR 12 million.",
+      "body": "Each one added it up on its own. Some of it is the same money, counted twice."
     },
     {
-      "title": "One of the six was not ready.",
-      "body": "Fee payment failed three checks. The team fixed it and ran it again, before the public ever saw it."
+      "label": "STRATA: Value Management",
+      "title": "Here, money is counted once.",
+      "body": "When two benefits claim the same gain, it is marked as an overlap and stays out of the total. SAR 3 million comes out."
     },
     {
-      "title": "Thursday, 21:00. Can it go live?",
-      "body": "Not yet. Three people still have to say yes."
+      "label": "STRATA: Value Management",
+      "title": "Then you see what is still missing.",
+      "body": "Each benefit stands against its target. One of the three is short, and you know which."
     },
     {
-      "title": "Three yeses, then live.",
-      "body": "Quality, security and the business each sign off. You always know who has not answered yet."
+      "label": "Before Catalyst",
+      "title": "Five teams, five kinds of score.",
+      "body": "92%, 4.1 out of 5, B+. Is the organisation doing well? You cannot add these up."
     },
     {
-      "title": "Nine minutes in production. A warning.",
-      "body": "Payments are slowing down. One incident is open, with an owner and a clock."
+      "label": "STRATA: Balanced Scorecard",
+      "title": "One score, and the reasons behind it.",
+      "body": "Five perspectives on one scale, each with its own weight. A bigger weight takes a bigger part of the ring."
     },
     {
-      "title": "Fixed before most people noticed.",
-      "body": "One incident, one owner, one clock. Back to normal with 22 minutes to spare."
+      "label": "STRATA: Balanced Scorecard",
+      "title": "And you can see it improve.",
+      "body": "Each quarter is saved as a snapshot that never changes. 64, then 71, then 78."
     },
     {
-      "title": "The fix leaves twenty small jobs.",
-      "body": "Handed out by message, nine of them land on one person."
+      "label": "Around STRATA",
+      "title": "The daily work is here too.",
+      "body": "Projects, products, ideas, tests, releases, incidents, tasks, and Folio, the team wiki. The work sits beside the strategy it serves."
     },
     {
-      "title": "By lunch, everyone has five.",
-      "body": "The team shares one list, so work goes to whoever has room."
-    },
-    {
-      "title": "A year later, someone asks why.",
-      "body": "The people who fixed it have moved on."
-    },
-    {
-      "title": "The answer is still here.",
-      "body": "Folio keeps the page beside the work it explains. One search finds it."
-    },
-    {
+      "label": "The result",
       "title": "30 days became 10.",
       "body": "The same goal, now on track. You can walk back through everything that moved it."
     }
@@ -86,85 +83,130 @@
     "status": {
       "off": "Off track",
       "risk": "At risk",
-      "late": "Overdue",
       "good": "On track",
-      "critical": "Critical",
-      "fixed": "Resolved",
-      "pass": "Passed",
-      "fail": "Failed",
+      "unknown": "No status",
+      "late": "45 days late",
       "wait": "Waiting",
+      "pass": "Passed",
       "yes": "Approved",
       "live": "Live",
-      "unknown": "No status"
+      "fixed": "Resolved",
+      "planned": "Planned",
+      "doing": "In progress",
+      "linked": "Linked"
     },
-    "measures": [
+    "cards": [
       {
-        "name": "Permit approval",
-        "value": "30 days",
-        "file": "permits-final-v3.xlsx"
+        "name": "Faster public services",
+        "value": "2 OKRs",
+        "file": "strategy-final-v3.pptx"
       },
       {
-        "name": "Digital services",
+        "name": "Lower cost to serve",
+        "value": "1 OKR",
+        "file": "savings-plan.xlsx"
+      },
+      {
+        "name": "Approve permits in 10 days",
+        "value": "0%",
+        "file": "goals-new.docx"
+      },
+      {
+        "name": "Halve repeat visits",
+        "value": "40%",
+        "file": "visits-old.xlsx"
+      },
+      {
+        "name": "Move payments online",
+        "value": "70%",
+        "file": "payments.pptx"
+      },
+      {
+        "name": "Days to approve a permit",
+        "value": "30",
+        "file": "permits-v3.xlsx"
+      },
+      {
+        "name": "Visits for each request",
+        "value": "1.6",
+        "file": "survey-q2.pdf"
+      },
+      {
+        "name": "Payments made online",
         "value": "64%",
-        "file": "projects.pptx"
-      },
-      {
-        "name": "Savings to date",
-        "value": "42%",
-        "file": "savings-old.xlsx"
-      },
-      {
-        "name": "Overall score",
-        "value": "71",
-        "file": "scorecard-q2.pdf"
-      },
-      {
-        "name": "Values not entered",
-        "value": "6",
-        "file": "kpi-values.xlsx"
-      },
-      {
-        "name": "Decisions still open",
-        "value": "4",
-        "file": "decisions.docx"
-      },
-      {
-        "name": "Jira items unmatched",
-        "value": "2",
-        "file": "jira-export.csv"
-      },
-      {
-        "name": "Board pack sections",
-        "value": "5 of 8",
-        "file": "board-pack-v7.pptx"
-      },
-      {
-        "name": "Set-up changes",
-        "value": "2",
-        "file": "changes.docx"
+        "file": "online-fees.csv"
       }
     ],
-    "waiting": [
-      "Mobile app",
-      "Chat assistant"
+    "today": "Today",
+    "benefits": [
+      "Fewer visits",
+      "Online payments",
+      "Less paper"
     ],
-    "checks": "checks passed",
-    "gates": [
-      "Quality",
-      "Security",
-      "Business"
+    "claimed": "SAR million claimed",
+    "counted": "SAR million confirmed",
+    "perspectives": [
+      {
+        "name": "Financial",
+        "score": "92%"
+      },
+      {
+        "name": "Customer",
+        "score": "4.1 / 5"
+      },
+      {
+        "name": "Operations",
+        "score": "B+"
+      },
+      {
+        "name": "People",
+        "score": "Good"
+      },
+      {
+        "name": "Innovation",
+        "score": "3rd of 7"
+      }
     ],
-    "release": "Release 1.0",
-    "response": "Payment time, seconds",
-    "clock": "minutes left to fix",
-    "people": [
-      "Sara",
-      "Omar",
-      "Lina",
-      "Fahad"
+    "weight": "Weight",
+    "overall": "Overall score",
+    "periods": [
+      "Q1",
+      "Q2",
+      "Q3"
     ],
-    "overdue": "overdue",
-    "query": "why did payments slow down",
-    "found": "What happened, and how we fixed it"
+    "hubs": [
+      {
+        "name": "Projects",
+        "text": "work items done"
+      },
+      {
+        "name": "Products",
+        "text": "on the roadmap"
+      },
+      {
+        "name": "Ideas",
+        "text": "scored this month"
+      },
+      {
+        "name": "Tests",
+        "text": "checks run"
+      },
+      {
+        "name": "Releases",
+        "text": "this quarter"
+      },
+      {
+        "name": "Incidents",
+        "text": "fixed in 38 minutes"
+      },
+      {
+        "name": "Tasks",
+        "text": "shared by the team"
+      },
+      {
+        "name": "Folio",
+        "text": "pages of know-how"
+      }
+    ]
   }
 }

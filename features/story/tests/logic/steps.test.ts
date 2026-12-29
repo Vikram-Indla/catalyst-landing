@@ -10,8 +10,9 @@ import { messagesFor } from "@/shared/i18n/messages";
 
 const { story } = messagesFor("en");
 
-it("has words for every step and a name for every module", () => {
+it("has words for every step and a name for every chapter", () => {
   expect(story.steps).toHaveLength(steps.length);
+  expect(messagesFor("ar").story.steps).toHaveLength(steps.length);
   expect(new Set(steps.map(({ module }) => module)).size).toBe(story.modules.length + 1);
 });
 

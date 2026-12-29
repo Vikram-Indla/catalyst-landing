@@ -1,7 +1,7 @@
 # Catalyst landing page
 
-The public page for Catalyst: a first screen that shows the product, one 3D story that follows a single goal through all
-eight modules, then security, plans, questions and a request-access form. English and Arabic (right to left), light and
+The public page for Catalyst: a first screen that shows the product, one 3D story that follows a single goal through
+the four main parts of STRATA and ends with the daily work around them, then security, plans, questions and a request-access form. English and Arabic (right to left), light and
 dark. It is a project of its own, so three.js never enters the main app.
 
 ## Run it

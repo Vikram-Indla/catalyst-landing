@@ -5,8 +5,8 @@ import { vi } from "vitest";
 import { StoryFrame } from "../../../src/base/story-frame";
 
 const steps = [
-  { module: "STRATA", title: "A mess", body: "Nine files." },
-  { module: "Test", title: "One failed", body: "It was fixed." },
+  { label: "STRATA", title: "A mess", body: "Nine files." },
+  { label: "Test", title: "One failed", body: "It was fixed." },
 ];
 
 it("holds every step's words from the start, the first one on", () => {

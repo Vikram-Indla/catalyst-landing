@@ -14,8 +14,8 @@ test("plays the story with the scroll, one step's words at a time", async ({
   await expect(page.locator("#story canvas")).toBeVisible();
   for (const [t, step] of [
     [0.5, 0],
-    [7.4, 10],
-    [11, 16],
+    [7.2, 9],
+    [11, 13],
   ] as const) {
     await goToTime(t);
     await expect(page.locator("[data-step][data-on='true']")).toHaveCount(1);
@@ -27,13 +27,13 @@ test("plays the story with the scroll, one step's words at a time", async ({
   expect(problems).toEqual([]);
 });
 
-test("leads to a module from its mark, also by keyboard", async ({ page, locale, words }) => {
+test("leads to a chapter from its mark, also by keyboard", async ({ page, locale, words }) => {
   await page.goto(`/${locale}`);
-  const mark = page.getByRole("button", { name: words.story.modules[5] ?? "", exact: true });
+  const mark = page.getByRole("button", { name: words.story.modules[3] ?? "", exact: true });
   await mark.focus();
   await page.keyboard.press("Enter");
   await expect(mark).toHaveAttribute("aria-current", "step");
-  await expect(page.locator("[data-step='10']")).toHaveAttribute("data-on", "true");
+  await expect(page.locator("[data-step='9']")).toHaveAttribute("data-on", "true");
 });
 
 test("tells the whole story without 3D", async ({ page, locale, words, goToTime, problems }) => {
@@ -44,7 +44,7 @@ test("tells the whole story without 3D", async ({ page, locale, words, goToTime,
   await goToTime(11);
   await expect(page.locator("#story canvas")).toHaveCount(0);
   await expect(page.locator("#story").getByText(words.opening.goal.title)).toBeVisible();
-  await expect(page.locator("[data-step='16'] h2")).toBeVisible();
+  await expect(page.locator("[data-step='13'] h2")).toBeVisible();
   expect(problems).toEqual([]);
 });
 

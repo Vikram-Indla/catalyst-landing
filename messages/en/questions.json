@@ -3,7 +3,7 @@
   "items": [
     {
       "q": "Is Catalyst only for strategy?",
-      "a": "No. Catalyst is a work management product with hubs for projects, releases, tests, incidents and tasks. STRATA is its strategy module, and the two share the same projects and people."
+      "a": "Strategy is the heart of it. STRATA covers strategy, its execution, its value and the scorecard. Around it, Catalyst also has hubs for projects, products, tests, releases, incidents, tasks and a team wiki."
     },
     {
       "q": "Do our teams have to leave Jira?",

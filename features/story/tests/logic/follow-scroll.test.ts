@@ -8,7 +8,7 @@ const view = window.innerHeight;
 
 function section(): HTMLElement {
   const root = document.createElement("section");
-  root.innerHTML = `<p data-step="0"></p><p data-step="16"></p><i data-mark="0"></i><i data-mark="7"></i>`;
+  root.innerHTML = `<p data-step="0"></p><p data-step="13"></p><i data-mark="0"></i><i data-mark="4"></i>`;
   return root;
 }
 
@@ -68,7 +68,7 @@ it("leads to a module by its place in the page", () => {
   const tops: (number | undefined)[] = [];
   vi.stubGlobal("scrollTo", ({ top }: ScrollToOptions) => tops.push(top));
   scrollToModule(root, 0);
-  scrollToModule(root, 5);
+  scrollToModule(root, 3);
   expect(tops[0]).toBeCloseTo(508, 3);
-  expect(tops[1]).toBeCloseTo(500 + (moduleStart(5) + 0.08) * 100, 3);
+  expect(tops[1]).toBeCloseTo(500 + (moduleStart(3) + 0.08) * 100, 3);
 });

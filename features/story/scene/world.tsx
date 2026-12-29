@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { type Group, Mesh, MeshStandardMaterial, type Object3D } from "three";
 
 import { story } from "../logic/state";
+import { Everyday } from "./everyday/everyday";
+import { Execution } from "./execution/execution";
 import { Goal } from "./goal/goal";
 import { Result } from "./goal/result";
 import { applyPalette, disposePalette, readToken } from "./kit/palette";
@@ -10,12 +12,9 @@ import { useSetting } from "./kit/setting";
 import { disposeSolids } from "./kit/solid";
 import { useAct } from "./kit/use-act";
 import { Lights } from "./lights";
-import { Incident } from "./live/incident";
-import { Release } from "./live/release";
-import { Strata } from "./strata/strata";
-import { Folio } from "./team/folio";
-import { Tasks } from "./team/tasks";
-import { Work } from "./work/work";
+import { Scorecard } from "./scorecard/scorecard";
+import { Strategy } from "./strategy/strategy";
+import { Value } from "./value/value";
 
 interface WorldProps {
   readonly hasShadows: boolean;
@@ -78,13 +77,12 @@ export function World({ hasShadows, onReady }: WorldProps) {
           <planeGeometry args={[40, 30]} />
           <shadowMaterial transparent opacity={Number(readToken("shadow"))} />
         </mesh>
-        <Strata />
+        <Strategy />
         <Goal />
-        <Work />
-        <Release />
-        <Incident />
-        <Tasks />
-        <Folio />
+        <Execution />
+        <Value />
+        <Scorecard />
+        <Everyday />
         <Result />
       </group>
     </>

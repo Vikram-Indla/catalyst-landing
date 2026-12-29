@@ -3,11 +3,9 @@
 import { StoryFrame } from "@catalyst/design-system";
 import { useEffect, useRef } from "react";
 
-import { nth } from "@/shared/functions/list/list";
 import { sections } from "@/shared/functions/site/site";
 
 import { followScroll, scrollToModule } from "../../logic/follow-scroll";
-import { steps } from "../../logic/steps";
 import { useMedia } from "../../logic/use-media";
 import type { SceneWords } from "../../scene/kit/setting";
 import { Stage } from "./stage";
@@ -33,12 +31,7 @@ export function Story({ label, words, isRtl }: StoryProps) {
       id={sections.story}
       label={label}
       modules={story.modules}
-      steps={story.steps.map(({ title, body }, index) => ({
-        module:
-          index === 0 ? story.before : (story.modules[nth(steps, index).module] ?? story.result),
-        title,
-        body,
-      }))}
+      steps={story.steps}
       stage={<Stage words={words} isRtl={isRtl} isStill={isStill} />}
       onPick={(module) => {
         if (root.current !== null) scrollToModule(root.current, module);

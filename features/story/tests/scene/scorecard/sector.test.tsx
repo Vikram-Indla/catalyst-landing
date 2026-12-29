@@ -1,0 +1,16 @@
+import { restOf } from "@/features/story/logic/steps";
+import { solid } from "@/features/story/scene/kit/palette";
+import { Sector } from "@/features/story/scene/scorecard/sector";
+
+import { play, shownIn, shownWith } from "../play";
+
+it("fills its part of the ring in the colour of its score", async () => {
+  const { root, at } = await play(<Sector n={2} />);
+  await at(restOf(9));
+  expect(shownIn(root)).toBe(0);
+  await at(restOf(10));
+  expect(shownWith(root, solid("frame"))).toHaveLength(3);
+  expect(shownWith(root, solid("red"))).toHaveLength(3);
+  await at(restOf(11));
+  expect(shownWith(root, solid("amber"))).toHaveLength(3);
+});

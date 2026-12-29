@@ -5,15 +5,13 @@ import { lerp, span } from "./easing";
 const shots = [
   { at: 0, zoom: 1 },
   { at: 1.3, zoom: 0.94 },
-  { at: 1.95, zoom: 1.03 },
-  { at: 2.8, zoom: 0.97 },
-  { at: 3.6, zoom: 1.02 },
-  { at: 4.6, zoom: 0.95 },
-  { at: 5.6, zoom: 1.02 },
-  { at: 6.6, zoom: 0.96 },
-  { at: 7.4, zoom: 1.03 },
-  { at: 8.4, zoom: 0.97 },
-  { at: 9.7, zoom: 1.03 },
+  { at: 2.1, zoom: 1.02 },
+  { at: 3.3, zoom: 0.96 },
+  { at: 4.8, zoom: 1.02 },
+  { at: 5.8, zoom: 0.97 },
+  { at: 6.9, zoom: 1.02 },
+  { at: 8.1, zoom: 0.97 },
+  { at: 9.2, zoom: 0.96 },
   { at: 10.4, zoom: 0.98 },
 ] as const;
 

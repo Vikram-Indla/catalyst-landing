@@ -3,11 +3,11 @@ import { Goal } from "@/features/story/scene/goal/goal";
 
 import { play, shownIn } from "../play";
 
-it("stays from the second module to the end, and counts down to the target", async () => {
+it("stays from the second chapter to the end, and counts down to the target", async () => {
   const { root, at, written } = await play(<Goal />);
   await at(restOf(1));
   expect(shownIn(root)).toBe(0);
-  for (const step of [4, 9, 16]) {
+  for (const step of [3, 7, 13]) {
     await at(restOf(step));
     expect(shownIn(root)).toBeGreaterThan(5);
   }
