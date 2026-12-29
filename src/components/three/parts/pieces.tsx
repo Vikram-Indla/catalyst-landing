@@ -19,7 +19,11 @@ interface Detail {
 }
 
 /** One solid of a module's scene may carry text: a title, a value, a code. */
-export type Caption = Omit<LabelProps, "at"> & { readonly at: Vec };
+export type Caption = Omit<LabelProps, "at"> & {
+  readonly at: Vec;
+  /** Not true yet when the story starts: it shows from this point of the beat, 0..1. */
+  readonly after?: number;
+};
 
 /** One solid of a module's scene: where it ends up, and what it looks like. */
 export interface Piece {
@@ -63,6 +67,7 @@ const blank = new Color(0x4b4d51);
  */
 export function Pieces({ beat, motion, pieces, turn = [0, 0, 0], origin = [0, 0, 0] }: PiecesProps) {
   const groups = useRef<(Group | null)[]>([]);
+  const late = useRef(new Map<string, { group: Group; after: number }>());
   const tints = useMemo(
     () =>
       pieces.map((piece) =>
@@ -77,6 +82,7 @@ export function Pieces({ beat, motion, pieces, turn = [0, 0, 0], origin = [0, 0,
   useFrame((state) => {
     const a = anim(beat);
     const time = story.reduced ? 0 : state.clock.elapsedTime;
+    late.current.forEach(({ group, after }) => (group.visible = a >= after));
     let moving = 0;
     pieces.forEach((piece, i) => {
       const group = groups.current[i];
@@ -87,7 +93,7 @@ export function Pieces({ beat, motion, pieces, turn = [0, 0, 0], origin = [0, 0,
       const [x, y, z] = piece.to;
       const [rx, ry, rz] = piece.turn ?? [0, 0, 0];
       let colour = part(k, 0.7, 1);
-      let glow = 0.2 + colour * 0.45;
+      let glow = 0.12 + colour * 0.18;
       let from = blank;
       if (motion === "deal") {
         group.position.set(lerp(origin[0], x, k), lerp(origin[1] + n * 0.05, y, k) + Math.sin(k * Math.PI) * 0.7, lerp(origin[2], z, k));
@@ -101,19 +107,19 @@ export function Pieces({ beat, motion, pieces, turn = [0, 0, 0], origin = [0, 0,
         group.position.set(x, y, z + Math.sin(k * Math.PI) * 0.5);
         group.rotation.set(rx, ry + (1 - k) * Math.PI, rz);
         colour = part(k, 0.5, 0.8);
-        glow = 0.2 + colour * 0.45;
+        glow = 0.12 + colour * 0.18;
       } else if (motion === "calm") {
         const unrest = (1 - k) * (time ? 1 : 0);
         group.position.set(x + Math.sin(time * 31 + n * 2) * 0.03 * unrest, y, z + unrest * 0.12);
         group.rotation.set(rx, ry, rz + Math.sin(time * 23 + n) * 0.012 * unrest);
         from = alarm;
         colour = k;
-        glow = lerp(0.55 + Math.sin(time * 6 + n) * 0.35 * (time ? 1 : 0), 0.6, k);
+        glow = lerp(0.5 + Math.sin(time * 6 + n) * 0.35 * (time ? 1 : 0), 0.3, k);
       } else {
         group.position.set(x + (1 - k) * 7, y, z + (1 - k) * 1.5);
         group.rotation.set(rx, ry - (1 - k) * 0.9, rz);
         colour = smooth(part(a, start + 0.3, start + 0.42));
-        glow = 0.2 + colour * 0.45;
+        glow = 0.12 + colour * 0.18;
       }
       const tint = tints[i];
       if (!tint) return;
@@ -145,7 +151,15 @@ export function Pieces({ beat, motion, pieces, turn = [0, 0, 0], origin = [0, 0,
               position={[detail.at[0], detail.at[1], detail.at[2]]}
             />
           ))}
-          {piece.captions?.map((caption, n) => <Label key={n} {...caption} />)}
+          {piece.captions?.map(({ after, ...caption }, n) =>
+            after === undefined ? (
+              <Label key={n} {...caption} />
+            ) : (
+              <group key={n} ref={(g) => void (g ? late.current.set(`${i}.${n}`, { group: g, after }) : late.current.delete(`${i}.${n}`))}>
+                <Label {...caption} />
+              </group>
+            ),
+          )}
         </group>
       ))}
     </group>

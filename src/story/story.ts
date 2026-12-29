@@ -51,13 +51,13 @@ type Vec = readonly [number, number, number];
 /** Where each beat's objects stand in the world. */
 export const STATION: readonly Vec[] = [
   [0, 0, 0],
-  [18, 1.1, -5],
+  [18, 1.95, -5],
   [36, 0, 2],
   [54, 0, -4],
   [72, 0, 3],
-  [90, 0, -3],
-  [108, 0, 2],
-  [126, 0, -4],
+  [90, 0.9, -3],
+  [108, 0.9, 2],
+  [126, 0.9, -4],
   [144, 0, 2],
 ];
 
@@ -67,17 +67,19 @@ interface Pose {
   readonly look: Vec;
   /** +1 puts the objects on the trailing side of the page, -1 on the leading side. */
   readonly side: number;
+  /** How far the camera stands on a phone, as a share of its distance: smaller is closer. */
+  readonly phone?: number;
 }
 
 const POSES: readonly Pose[] = [
-  { at: [-1.6, 0.9, 12.6], look: [0, 0.05, 0], side: 1 },
-  { at: [0.6, 0.2, 19.5], look: [0, -0.55, 0], side: -1 },
-  { at: [-2.6, 8.2, 8.4], look: [0, -0.2, 0], side: 1 },
-  { at: [2.4, 6.6, 10.2], look: [0, -0.1, 0], side: -1 },
+  { at: [-1.7, 0.95, 13.4], look: [0, 0.05, 0], side: 1 },
+  { at: [0.6, 0.1, 17.8], look: [0, -0.45, 0], side: -1, phone: 0.84 },
+  { at: [-2.2, 9.6, 10], look: [0, 0.2, -0.7], side: 1 },
+  { at: [2.2, 8.4, 11], look: [0, 0.2, -0.7], side: -1 },
   { at: [-2.8, 1.9, 12.4], look: [0.2, 0.2, 0], side: 1 },
-  { at: [2.2, 3.4, 12], look: [0, 0.1, 0], side: -1 },
-  { at: [-2.4, 3, 12], look: [0, 0.1, 0], side: 1 },
-  { at: [2.6, 2.6, 12.2], look: [0, 0.1, 0], side: -1 },
+  { at: [1.8, 1.4, 14.2], look: [0, -0.65, 0], side: -1, phone: 0.82 },
+  { at: [-1.8, 1.4, 13.6], look: [0, -0.65, 0], side: 1, phone: 0.8 },
+  { at: [1.8, 1.4, 13.8], look: [0, -0.65, 0], side: -1, phone: 0.82 },
   { at: [-3.4, 3.4, 6.9], look: [0, 0.2, 0], side: 1 },
   { at: [3.4, 9.5, 17], look: [0, 0, 0], side: 0 },
 ];
@@ -90,15 +92,17 @@ export interface Shot {
   ty: number;
   tz: number;
   side: number;
+  phone: number;
 }
 
-const world = (i: number): { p: Vec; l: Vec; side: number } => {
+const world = (i: number): { p: Vec; l: Vec; side: number; phone: number } => {
   const pose = POSES[Math.min(i, POSES.length - 1)]!;
   const s = STATION[Math.min(i, STATION.length - 1)]!;
   return {
     p: [s[0] + pose.at[0], s[1] + pose.at[1], s[2] + pose.at[2]],
     l: [s[0] + pose.look[0], s[1] + pose.look[1], s[2] + pose.look[2]],
     side: pose.side,
+    phone: pose.phone ?? 0.92,
   };
 };
 
@@ -116,6 +120,7 @@ export function shotAt(t: number, out: Shot): Shot {
   out.ty = lerp(a.l[1], b.l[1], k);
   out.tz = lerp(a.l[2], b.l[2], k);
   out.side = lerp(a.side, b.side, k);
+  out.phone = lerp(a.phone, b.phone, k);
   return out;
 }
 

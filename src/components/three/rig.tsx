@@ -4,7 +4,7 @@ import { type PerspectiveCamera, Vector3 } from "three";
 
 import { type Shot, shotAt, story } from "@/story/story";
 
-const shot: Shot = { px: 0, py: 0, pz: 0, tx: 0, ty: 0, tz: 0, side: 0 };
+const shot: Shot = { px: 0, py: 0, pz: 0, tx: 0, ty: 0, tz: 0, side: 0, phone: 1 };
 const wantAt = new Vector3();
 const wantLook = new Vector3();
 const look = new Vector3();
@@ -30,7 +30,7 @@ export function Rig() {
     wantAt.set(shot.px, shot.py, shot.pz);
     const { width, height } = state.size;
     const aspect = width / height;
-    const reach = story.narrow ? 1.12 : aspect < 1.5 ? 1.4 : 1.12;
+    const reach = story.narrow ? shot.phone : aspect < 1.5 ? 1.4 : 1.12;
     wantAt.sub(wantLook).multiplyScalar(reach).add(wantLook);
     if (!story.reduced) {
       const e = state.clock.elapsedTime;

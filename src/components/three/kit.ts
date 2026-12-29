@@ -14,7 +14,6 @@ import {
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-/** The scene's colours. One blue accent, violet only for STRATA, green only for "approved". */
 /** Catalyst-One's palette: the dark theme's surfaces and its blue, purple and green accents. */
 export const tone = {
   night: 0x18191a,
@@ -29,6 +28,8 @@ export const tone = {
   sky: 0x8fb8f6,
   violet: 0xc97cf4,
   green: 0x4bce97,
+  amber: 0xeed12b,
+  red: 0xf87168,
   metal: 0xa9abaf,
 } as const;
 
@@ -59,10 +60,12 @@ export const mat = {
   ink: standard(0x9aa9c2, 0.7, 0),
   blue: standard(tone.blue, 0.35, 0.25, tone.blue, 0.55),
   sky: standard(tone.sky, 0.4, 0.1, tone.sky, 0.5),
-  violet: standard(tone.violet, 0.35, 0.25, tone.violet, 0.6),
-  green: standard(tone.green, 0.4, 0.2, tone.green, 0.6),
+  violet: standard(tone.violet, 0.35, 0.25, tone.violet, 0.3),
+  green: standard(tone.green, 0.4, 0.2, tone.green, 0.28),
+  amber: standard(tone.amber, 0.4, 0.2, tone.amber, 0.22),
+  red: standard(tone.red, 0.4, 0.2, tone.red, 0.32),
   metal: standard(tone.metal, 0.28, 0.95),
-  thread: new MeshBasicMaterial({ color: tone.sky, transparent: true, opacity: 0.28 }),
+  thread: new MeshBasicMaterial({ color: tone.sky, transparent: true, opacity: 0.45 }),
 } satisfies Record<string, Material>;
 
 const cache = new Map<string, BufferGeometry>();

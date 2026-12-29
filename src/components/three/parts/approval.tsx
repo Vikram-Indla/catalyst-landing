@@ -18,6 +18,7 @@ const passed = new Color(tone.green);
 export function Approval() {
   const sheet = useRef<Group>(null);
   const stamps = useRef<(Mesh | null)[]>([]);
+  const proofs = useRef<(Group | null)[]>([]);
   const seal = useRef<Group>(null);
   const gates = useMemo(() => GATES.map(() => mat.dim.clone() as MeshStandardMaterial), []);
 
@@ -34,7 +35,9 @@ export function Approval() {
       const material = gates[i]!;
       material.color.copy(waiting).lerp(passed, cleared);
       material.emissive.copy(material.color);
-      material.emissiveIntensity = 0.15 + cleared * 0.75;
+      material.emissiveIntensity = 0.15 + cleared * 0.2;
+      const proof = proofs.current[i];
+      if (proof) proof.visible = cleared > 0.6;
       const stamp = stamps.current[i];
       if (stamp) stamp.scale.setScalar(Math.max(0.001, cleared));
     });
@@ -42,7 +45,7 @@ export function Approval() {
   });
 
   return (
-    <group position={[STATION[4]![0], STATION[4]![1], STATION[4]![2]]} rotation={[0, 0.42, 0]}>
+    <group position={[STATION[4]![0] + 0.3, STATION[4]![1], STATION[4]![2]]} rotation={[0, 0.42, 0]} scale={0.88}>
       <mesh geometry={rbox(7.6, 0.08, 1.3, 0.04)} material={mat.glass} position={[0, -1.02, 0]} />
       <mesh geometry={rbox(7.2, 0.02, 0.05, 0.01)} material={mat.thread} position={[0, -0.97, 0]} />
       {GATES.map((x, i) => (
@@ -52,7 +55,10 @@ export function Approval() {
           ))}
           <mesh geometry={rbox(0.1, 0.1, 1.34, 0.03)} material={gates[i]!} position={[0, 1.1, 0]} />
           <group position={[0, 1.38, 0]} rotation={[0, -0.42, 0]}>
-            <Label text={["gateQa", "gateSecurity", "gateBusiness"][i]!} size={0.14} weight={600} align="center" />
+            <Label text={["gateQa", "gateSecurity", "gateBusiness"][i]!} size={0.14} weight={600} align="center" at={[0, 0.24, 0]} />
+            <group ref={(g) => void (proofs.current[i] = g)}>
+              <Label text={["checks", "findings", "signed"][i]!} size={0.092} color="#4bce97" align="center" />
+            </group>
           </group>
           <mesh geometry={rbox(0.16, 0.05, 1.5, 0.02)} material={mat.frame} position={[0, -0.97, 0]} />
         </group>

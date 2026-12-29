@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { CanvasTexture, LinearFilter, SRGBColorSpace } from "three";
 
+import { story } from "@/story/story";
+
 import { say } from "./words";
 
 const PX = 64;
 const BOX = 96;
 /** Scene text is drawn a little larger than its nominal size, so it stays readable at the camera's distance. */
-const GROW = 1.4;
+export const GROW = 1.4;
 
 export interface LabelProps {
   /** A key from words.ts, or text to draw as it is (a number, a code). */
@@ -22,7 +24,7 @@ export interface LabelProps {
   readonly flat?: boolean;
 }
 
-const family = (mono: boolean) => {
+export const sceneFont = (mono: boolean) => {
   const style = getComputedStyle(document.documentElement);
   const named = style.getPropertyValue(mono ? "--c1-font-family-code" : "--c1-font-family-body").trim();
   return `${named ? `${named}, ` : ""}system-ui, sans-serif`;
@@ -47,7 +49,7 @@ export function Label({ text, size = 0.1, at = [0, 0, 0], align = "start", color
     const canvas = document.createElement("canvas");
     const pen = canvas.getContext("2d");
     if (!pen) return null;
-    const font = `${weight} ${PX}px ${family(Boolean(mono))}`;
+    const font = `${weight} ${PX}px ${sceneFont(Boolean(mono))}`;
     pen.font = font;
     canvas.width = Math.ceil(pen.measureText(words).width) + 16;
     canvas.height = BOX;
@@ -55,6 +57,7 @@ export function Label({ text, size = 0.1, at = [0, 0, 0], align = "start", color
     pen.fillStyle = color;
     pen.textAlign = "center";
     pen.textBaseline = "middle";
+    pen.direction = story.rtl ? "rtl" : "ltr";
     pen.fillText(words, canvas.width / 2, BOX / 2 + 2);
     const texture = new CanvasTexture(canvas);
     texture.colorSpace = SRGBColorSpace;

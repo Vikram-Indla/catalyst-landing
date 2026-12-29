@@ -34,6 +34,7 @@ describe("page content", () => {
     expect(en.stories.map((story) => story.id)).toEqual([
       "strata", "project", "product", "release", "test", "incident", "tasks", "folio",
     ]);
+    expect(en.stories[0]!.subs).toHaveLength(9);
     expect(en.stories.every((story) => story.pains.length >= 3 && story.subs.length >= 5)).toBe(true);
   });
 });

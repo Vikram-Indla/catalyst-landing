@@ -50,7 +50,7 @@ export const en = {
       pains: ["Files live in a dozen folders and inboxes. The latest version is anyone’s guess.","You cannot trace a goal to the projects that are meant to deliver it.","On track, off track, critical, needs attention: nobody can say which is which.","Every status meeting starts by rebuilding the picture from scratch."],
       title: "Then everything falls into place.",
       body: "STRATA joins every goal to the projects that serve it and the results that prove it. From one screen you see what is on track, what needs attention and what is critical, however large the organisation.",
-      subs: ["Strategy Management","Strategy Execution","Value Management","Balanced Scorecard","Measurement","Governance","Integration","Administration"],
+      subs: ["Strategy Management","Strategy Execution","Value Management","Balanced Scorecard","Measurement","Governance","Integration","Reporting","Administration"],
       impact: "Leaders stop chasing status and start deciding. Every project, every owner and every gap is in view.",
     },
     {

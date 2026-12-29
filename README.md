@@ -36,7 +36,7 @@ To hide the "Sample prices" label, set `showSampleLabel: false` in `src/content/
 - Wording is a draft for the product owner. It claims only what the product does; no certificates, customers or figures.
 
 - The figures inside the 3D scenes (percentages, counts, ids such as `CAT-128`, task names) are illustrative, not
-  real data. They live in `src/components/three/words.ts` and the files in `src/components/three/parts/`.
+  real data. In the STRATA scene they add up: change `MEASURED` and `SPLIT` in `parts/tree.tsx` and the rest follows. They live in `src/components/three/words.ts` and the files in `src/components/three/parts/`.
 
 ## Look and feel
 

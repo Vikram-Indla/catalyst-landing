@@ -5,6 +5,7 @@ import { Color, type Group, type MeshStandardMaterial } from "three";
 import { anim, lerp, part, smooth, STATION } from "@/story/story";
 
 import { mat, rbox, rod, tone } from "../kit";
+import { Label } from "../label";
 import { Sheet } from "./sheet";
 
 const COUNT = 7;
@@ -58,8 +59,8 @@ export function Pack() {
       <group ref={cover} position={[-1.25, -0.2, 0]}>
         <group position={[1.25, 0, 0]}>
           <mesh geometry={rbox(2.5, 0.09, 3.1, 0.045)} material={mat.glass} />
-          <mesh geometry={rbox(1.2, 0.02, 0.12, 0.01)} material={mat.paper} position={[-0.3, 0.05, -0.9]} />
-          <mesh geometry={rbox(0.8, 0.02, 0.07, 0.01)} material={mat.dim} position={[-0.5, 0.05, -0.66]} />
+          <Label text="bookTitle" size={0.155} weight={650} flat align="center" at={[0, 0.052, -0.85]} />
+          <Label text="bookMeta" size={0.115} color="#e6e7ea" flat align="center" at={[0, 0.052, -0.45]} />
           <mesh geometry={rod(0.26, 0.03)} material={mat.metal} position={[0.62, 0.05, 0.86]} />
           <mesh geometry={rbox(0.16, 0.12, 0.5, 0.03)} material={clasp} position={[1.22, -0.02, 0]} />
         </group>
