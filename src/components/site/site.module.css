@@ -1,0 +1,237 @@
+.header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 50;
+  block-size: var(--header);
+  color: var(--on-ink);
+  background: rgb(24 25 26 / 58%);
+  border-block-end: 1px solid var(--ink-line);
+  backdrop-filter: var(--glass-blur);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* Past the film the header is glass over the page, in the page theme. */
+:global(html[data-over="page"]) .header {
+  --on-ink: var(--text);
+  --on-ink-soft: var(--text-soft);
+  --ink-line: var(--border);
+  --menu: color-mix(in srgb, var(--surface) 97%, transparent);
+  --quiet-line: var(--c1-color-border-bold);
+  --sky: var(--accent);
+
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  block-size: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.nav {
+  margin-inline-start: auto;
+}
+
+.nav ul {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control);
+  padding-inline: 0.7rem;
+  border-radius: 0.5rem;
+  color: var(--on-ink-soft);
+  font-size: 0.925rem;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.nav a:hover {
+  color: var(--on-ink);
+}
+
+.navOnlySmall {
+  display: none;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.language,
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: var(--control);
+  min-inline-size: var(--control);
+  padding-inline: 0.6rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--on-ink-soft);
+  font-size: 0.925rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.language:hover,
+.iconButton:hover {
+  color: var(--on-ink);
+}
+
+.signIn {
+  padding-inline: 0.6rem;
+  font-size: 0.925rem;
+}
+
+.menuButton {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .signIn {
+    display: none;
+  }
+
+  .nav {
+    position: fixed;
+    inset-block-start: var(--header);
+    inset-inline: 0;
+    margin: 0;
+    padding: 0.75rem var(--gutter) 1.25rem;
+    background: var(--menu, rgb(24 25 26 / 97%));
+    border-block-end: 1px solid var(--ink-line);
+    display: none;
+  }
+
+  .header[data-open="true"] .nav {
+    display: block;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav a {
+    inline-size: 100%;
+    padding-inline: 0.25rem;
+    font-size: 1.05rem;
+    border-block-end: 1px solid var(--ink-line);
+    border-radius: 0;
+    min-block-size: 3.25rem;
+  }
+
+  .navOnlySmall {
+    display: block;
+  }
+
+  .tools {
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .cta {
+    display: none;
+  }
+
+  .language span {
+    display: none;
+  }
+}
+
+/* Footer */
+.footer {
+  background: var(--ink-950);
+  color: var(--on-ink-soft);
+  padding-block: 3.5rem 2rem;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.footerBrand {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  max-inline-size: 22rem;
+}
+
+.footerBrand .brand {
+  color: var(--on-ink);
+}
+
+.footerCol {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+
+.footerCol h2 {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--on-ink);
+  margin-block-end: 0.5rem;
+}
+
+.footerCol a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  text-decoration: none;
+  font-size: 0.925rem;
+}
+
+.footerCol a:hover {
+  color: var(--on-ink);
+}
+
+.footerEnd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-block-start: 3rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--ink-line);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 720px) {
+  .footerGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .footerBrand {
+    grid-column: 1 / -1;
+  }
+}
