@@ -26,13 +26,13 @@ export function Bars({ n }: BarsProps) {
   const turn = (-lead * Math.PI) / 2;
   const [planned, end] = planOf(n);
   const first = useAct<Mesh>((mesh, t) => {
-    const grown = span(t, 3.16 + n * 0.03, 3.36 + n * 0.03);
+    const grown = span(t, 3.1 + n * 0.02, 3.26 + n * 0.02);
     mesh.visible = grown > 0.01;
     plan.stretchTo((acrossOf(end) - acrossOf(planned)) * grown);
   });
   const bar = useAct<Mesh>((mesh, t) => {
     const [from, to] = datesAt(n, t);
-    const grown = span(t, 3.1 + n * 0.03, 3.34 + n * 0.03);
+    const grown = span(t, 3.06 + n * 0.02, 3.24 + n * 0.02);
     mesh.visible = landedAt(n, t) > 0.5 && grown > 0.01;
     mesh.material = solid(tones[standingOf(n, t)]);
     mesh.position.x = lead * acrossOf(from);

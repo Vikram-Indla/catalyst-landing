@@ -6,7 +6,7 @@ import { play, shownIn } from "../play";
 it("is there for its own chapter, in both directions", async () => {
   const { root, at, written } = await play(<Scorecard />, { isRtl: true });
   const seen: number[] = [];
-  for (const step of [8, 9, 10, 12]) {
+  for (const step of [10, 11, 13, 15]) {
     await at(restOf(step));
     seen.push(shownIn(root));
   }

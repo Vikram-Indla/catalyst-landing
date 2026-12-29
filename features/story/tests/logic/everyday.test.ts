@@ -10,6 +10,6 @@ it("has the words of every hub and a place for each", () => {
 
 it("is there for its own step only", () => {
   hubs.forEach((_, n) => {
-    expect([11, 12, 13].map((step) => risenAt(n, restOf(step)))).toEqual([0, 1, 0]);
+    expect([14, 15, 16].map((step) => risenAt(n, restOf(step)))).toEqual([0, 1, 0]);
   });
 });

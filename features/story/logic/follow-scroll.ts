@@ -1,10 +1,9 @@
-import { clamp01 } from "./easing";
 import { story } from "./state";
-import { moduleShare, moduleStart, restOf, stepAt, storyLength } from "./steps";
+import { moduleShare, restOf, shareOf, stepAt, timeAt } from "./steps";
 
 function storyTime(section: HTMLElement): number {
   const { top, height } = section.getBoundingClientRect();
-  return clamp01(-top / Math.max(1, height - window.innerHeight)) * storyLength;
+  return timeAt(-top / Math.max(1, height - window.innerHeight));
 }
 
 function showStep(section: HTMLElement, step: number): void {
@@ -52,9 +51,8 @@ export function followScroll(section: HTMLElement, isStill: boolean): () => void
   };
 }
 
-/** Moves the page to where a module's part of the story begins. */
+/** Moves the page to where a chapter of the story begins. */
 export function scrollToModule(section: HTMLElement, module: number): void {
-  const share = (moduleStart(module) + 0.08) / storyLength;
-  const top = section.offsetTop + share * (section.offsetHeight - window.innerHeight);
+  const top = section.offsetTop + shareOf(module) * (section.offsetHeight - window.innerHeight);
   window.scrollTo({ top, behavior: "instant" });
 }

@@ -2,13 +2,13 @@ import { afterEach, beforeEach, vi } from "vitest";
 
 import { followScroll, scrollToModule } from "@/features/story/logic/follow-scroll";
 import { story } from "@/features/story/logic/state";
-import { moduleStart, restOf, storyLength } from "@/features/story/logic/steps";
+import { restOf, shareOf, storyLength, timeAt } from "@/features/story/logic/steps";
 
 const view = window.innerHeight;
 
 function section(): HTMLElement {
   const root = document.createElement("section");
-  root.innerHTML = `<p data-step="0"></p><p data-step="13"></p><i data-mark="0"></i><i data-mark="4"></i>`;
+  root.innerHTML = `<p data-step="0"></p><p data-step="16"></p><i data-mark="0"></i><i data-mark="4"></i>`;
   return root;
 }
 
@@ -34,7 +34,7 @@ it("turns the scroll into the story's time, its words and its marks", () => {
   const [first, last, firstMark, lastMark] = root.querySelectorAll<HTMLElement>("p, i");
   scrollTo(root, 0.05);
   const stop = followScroll(root, false);
-  expect(story.target).toBeCloseTo(0.05 * storyLength);
+  expect(story.target).toBeCloseTo(timeAt(0.05));
   expect(first?.dataset.on).toBe("true");
   expect(firstMark).toHaveAttribute("aria-current", "step");
   scrollTo(root, 1);
@@ -59,16 +59,16 @@ it("jumps from moment to moment for a visitor who asks for less motion", () => {
   expect(story.target).toBe(restOf(0));
 });
 
-it("leads to a module by its place in the page", () => {
+it("leads to a chapter by its place in the page", () => {
   const root = section();
   Object.defineProperties(root, {
     offsetTop: { value: 500 },
-    offsetHeight: { value: view + storyLength * 100 },
+    offsetHeight: { value: view + 1000 },
   });
   const tops: (number | undefined)[] = [];
   vi.stubGlobal("scrollTo", ({ top }: ScrollToOptions) => tops.push(top));
   scrollToModule(root, 0);
   scrollToModule(root, 3);
-  expect(tops[0]).toBeCloseTo(508, 3);
-  expect(tops[1]).toBeCloseTo(500 + (moduleStart(3) + 0.08) * 100, 3);
+  expect(tops[0]).toBeCloseTo(500 + shareOf(0) * 1000, 3);
+  expect(tops[1]).toBeCloseTo(500 + shareOf(3) * 1000, 3);
 });

@@ -12,6 +12,7 @@ import { messagesFor } from "@/shared/i18n/messages";
 interface Options {
   readonly isRtl?: boolean;
   readonly isNarrow?: boolean;
+  readonly size?: { readonly width: number; readonly height: number };
 }
 
 afterEach(() => {
@@ -54,7 +55,10 @@ export function textsIn(root: Object3D): readonly Mesh[] {
  * Puts a part of the scene on a stage of its own. `at` moves the story to a moment and draws one frame; `written` is
  * every text the part has drawn so far.
  */
-export async function play(part: ReactNode, { isRtl = false, isNarrow = false }: Options = {}) {
+export async function play(
+  part: ReactNode,
+  { isRtl = false, isNarrow = false, size }: Options = {},
+) {
   const write = pen.fillText;
   write.mockClear();
   const held: { clock?: { elapsedTime: number } } = {};
@@ -67,6 +71,7 @@ export async function play(part: ReactNode, { isRtl = false, isNarrow = false }:
       <Watch />
       {part}
     </SettingScope>,
+    size,
   );
   await vi.waitFor(() => document.fonts.ready);
   return {

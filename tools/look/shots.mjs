@@ -4,7 +4,8 @@ import { chromium } from "@playwright/test";
 
 const origin = process.env.SITE ?? "http://localhost:3400";
 const screens = { desktop: [1440, 900], phone: [390, 844] };
-const moments = [0.5, 1.5, 1.8, 2.8, 3.7, 4.5, 5.1, 5.86, 6.55, 7.2, 8, 8.78, 9.5, 11];
+const steps = 17;
+const moments = Array.from({ length: steps }, (_, step) => (step + 0.6) / steps);
 const places = ["top", ...moments, "more", "security", "plans", "questions", "request"];
 
 function goTo(place) {
@@ -14,7 +15,7 @@ function goTo(place) {
   }
   const story = document.getElementById("story");
   const room = story.offsetHeight - window.innerHeight;
-  window.scrollTo({ top: story.offsetTop + (room * place) / 11, behavior: "instant" });
+  window.scrollTo({ top: story.offsetTop + room * place, behavior: "instant" });
 }
 
 async function shoot(browser, name, [width, height], locale) {

@@ -49,6 +49,11 @@ export function isMarkedAt(t: number): boolean {
   return t > 5.36;
 }
 
+/** Whether the total has been checked, with every million counted once. */
+export function isCheckedAt(t: number): boolean {
+  return t > 5.6;
+}
+
 /** How far a repeated million has gone back into the one it repeats. */
 export function mergedAt({ order, twin }: Million, t: number): number {
   return twin === undefined ? 0 : span(t, 5.5 + (order - 7) * 0.03, 5.72 + (order - 7) * 0.03);

@@ -7,7 +7,7 @@ interface Landing {
   readonly locale: Locale;
   readonly words: Messages;
   readonly problems: string[];
-  readonly goToTime: (t: number) => Promise<void>;
+  readonly goToStep: (step: number) => Promise<void>;
 }
 
 /** The page in the project's language, with every problem the browser reports kept in `problems`. */
@@ -29,13 +29,17 @@ export const test = base.extend<Landing>({
     },
     { auto: true },
   ],
-  goToTime: async ({ page }, give) => {
-    await give(async (t) => {
-      await page.locator("#story").evaluate((story, time) => {
-        const room = story.clientHeight - window.innerHeight;
-        const top = story.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + (room * time) / 11, behavior: "instant" });
-      }, t);
+  goToStep: async ({ page, words }, give) => {
+    const { length } = words.story.steps;
+    await give(async (step) => {
+      await page.locator("#story").evaluate(
+        (story, share) => {
+          const room = story.clientHeight - window.innerHeight;
+          const top = story.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: top + room * share, behavior: "instant" });
+        },
+        (step + 0.6) / length,
+      );
     });
   },
 });

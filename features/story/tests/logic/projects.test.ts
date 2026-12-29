@@ -15,7 +15,7 @@ import {
 import { restOf } from "@/features/story/logic/steps";
 import { messagesFor } from "@/shared/i18n/messages";
 
-const [claimed, shown, fixed] = [restOf(3), restOf(4), restOf(5)];
+const [claimed, shown, fixed] = [restOf(3), restOf(5), restOf(6)];
 
 it("has a name for every project", () => {
   expect(messagesFor("en").opening.goal.work).toHaveLength(projectCount);

@@ -5,8 +5,8 @@ import { play, shownIn } from "../play";
 
 it("counts from 64 to 78 once there is a ring", async () => {
   const { root, at, written } = await play(<Overall />);
-  await at(restOf(9));
+  await at(restOf(11));
   expect(shownIn(root)).toBe(0);
-  for (const step of [10, 11]) await at(restOf(step));
+  for (const step of [13, 14]) await at(restOf(step));
   expect(written()).toEqual(expect.arrayContaining(["Overall score", "64", "78"]));
 });

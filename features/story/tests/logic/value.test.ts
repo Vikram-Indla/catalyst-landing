@@ -2,6 +2,7 @@ import { restOf } from "@/features/story/logic/steps";
 import {
   arrivedAt,
   countedAt,
+  isCheckedAt,
   isMarkedAt,
   mergedAt,
   millionAt,
@@ -13,7 +14,7 @@ import {
 } from "@/features/story/logic/value";
 import { messagesFor } from "@/shared/i18n/messages";
 
-const [claimed, checked, measured] = [restOf(6), restOf(7), restOf(8)];
+const [claimed, checked, measured] = [restOf(7), restOf(9), restOf(10)];
 
 it("counts 12 as claimed, 9 once each is counted once, and 11 at last", () => {
   expect([claimed, checked, measured].map((t) => countedAt(t))).toEqual([12, 9, 11]);
@@ -23,6 +24,7 @@ it("counts 12 as claimed, 9 once each is counted once, and 11 at last", () => {
 
 it("puts a repeated million back into the one it repeats", () => {
   expect([isMarkedAt(claimed), isMarkedAt(checked)]).toEqual([false, true]);
+  expect([isCheckedAt(restOf(8)), isCheckedAt(checked)]).toEqual([false, true]);
   const repeated = millions.filter(({ twin }) => twin !== undefined);
   expect(repeated).toHaveLength(3);
   for (const million of repeated) {

@@ -6,7 +6,7 @@ import { play, shownIn } from "../play";
 it("fills the stage for its own chapter only", async () => {
   const { root, at, written } = await play(<Execution />, { isRtl: true });
   const seen: number[] = [];
-  for (const step of [2, 3, 4, 6]) {
+  for (const step of [2, 3, 5, 7]) {
     await at(restOf(step));
     seen.push(shownIn(root));
   }

@@ -45,12 +45,12 @@ export const perspectives: readonly Perspective[] = [
 
 /** How far perspective `n` has moved from the mess to its place. */
 export function gatheredAt(n: number, t: number): number {
-  return span(t, 7.3 + n * 0.04, 7.56 + n * 0.04);
+  return span(t, 7.22 + n * 0.03, 7.44 + n * 0.03);
 }
 
 /** How much of the ring is there. */
 export function ringAt(t: number): number {
-  return span(t, 7.42, 7.66);
+  return span(t, 7.36, 7.58);
 }
 
 /** The moments at which the quarters' snapshots are taken. */
@@ -59,7 +59,7 @@ export const snapshots = [8.14, 8.36, 8.54] as const;
 /** The score of perspective `n` now: it fills to the first quarter, then moves on to the next two. */
 export function scoreAt(n: number, t: number): number {
   const [first, second, third] = nth(perspectives, n).scores;
-  const filled = first * span(t, 7.62 + n * 0.03, 7.86 + n * 0.03);
+  const filled = first * span(t, 7.66 + n * 0.02, 7.9 + n * 0.02);
   const later = lerp(filled, second, span(t, 8.2, 8.34));
   return lerp(later, third, span(t, 8.4, 8.52));
 }

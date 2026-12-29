@@ -11,17 +11,27 @@ const distance = 16.5;
 const across = 6.9;
 const aside = 0.22;
 const bar = 64;
+const words = 336;
+const foot = 56;
+const tallness = 0.83;
 
 interface View {
   readonly width: number;
   readonly height: number;
 }
 
-function reachFor({ width, height }: View, isNarrow: boolean, fov: number): number {
+function roomBelow({ width, height }: View): number {
+  const longer = Math.max(0, 360 - width) * 0.75;
+  return Math.max(height * 0.25, height - words - longer - foot);
+}
+
+function reachFor(view: View, isNarrow: boolean, fov: number): number {
+  const { width, height } = view;
   const tall = 2 * Math.tan((fov * Math.PI) / 360) * distance;
-  const room = isNarrow ? width : width * 0.52;
   const underTheBar = (0.93 * height) / Math.max(bar, height - bar);
-  return Math.max(1, isNarrow ? 0 : underTheBar, (across * height) / (tall * room));
+  const besideAll = (across * height) / (tall * width);
+  if (isNarrow) return Math.max(1, besideAll * Math.max(1, (tallness * width) / roomBelow(view)));
+  return Math.max(1, underTheBar, besideAll / 0.52);
 }
 
 /** Follows the scroll and moves one steady camera: beside the words on a wide page, below them on a narrow one. */
@@ -45,7 +55,7 @@ export function Rig() {
     const zoom = isNarrow ? Math.min(1, zoomAt(story.t)) : zoomAt(story.t);
     camera.position.set(0, 0, (distance * reachFor(size, isNarrow, camera.fov)) / zoom);
     const x = isNarrow ? 0 : -width * aside * lead;
-    const y = isNarrow ? -height * 0.15 : -bar / 2;
+    const y = isNarrow ? (roomBelow(size) - height) / 2 + foot : -bar / 2;
     camera.setViewOffset(width, height, x, y, width, height);
   });
   return null;

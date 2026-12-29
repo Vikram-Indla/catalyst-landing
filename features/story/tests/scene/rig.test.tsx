@@ -44,3 +44,14 @@ it("keeps the camera straight in front, far enough to see the scene", async () =
   expect(eye.camera?.position.x).toBe(0);
   expect(eye.camera?.position.z).toBeGreaterThan(14);
 });
+
+it("steps back on a short phone, so the scene stays below the words", async () => {
+  const far: number[] = [];
+  for (const height of [844, 667]) {
+    const { at, leave } = await play(scene, { isNarrow: true, size: { width: 375, height } });
+    await at(0);
+    far.push((eye.camera?.position.z ?? 0) / height);
+    await leave();
+  }
+  expect(far[1]).toBeGreaterThan((far[0] ?? 0) * 1.1);
+});

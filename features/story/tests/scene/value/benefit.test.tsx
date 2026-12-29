@@ -6,9 +6,9 @@ import { play, shownWith } from "../play";
 
 it("gets its target line and its status when it is measured", async () => {
   const { root, at, written } = await play(<Benefit n={1} />);
-  await at(restOf(7));
+  await at(restOf(9));
   expect(shownWith(root, solid("green"))).toHaveLength(0);
-  await at(restOf(8));
+  await at(restOf(10));
   expect(shownWith(root, solid("green"))).toHaveLength(9);
   expect(written()).toEqual(expect.arrayContaining(["Online payments", "At risk"]));
 });

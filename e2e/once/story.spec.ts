@@ -4,7 +4,7 @@ test("plays the story with the scroll, one step's words at a time", async ({
   page,
   locale,
   words,
-  goToTime,
+  goToStep,
   problems,
 }) => {
   await page.goto(`/${locale}`);
@@ -12,12 +12,8 @@ test("plays the story with the scroll, one step's words at a time", async ({
     timeout: 20_000,
   });
   await expect(page.locator("#story canvas")).toBeVisible();
-  for (const [t, step] of [
-    [0.5, 0],
-    [7.2, 9],
-    [11, 13],
-  ] as const) {
-    await goToTime(t);
+  for (const step of [0, 11, 16]) {
+    await goToStep(step);
     await expect(page.locator("[data-step][data-on='true']")).toHaveCount(1);
     await expect(page.locator(`[data-step='${step}'] h2`)).toBeVisible();
     await expect(page.locator(`[data-step='${step}'] h2`)).toHaveText(
@@ -33,18 +29,20 @@ test("leads to a chapter from its mark, also by keyboard", async ({ page, locale
   await mark.focus();
   await page.keyboard.press("Enter");
   await expect(mark).toHaveAttribute("aria-current", "step");
-  await expect(page.locator("[data-step='9']")).toHaveAttribute("data-on", "true");
+  await expect(page.locator("[data-step='11']")).toHaveAttribute("data-on", "true");
 });
 
-test("tells the whole story without 3D", async ({ page, locale, words, goToTime, problems }) => {
+test("tells the whole story without 3D", async ({ page, locale, words, goToStep, problems }) => {
   await page.addInitScript(() => {
     Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { value: () => null });
   });
   await page.goto(`/${locale}`);
-  await goToTime(11);
+  await goToStep(16);
   await expect(page.locator("#story canvas")).toHaveCount(0);
-  await expect(page.locator("#story").getByText(words.opening.goal.title)).toBeVisible();
-  await expect(page.locator("[data-step='13'] h2")).toBeVisible();
+  await expect(
+    page.locator("#story").getByText(words.opening.goal.title, { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("[data-step='16'] h2")).toBeVisible();
   expect(problems).toEqual([]);
 });
 

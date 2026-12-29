@@ -11,7 +11,7 @@ import { Label } from "../parts/label";
 export function Overall() {
   const { words } = useSetting();
   const figure = useAct<Group>((group, t) => {
-    unfold(group, span(t, 7.56, 7.72));
+    unfold(group, span(t, 7.64, 7.78));
   });
   return (
     <group ref={figure} visible={false}>

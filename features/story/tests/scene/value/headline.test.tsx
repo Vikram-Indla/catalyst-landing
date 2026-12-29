@@ -5,7 +5,7 @@ import { play } from "../play";
 
 it("goes from what is claimed to what is confirmed, beside the target", async () => {
   const { at, written } = await play(<Headline />);
-  for (const step of [6, 7, 8]) await at(restOf(step));
+  for (const step of [7, 9, 10]) await at(restOf(step));
   expect(written()).toEqual(
     expect.arrayContaining(["12", "SAR million claimed", "9", "SAR million confirmed", "11"]),
   );

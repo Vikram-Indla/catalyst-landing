@@ -1,4 +1,4 @@
-import { countedAt, isMarkedAt, targets } from "../../logic/value";
+import { countedAt, isCheckedAt, targets } from "../../logic/value";
 import type { Group } from "three";
 
 import { span } from "../../logic/easing";
@@ -23,7 +23,7 @@ export function Headline() {
       <Slab size={[6.4, 0.74, 0.1]} round={0.14} />
       <Count value={countedAt} size={0.32} align={start} at={[-lead * 3, 0, 0.06]} />
       <Count
-        value={(t) => (isMarkedAt(t) ? counted : claimed)}
+        value={(t) => (isCheckedAt(t) ? counted : claimed)}
         size={0.135}
         ink="soft"
         align={start}

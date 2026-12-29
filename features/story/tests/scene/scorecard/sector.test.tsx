@@ -6,11 +6,11 @@ import { play, shownIn, shownWith } from "../play";
 
 it("fills its part of the ring in the colour of its score", async () => {
   const { root, at } = await play(<Sector n={2} />);
-  await at(restOf(9));
+  await at(restOf(11));
   expect(shownIn(root)).toBe(0);
-  await at(restOf(10));
+  await at(restOf(13));
   expect(shownWith(root, solid("frame"))).toHaveLength(3);
   expect(shownWith(root, solid("red"))).toHaveLength(3);
-  await at(restOf(11));
+  await at(restOf(14));
   expect(shownWith(root, solid("amber"))).toHaveLength(3);
 });

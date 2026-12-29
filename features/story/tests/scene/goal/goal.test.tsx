@@ -7,7 +7,7 @@ it("stays from the second chapter to the end, and counts down to the target", as
   const { root, at, written } = await play(<Goal />);
   await at(restOf(1));
   expect(shownIn(root)).toBe(0);
-  for (const step of [3, 7, 13]) {
+  for (const step of [3, 9, 16]) {
     await at(restOf(step));
     expect(shownIn(root)).toBeGreaterThan(5);
   }
