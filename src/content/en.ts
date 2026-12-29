@@ -39,7 +39,7 @@ export const en = {
       { value: "9", label: "work item types" },
       { value: "2", label: "languages, Arabic and English" },
     ],
-    scroll: "Scroll: each module tells its own story",
+    scroll: "Scroll down",
   },
   storyLabels: { subs: "Inside", impact: "What it changes", before: "The problem", after: "With Catalyst" },
   stories: [

@@ -57,7 +57,7 @@ export function Approval() {
           <group position={[0, 1.38, 0]} rotation={[0, -0.42, 0]}>
             <Label text={["gateQa", "gateSecurity", "gateBusiness"][i]!} size={0.14} weight={600} align="center" at={[0, 0.24, 0]} />
             <group ref={(g) => void (proofs.current[i] = g)}>
-              <Label text={["checks", "findings", "signed"][i]!} size={0.092} color="#4bce97" align="center" />
+              <Label text={["checks", "findings", "signed"][i]!} size={0.092} color="#94c748" align="center" />
             </group>
           </group>
           <mesh geometry={rbox(0.16, 0.05, 1.5, 0.02)} material={mat.frame} position={[0, -0.97, 0]} />

@@ -38,7 +38,7 @@ export const ar: Content = {
       { value: "9", label: "أنواع لعناصر العمل" },
       { value: "2", label: "لغتان: العربية والإنجليزية" },
     ],
-    scroll: "مرِّر: لكل وحدة قصتها",
+    scroll: "مرِّر للأسفل",
   },
   storyLabels: { subs: "في الداخل", impact: "ما الذي يتغيّر", before: "المشكلة", after: "مع Catalyst" },
   stories: [

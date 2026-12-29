@@ -1,12 +1,12 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { ArcCurve, CubicBezierCurve3, type Group, type Mesh, type MeshStandardMaterial, Vector3 } from "three";
+import { CubicBezierCurve3, type Group, type Mesh, type MeshStandardMaterial, Vector3 } from "three";
 
 import { anim, lerp, part, smooth, STATION, story } from "@/story/story";
 
 import { Count } from "../count";
 import { Bars, lead, Trend } from "../graph";
-import { mat, rbox, reveal, tubeAlong, tubeThrough } from "../kit";
+import { mat, rbox, reveal, ringPart, sweepTo, tubeAlong } from "../kit";
 import { Label } from "../label";
 import { Sheet } from "./sheet";
 
@@ -174,33 +174,31 @@ function StatusRing() {
     let start = Math.PI / 2;
     return TOTALS.map((n) => {
       const sweep = (n / ALL) * Math.PI * 2;
-      const curve = new ArcCurve(0, 0, DONUT, start - 0.07, start - sweep + 0.07, true);
+      const arc = ringPart(DONUT, DONUT * 0.314, 0.14, start - 0.02, sweep - 0.04);
       start -= sweep;
-      return tubeThrough(
-        curve.getPoints(40).map((p) => new Vector3(p.x, p.y, 0)),
-        0.065,
-        60,
-      );
+      return arc;
     });
   }, []);
   useEffect(() => () => arcs.forEach((arc) => arc.dispose()), [arcs]);
-  useFrame(() => arcs.forEach((arc, i) => reveal(arc, during([DONUT_FROM + i * 0.05, DONUT_FROM + 0.1 + i * 0.05]))));
+  useFrame(() => arcs.forEach((arc, i) => sweepTo(arc, during([DONUT_FROM + i * 0.05, DONUT_FROM + 0.1 + i * 0.05]))));
   const span: Span = [DONUT_FROM, 0.96];
+  const start = story.rtl ? "end" : "start";
+  const end = story.rtl ? "start" : "end";
   return (
     <>
-      <group position={[-1.28, -0.12, 0.05]}>
+      <group position={[lead(-1.18), -0.1, 0.08]}>
         {arcs.map((arc, i) => (
-          <mesh key={i} geometry={arc} material={mat[STATES[i]!]} />
+          <mesh key={i} geometry={arc} material={mat[STATES[i]!]} scale={[story.rtl ? -1 : 1, 1, 1]} />
         ))}
-        <Count value={counted(ALL, span)} size={0.15} align="center" at={[0, 0.05, 0]} />
-        <Label text="projects" size={0.066} color="#a9abaf" align="center" at={[0, -0.13, 0]} />
+        <Count value={counted(ALL, span)} size={0.16} align="center" at={[0, 0.05, 0]} />
+        <Label text="projects" size={0.07} color="#a9abaf" align="center" at={[0, -0.13, 0]} />
       </group>
       {TOTALS.map((n, i) => (
-        <group key={i} position={[-0.42 + i * 0.76, -0.12, 0.02]}>
-          <Count value={counted((n / ALL) * 100, span)} suffix="%" size={0.15} at={[-0.02, 0.17, 0]} />
-          <mesh geometry={rbox(0.5, 0.045, 0.02, 0.01)} material={mat[STATES[i]!]} position={[0.25, -0.01, 0]} />
-          <Label text={STATE_WORDS[i]!} size={0.082} color="#c3c5c9" at={[-0.01, -0.17, 0]} />
-          <Count value={counted(n, span)} size={0.08} color="#a9abaf" at={[-0.02, -0.36, 0]} />
+        <group key={i} position={[0, 0.2 - i * 0.29, 0.02]}>
+          <mesh geometry={rbox(0.1, 0.1, 0.04, 0.02)} material={mat[STATES[i]!]} position={[lead(-0.38), 0, 0]} />
+          <Label text={STATE_WORDS[i]!} size={0.095} color="#cecfd2" align={start} at={[lead(-0.27), 0, 0]} />
+          <Count value={counted(n, span)} size={0.115} align={end} at={[lead(1.12), 0, 0]} />
+          <Count value={counted((n / ALL) * 100, span)} suffix="%" size={0.115} color="#a9abaf" align={end} at={[lead(1.72), 0, 0]} />
         </group>
       ))}
     </>
@@ -221,8 +219,8 @@ export function Tree() {
   const links = useMemo(
     () =>
       LINKS.map(({ from, to, level, a: above, b: below }) => {
-        const start = from.clone().add(new Vector3(0, -above, 0.02));
-        const end = to.clone().add(new Vector3(0, below, 0.02));
+        const start = new Vector3(lead(from.x), from.y - above, from.z + 0.02);
+        const end = new Vector3(lead(to.x), to.y + below, to.z + 0.02);
         const drop = (start.y - end.y) * 0.6;
         const curve = new CubicBezierCurve3(
           start,
@@ -253,7 +251,7 @@ export function Tree() {
       group?.children.forEach((child) => {
         const home = HOMES[n]!;
         const lost = strewn(n++);
-        child.position.set(lerp(lost.x, home.x, order), lerp(lost.y, home.y, order), lerp(lost.z, home.z, order));
+        child.position.set(lerp(lost.x, lead(home.x), order), lerp(lost.y, home.y, order), lerp(lost.z, home.z, order));
         child.rotation.set(lost.rx * (1 - order), lost.ry * (1 - order), lost.rz * (1 - order));
       });
     });
@@ -264,7 +262,7 @@ export function Tree() {
       board.current.scale.setScalar(Math.max(0.001, 0.9 + up * 0.1));
     }
     // The one result that needs attention keeps a slow pulse, so the eye finds it.
-    critical.emissiveIntensity = story.reduced ? 0.4 : 0.42 + Math.sin(state.clock.elapsedTime * 2.6) * 0.26;
+    critical.emissiveIntensity = story.reduced ? 0.15 : 0.2 + Math.sin(state.clock.elapsedTime * 2.6) * 0.15;
     papers.current?.children.forEach((paper, i) => {
       const lost = strewn(i + 40);
       const gone = smooth(part(a, 0.02 + i * 0.02, 0.26 + i * 0.02));
@@ -333,20 +331,19 @@ export function Tree() {
             max={100}
             w={COLUMN * 6}
             h={0.8}
-            thick={0.62}
             suffix="%"
-            size={0.1}
+            size={0.115}
             target={TARGET}
             labels={OKR_WORDS}
             shade={shade}
           />
         </group>
-        <group position={[-2.1, -3.68, 0]}>
+        <group position={[lead(-2.1), -3.68, 0]}>
           <mesh geometry={rbox(3.76, 1.34, 0.03, 0.06)} material={mat.tile} position={[0, 0, -0.03]} />
           <Label text="status" size={0.09} weight={600} align={story.rtl ? "end" : "start"} at={[lead(-1.76), 0.52, 0]} />
           <StatusRing />
         </group>
-        <group position={[1.98, -3.68, 0]}>
+        <group position={[lead(1.98), -3.68, 0]}>
           <mesh geometry={rbox(4, 1.34, 0.03, 0.06)} material={mat.tile} position={[0, 0, -0.03]} />
           <Label text="healthTrend" size={0.09} weight={600} align={story.rtl ? "end" : "start"} at={[lead(-1.88), 0.52, 0]} />
           <group position={[0, -0.42, 0]}>

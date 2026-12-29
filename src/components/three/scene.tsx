@@ -2,7 +2,7 @@
 
 import { Canvas, useThree } from "@react-three/fiber";
 import { useEffect } from "react";
-import { ACESFilmicToneMapping, Color, Fog, PMREMGenerator, SRGBColorSpace } from "three";
+import { ACESFilmicToneMapping, Color, Fog, type Object3D, PMREMGenerator, SRGBColorSpace } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 import { story } from "@/story/story";
@@ -30,6 +30,7 @@ export interface SceneProps {
 function Atmosphere({ onReady }: { readonly onReady: () => void }) {
   const gl = useThree((state) => state.gl);
   const scene = useThree((state) => state.scene);
+  const camera = useThree((state) => state.camera);
   const invalidate = useThree((state) => state.invalidate);
   useEffect(() => {
     gl.toneMapping = ACESFilmicToneMapping;
@@ -43,9 +44,30 @@ function Atmosphere({ onReady }: { readonly onReady: () => void }) {
     scene.environment = env.texture;
     scene.environmentIntensity = 0.42;
     story.invalidate = invalidate;
-    const frame = requestAnimationFrame(() => requestAnimationFrame(onReady));
+    let live = true;
+    // Everything goes to the graphics card before the scene shows, so no story stutters the first time it comes into view.
+    void document.fonts.ready.then(() =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (!live) return;
+          const hidden: Object3D[] = [];
+          const culled: Object3D[] = [];
+          scene.traverse((object) => {
+            if (!object.visible) hidden.push(object);
+            if (object.frustumCulled) culled.push(object);
+          });
+          hidden.forEach((object) => (object.visible = true));
+          culled.forEach((object) => (object.frustumCulled = false));
+          gl.render(scene, camera);
+          hidden.forEach((object) => (object.visible = false));
+          culled.forEach((object) => (object.frustumCulled = true));
+          invalidate();
+          requestAnimationFrame(onReady);
+        }),
+      ),
+    );
     return () => {
-      cancelAnimationFrame(frame);
+      live = false;
       story.invalidate = null;
       scene.environment = null;
       env.dispose();
@@ -53,7 +75,7 @@ function Atmosphere({ onReady }: { readonly onReady: () => void }) {
       pmrem.dispose();
       disposeKit();
     };
-  }, [gl, scene, invalidate, onReady]);
+  }, [gl, scene, camera, invalidate, onReady]);
   return null;
 }
 

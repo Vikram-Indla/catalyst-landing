@@ -104,7 +104,7 @@
 }
 
 .green {
-  fill: #4bce97;
+  fill: #94c748;
 }
 
 .violet {
@@ -112,7 +112,7 @@
 }
 
 .red {
-  fill: #f87168;
+  fill: #e2483d;
 }
 
 .line,
@@ -134,7 +134,7 @@
 }
 
 .gauge {
-  stroke: #4bce97;
+  stroke: #94c748;
   stroke-width: 6;
 }
 
@@ -144,7 +144,7 @@
 }
 
 .gateDone {
-  stroke: #4bce97;
+  stroke: #94c748;
   stroke-width: 6;
 }
 

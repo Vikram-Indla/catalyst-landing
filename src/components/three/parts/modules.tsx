@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { STATION } from "@/story/story";
 
-import { Bars, Panel, Trend } from "../graph";
+import { Bars, Panel, Rows, Trend } from "../graph";
 import { mat, tone } from "../kit";
 import { type Piece, Pieces } from "./pieces";
 
@@ -47,7 +47,7 @@ const PROJECT: readonly Piece[] = [
           text: ["todo", "doing", "review", "done"][c]!,
           size: 0.1,
           weight: 600,
-          color: c === 3 ? "#4bce97" : "#e6e7ea",
+          color: c === 3 ? "#94c748" : "#e6e7ea",
           flat: true,
           at: [-0.6, 0.03, -1.56],
         },
@@ -171,7 +171,7 @@ const INCIDENT: readonly Piece[] = [
         { text: ["INC-2041", "INC-2038", "INC-2035", "INC-2044", "INC-2046"][i]!, size: 0.11, mono: true, weight: 600, at: [-1.2, 0.1, 0.08] },
         { text: ["sev1", "sev1", "sev2", "sev2", "sev3"][i]!, size: 0.08, color: "#a9abaf", at: [-1.2, -0.12, 0.08] },
         { text: ["00:38", "00:54", "01:12", "01:26", "02:05"][i]!, size: 0.1, mono: true, align: "center", at: [1.4, 0, 0.09] },
-        { text: i < 4 ? "resolved" : "working", size: 0.085, color: i < 4 ? "#4bce97" : "#eed12b", align: "end", at: [0.9, 0, 0.08], after: 0.36 + i * 0.1 },
+        { text: i < 4 ? "resolved" : "working", size: 0.085, color: i < 4 ? "#94c748" : "#f5cd47", align: "end", at: [0.9, 0, 0.08], after: 0.36 + i * 0.1 },
       ],
     }),
   ),
@@ -188,7 +188,7 @@ const TASKS: readonly Piece[] = [
     fixed: true,
     captions: [
       { text: "myTasks", size: 0.15, weight: 650, at: [-1.75, 0.24, 0.02] },
-      { text: "tasksDone", after: 0.85, size: 0.09, mono: true, color: "#4bce97", align: "end", at: [1.75, 0.24, 0.02] },
+      { text: "tasksDone", after: 0.85, size: 0.09, mono: true, color: "#94c748", align: "end", at: [1.75, 0.24, 0.02] },
     ],
   },
   ...[0, 1, 2, 3, 4, 5].map(
@@ -247,13 +247,12 @@ export const Product = () => (
             beat={3}
             window={[0.12, 0.6]}
             to={[64, 41, 18, 8]}
-            max={72}
+            max={80}
             w={6}
             h={1.2}
-            thick={0.9}
-            size={0.13}
+            size={0.14}
             labels={["ideas", "scored", "shortlist", "planned8"]}
-            shade={(_, i) => (i === 3 ? mat.green : i === 2 ? mat.blue : mat.dim)}
+            shade={(_, i) => (i === 3 ? mat.green : mat.blue)}
           />
         </group>
       </Panel>
@@ -274,7 +273,6 @@ export const Test = () => (
             max={110}
             w={5}
             h={0.7}
-            thick={0.5}
             suffix="%"
             labels={["1", "2", "3", "4", "5"]}
             shade={(v) => (v >= 80 ? mat.green : v >= 65 ? mat.amber : mat.red)}
@@ -304,17 +302,16 @@ export const Tasks = () => (
     <Pieces beat={7} motion="slide" pieces={TASKS} turn={[0, 0.2, 0]} />
     <Stage beat={7} turn={0.2}>
       <Panel beat={7} from={-0.2} w={4} h={1.35} at={[0, -2.95, 0]} title="load" note="loadNote">
-        <group position={[0, -0.42, 0]}>
-          <Bars
+        <group position={[0, -0.13, 0]}>
+          <Rows
             beat={7}
             window={[0.55, 1]}
             from={LOAD_FROM}
             to={[8, 8, 8, 8, 8]}
-            max={17}
+            max={15}
             w={3.7}
-            h={0.7}
-            thick={0.4}
-            labels={["n1", "n2", "n3", "n4", "n5"]}
+            h={0.84}
+            names={["n1", "n2", "n3", "n4", "n5"]}
             shade={(v) => (v > 10.5 ? mat.red : v < 5 ? mat.amber : mat.green)}
           />
         </group>

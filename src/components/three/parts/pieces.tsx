@@ -4,7 +4,8 @@ import { Color, type Group, type MeshStandardMaterial } from "three";
 
 import { anim, lerp, part, smooth, STATION, story } from "@/story/story";
 
-import { mat, rbox } from "../kit";
+import { lead } from "../graph";
+import { CHART_SHADE, mat, rbox, tone } from "../kit";
 import { Label, type LabelProps } from "../label";
 
 type Vec = readonly [number, number, number];
@@ -57,15 +58,30 @@ interface PiecesProps {
   readonly turn?: Vec;
 }
 
-const alarm = new Color(0xf87168);
+const alarm = new Color(tone.red);
 
 const blank = new Color(0x4b4d51);
+
+const flip = ([x, y, z]: Vec): Vec => [-x, y, z];
+
+/** The same solid for a reader of Arabic: everything on it, and its place, from the right. */
+const mirrored = (piece: Piece): Piece => ({
+  ...piece,
+  to: flip(piece.to),
+  details: piece.details?.map((detail) => ({ ...detail, at: flip(detail.at) })),
+  captions: piece.captions?.map((caption) => ({
+    ...caption,
+    at: flip(caption.at),
+    align: caption.align === "center" ? "center" : caption.align === "end" ? "start" : "end",
+  })),
+});
 
 /**
  * A module's scene, built from simple solids and told through one kind of motion. The pieces carry a colour that
  * settles as the story resolves: blue for planned, green for done, amber and red where attention is still needed.
  */
-export function Pieces({ beat, motion, pieces, turn = [0, 0, 0], origin = [0, 0, 0] }: PiecesProps) {
+export function Pieces({ beat, motion, pieces: drawn, turn = [0, 0, 0], origin = [0, 0, 0] }: PiecesProps) {
+  const pieces = useMemo(() => (story.rtl ? drawn.map(mirrored) : drawn), [drawn]);
   const groups = useRef<(Group | null)[]>([]);
   const late = useRef(new Map<string, { group: Group; after: number }>());
   const tints = useMemo(
@@ -73,7 +89,7 @@ export function Pieces({ beat, motion, pieces, turn = [0, 0, 0], origin = [0, 0,
       pieces.map((piece) =>
         piece.settle === undefined
           ? null
-          : { material: mat.dim.clone() as MeshStandardMaterial, settle: new Color(piece.settle) },
+          : { material: mat.tint.clone() as MeshStandardMaterial, settle: new Color(piece.settle) },
       ),
     [pieces],
   );
@@ -96,12 +112,12 @@ export function Pieces({ beat, motion, pieces, turn = [0, 0, 0], origin = [0, 0,
       let glow = 0.12 + colour * 0.18;
       let from = blank;
       if (motion === "deal") {
-        group.position.set(lerp(origin[0], x, k), lerp(origin[1] + n * 0.05, y, k) + Math.sin(k * Math.PI) * 0.7, lerp(origin[2], z, k));
+        group.position.set(lerp(lead(origin[0]), x, k), lerp(origin[1] + n * 0.05, y, k) + Math.sin(k * Math.PI) * 0.7, lerp(origin[2], z, k));
         group.rotation.set(rx, ry + (1 - k) * (n % 2 ? 0.2 : -0.2), rz + Math.sin(k * Math.PI) * -0.25);
       } else if (motion === "grow") {
         const shown = Math.max(0.001, k);
         group.scale.set(shown, 1, 1);
-        group.position.set(x - (piece.size[0] / 2) * (1 - shown), y, z);
+        group.position.set(x - lead(piece.size[0] / 2) * (1 - shown), y, z);
         group.rotation.set(rx, ry, rz);
       } else if (motion === "flip") {
         group.position.set(x, y, z + Math.sin(k * Math.PI) * 0.5);
@@ -125,7 +141,8 @@ export function Pieces({ beat, motion, pieces, turn = [0, 0, 0], origin = [0, 0,
       if (!tint) return;
       tint.material.color.copy(from).lerp(tint.settle, colour);
       tint.material.emissive.copy(tint.material.color);
-      tint.material.emissiveIntensity = glow;
+      tint.material.color.multiplyScalar(CHART_SHADE);
+      tint.material.emissiveIntensity = glow * 0.4;
     });
   });
 

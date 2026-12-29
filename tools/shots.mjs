@@ -35,7 +35,7 @@ for (const at of list.split(",")) {
     return Number(at);
   }, at);
   await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y);
-  await page.waitForTimeout(4000);
+  await page.waitForTimeout(Number(process.env.SETTLE ?? 4000));
   await page.screenshot({ path: `shots/${name}-${at.replace(/[#+.]/g, "_")}.png` });
 }
 console.log(errors.length ? "ERRORS:\n" + errors.join("\n") : "no console errors");

@@ -1,12 +1,10 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { CanvasTexture, LinearFilter, SRGBColorSpace } from "three";
 
-import { sceneFont, GROW } from "./label";
+import { BOX as TALL, inkMaterial, inkTexture, PX } from "./ink";
+import { GROW, sceneFont } from "./label";
 
-const PX = 64;
-const WIDE = 256;
-const TALL = 96;
+const WIDE = 384;
 
 interface CountProps {
   /** The number to show now. Nothing is known yet while it is null: a question mark is drawn. */
@@ -27,16 +25,15 @@ export function Count({ value, suffix = "", tenths, size = 0.1, at = [0, 0, 0], 
     const canvas = document.createElement("canvas");
     canvas.width = WIDE;
     canvas.height = TALL;
-    const texture = new CanvasTexture(canvas);
-    texture.colorSpace = SRGBColorSpace;
-    texture.minFilter = LinearFilter;
-    texture.generateMipmaps = false;
-    texture.anisotropy = 4;
-    return { canvas, texture };
+    const texture = inkTexture(canvas);
+    return { canvas, texture, material: inkMaterial(texture, "#fff") };
   }, []);
   useEffect(() => {
     void document.fonts.ready.then(() => (shown.current = ""));
-    return () => drawn.texture.dispose();
+    return () => {
+      drawn.texture.dispose();
+      drawn.material.dispose();
+    };
   }, [drawn]);
 
   useFrame(() => {
@@ -47,12 +44,13 @@ export function Count({ value, suffix = "", tenths, size = 0.1, at = [0, 0, 0], 
     const pen = drawn.canvas.getContext("2d");
     if (!pen) return;
     pen.clearRect(0, 0, WIDE, TALL);
-    pen.font = `650 ${PX}px ${sceneFont(false)}`;
-    pen.fillStyle = now === null ? "#96999e" : color;
+    pen.font = `653 ${PX}px ${sceneFont(false)}`;
+    pen.fillStyle = "#fff";
+    drawn.material.color.set(now === null ? "#96999e" : color);
     pen.textBaseline = "middle";
     pen.textAlign = align === "center" ? "center" : align === "start" ? "left" : "right";
     pen.direction = "ltr";
-    pen.fillText(text, align === "center" ? WIDE / 2 : align === "start" ? 4 : WIDE - 4, TALL / 2 + 2);
+    pen.fillText(text, align === "center" ? WIDE / 2 : align === "start" ? 6 : WIDE - 6, TALL / 2 + 3);
     drawn.texture.needsUpdate = true;
   });
 
@@ -60,9 +58,8 @@ export function Count({ value, suffix = "", tenths, size = 0.1, at = [0, 0, 0], 
   const width = (height * WIDE) / TALL;
   const side = align === "center" ? 0 : align === "start" ? 1 : -1;
   return (
-    <mesh position={[at[0] + (side * width) / 2, at[1], at[2]]} renderOrder={2}>
+    <mesh material={drawn.material} position={[at[0] + (side * width) / 2, at[1], at[2]]} renderOrder={2}>
       <planeGeometry args={[width, height]} />
-      <meshBasicMaterial map={drawn.texture} transparent depthWrite={false} toneMapped={false} />
     </mesh>
   );
 }

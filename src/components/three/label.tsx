@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { CanvasTexture, LinearFilter, SRGBColorSpace } from "three";
 
 import { story } from "@/story/story";
 
+import { BOX, inkMaterial, inkTexture, PX } from "./ink";
 import { say } from "./words";
 
-const PX = 64;
-const BOX = 96;
 /** Scene text is drawn a little larger than its nominal size, so it stays readable at the camera's distance. */
 export const GROW = 1.4;
 
@@ -51,33 +49,34 @@ export function Label({ text, size = 0.1, at = [0, 0, 0], align = "start", color
     if (!pen) return null;
     const font = `${weight} ${PX}px ${sceneFont(Boolean(mono))}`;
     pen.font = font;
-    canvas.width = Math.ceil(pen.measureText(words).width) + 16;
+    canvas.width = Math.ceil(pen.measureText(words).width) + 24;
     canvas.height = BOX;
     pen.font = font;
-    pen.fillStyle = color;
+    pen.fillStyle = "#fff";
     pen.textAlign = "center";
     pen.textBaseline = "middle";
     pen.direction = story.rtl ? "rtl" : "ltr";
-    pen.fillText(words, canvas.width / 2, BOX / 2 + 2);
-    const texture = new CanvasTexture(canvas);
-    texture.colorSpace = SRGBColorSpace;
-    texture.minFilter = LinearFilter;
-    texture.generateMipmaps = false;
-    texture.anisotropy = 4;
-    return { texture, ratio: canvas.width / BOX };
+    pen.fillText(words, canvas.width / 2, BOX / 2 + 3);
+    const texture = inkTexture(canvas);
+    return { texture, material: inkMaterial(texture, color), ratio: canvas.width / BOX };
     // `fonts` redraws the text once the page's fonts have loaded.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [words, color, weight, mono, fonts]);
-  useEffect(() => () => drawn?.texture.dispose(), [drawn]);
+  useEffect(
+    () => () => {
+      drawn?.texture.dispose();
+      drawn?.material.dispose();
+    },
+    [drawn],
+  );
   if (!drawn) return null;
 
   const height = (size * GROW * BOX) / PX;
   const width = height * drawn.ratio;
   const side = align === "center" ? 0 : align === "start" ? 1 : -1;
   return (
-    <mesh position={[at[0] + (side * width) / 2, at[1], at[2]]} rotation={flat ? [-Math.PI / 2, 0, 0] : undefined} renderOrder={2}>
+    <mesh material={drawn.material} position={[at[0] + (side * width) / 2, at[1], at[2]]} rotation={flat ? [-Math.PI / 2, 0, 0] : undefined} renderOrder={2}>
       <planeGeometry args={[width, height]} />
-      <meshBasicMaterial map={drawn.texture} transparent depthWrite={false} toneMapped={false} />
     </mesh>
   );
 }
