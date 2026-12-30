@@ -3,13 +3,15 @@ import type { Group } from "three";
 import { span } from "../../logic/easing";
 import { todayAt } from "../../logic/projects";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { unfold, useAct } from "../kit/use-act";
 import { Label } from "../parts/label";
 import { Slab } from "../parts/slab";
 import { acrossOf } from "./places";
 
 function Today() {
-  const { lead, words } = useSetting();
+  const { lead } = useSetting();
+  const words = useWords();
   const line = useAct<Group>((group, t) => {
     group.position.x = lead * acrossOf(todayAt(t));
   });
@@ -31,7 +33,8 @@ function Today() {
 
 /** The one calendar: its months, and the line of today. */
 export function Calendar() {
-  const { lead, words } = useSetting();
+  const { lead } = useSetting();
+  const words = useWords();
   const panel = useAct<Group>((group, t) => {
     unfold(group, span(t, 2.9, 3.16));
   });

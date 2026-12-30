@@ -14,6 +14,7 @@ export const tones = [
   "green",
   "amber",
   "red",
+  "purple",
   "sign",
 ] as const;
 
@@ -21,12 +22,12 @@ export const tones = [
 export type Tone = (typeof tones)[number];
 
 /** The colours text takes; the last two sit on a coloured solid. */
-export type Ink = "text" | "soft" | "faint" | "on-tone" | "on-blue";
+export type Ink = "text" | "soft" | "faint" | "on-tone" | "on-blue" | "on-badge";
 
 /** The fills of a status, the same in both themes. */
 export type StatusTone = "good" | "info" | "bad" | "warn" | "idle";
 
-const bright: readonly Tone[] = ["blue", "sky", "green", "amber", "red"];
+const bright: readonly Tone[] = ["blue", "sky", "green", "amber", "red", "purple"];
 
 /** Reads one of the page's `--c1-scene-*` tokens as it stands in the theme now. */
 export function readToken(name: string): string {

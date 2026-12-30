@@ -5,6 +5,7 @@ import { doneAt, projectCount } from "../../logic/projects";
 import { daysAt, targetDays } from "../../logic/result";
 import { goalAt, type Health, turnedAt } from "../../logic/strategy";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { unfold, useAct } from "../kit/use-act";
 import { Count } from "../parts/count";
 import { Fill } from "../parts/fill";
@@ -37,7 +38,8 @@ function Progress() {
 }
 
 function Facts() {
-  const { lead, start, end, words } = useSetting();
+  const { lead, start, end } = useSetting();
+  const words = useWords();
   const { goal, screen } = words.opening;
   return (
     <>

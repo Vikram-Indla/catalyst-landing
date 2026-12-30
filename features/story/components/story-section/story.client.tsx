@@ -1,14 +1,20 @@
 "use client";
 
 import { StoryFrame } from "@catalyst/design-system";
+import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 
 import { sections } from "@/shared/functions/site/site";
 
 import { followScroll, scrollToModule } from "../../logic/follow-scroll";
+import { strataTime } from "../../logic/steps";
 import { useMedia } from "../../logic/use-media";
-import type { SceneWords } from "../../scene/kit/setting";
+import type { SceneWords } from "../../scene/kit/words";
 import { Stage } from "./stage";
+
+const StrataScene = dynamic(async () => (await import("../../scene/strata-scene")).StrataScene, {
+  ssr: false,
+});
 
 interface StoryProps {
   readonly label: string;
@@ -20,9 +26,9 @@ interface StoryProps {
 export function Story({ label, words, isRtl }: StoryProps) {
   const root = useRef<HTMLElement>(null);
   const isStill = useMedia("(prefers-reduced-motion: reduce)");
-  const { story } = words;
+  const { story, opening } = words;
   useEffect(
-    () => (root.current === null ? undefined : followScroll(root.current, isStill)),
+    () => (root.current === null ? undefined : followScroll(root.current, strataTime, isStill)),
     [isStill],
   );
   return (
@@ -32,9 +38,18 @@ export function Story({ label, words, isRtl }: StoryProps) {
       label={label}
       modules={story.modules}
       steps={story.steps}
-      stage={<Stage words={words} isRtl={isRtl} isStill={isStill} />}
+      stage={
+        <Stage
+          label={story.label}
+          title={opening.goal.title}
+          items={opening.goal.work}
+          isRtl={isRtl}
+          isStill={isStill}
+          draw={(frame) => <StrataScene {...frame} words={words} />}
+        />
+      }
       onPick={(module) => {
-        if (root.current !== null) scrollToModule(root.current, module);
+        if (root.current !== null) scrollToModule(root.current, strataTime, module);
       }}
     />
   );

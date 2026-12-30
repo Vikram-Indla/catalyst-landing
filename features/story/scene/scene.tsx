@@ -1,15 +1,15 @@
 import { Canvas } from "@react-three/fiber";
-import { useCallback, useState } from "react";
+import { type ReactNode, useCallback, useState } from "react";
 import { PCFShadowMap } from "three";
 
 import type { Quality } from "../logic/quality";
-import { type SceneWords, SettingScope } from "./kit/setting";
+import { SettingScope } from "./kit/setting";
 import { Pace } from "./pace";
 import { Rig } from "./rig";
 import { World } from "./world";
 
-interface SceneProps {
-  readonly words: SceneWords;
+/** What the page tells a scene: the theme, the way it reads, and how much the visitor's screen can take. */
+export interface SceneFrame {
   readonly theme: string;
   readonly isLive: boolean;
   readonly isStill: boolean;
@@ -19,14 +19,19 @@ interface SceneProps {
   readonly onReady: (isReady: boolean) => void;
 }
 
+interface SceneProps extends SceneFrame {
+  readonly zoomAt: (t: number) => number;
+  readonly children: ReactNode;
+}
+
 function loopFor(isLive: boolean, isStill: boolean): "never" | "demand" | "always" {
   if (!isLive) return "never";
   return isStill ? "demand" : "always";
 }
 
-/** The 3D story: one canvas behind the page's words. It draws only while the visitor can see it. */
+/** A story in 3D: one canvas behind the page's words. It draws only while the visitor can see it. */
 export function Scene(props: SceneProps) {
-  const { words, theme, isLive, isStill, isRtl, isNarrow, quality, onReady } = props;
+  const { zoomAt, children, theme, isLive, isStill, isRtl, isNarrow, quality, onReady } = props;
   const [isSlow, setSlow] = useState(false);
   const onSlow = useCallback(() => {
     setSlow(true);
@@ -41,14 +46,16 @@ export function Scene(props: SceneProps) {
       camera={{ fov: 28, near: 1, far: 80, position: [0, 0, 16.5] }}
       aria-hidden
     >
-      <SettingScope words={words} isRtl={isRtl} isNarrow={isNarrow}>
-        <Rig />
+      <SettingScope isRtl={isRtl} isNarrow={isNarrow}>
+        <Rig zoomAt={zoomAt} />
         {isStill ? null : <Pace onSlow={onSlow} />}
         <World
           key={`${theme}-${String(isNarrow)}`}
           hasShadows={quality.hasShadows}
           onReady={onReady}
-        />
+        >
+          {children}
+        </World>
       </SettingScope>
     </Canvas>
   );

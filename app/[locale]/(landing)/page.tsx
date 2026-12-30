@@ -1,4 +1,4 @@
-import { Landmark, SkipLink } from "@catalyst/design-system";
+import { Landmark, Page, SkipLink } from "@catalyst/design-system";
 import { notFound } from "next/navigation";
 
 import { CoverageSection } from "@/features/coverage/components/coverage-section";
@@ -22,7 +22,7 @@ export default async function LandingPage({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <>
+    <Page>
       <SkipLink href={`#${sections.main}`}>{messagesFor(locale).shell.nav.skip}</SkipLink>
       <PageHeader locale={locale} />
       <Landmark id={sections.main}>
@@ -35,6 +35,6 @@ export default async function LandingPage({ params }: PageProps) {
         <RequestSection />
       </Landmark>
       <PageFooter locale={locale} />
-    </>
+    </Page>
   );
 }

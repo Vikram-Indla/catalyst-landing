@@ -6,6 +6,7 @@ import { nth } from "@/shared/functions/list/list";
 import { arc, lerp, span } from "../../logic/easing";
 import { bandOf, gatheredAt, perspectives, scoreAt } from "../../logic/scorecard";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { useAct } from "../kit/use-act";
 import { Count } from "../parts/count";
 import { Label } from "../parts/label";
@@ -41,7 +42,8 @@ function Band({ n }: PerspectiveProps) {
 
 /** One perspective: a score of its own kind that floats about, then its place beside the ring and a score like the rest. */
 export function Perspective({ n }: PerspectiveProps) {
-  const { lead, start, end, words } = useSetting();
+  const { lead, start, end } = useSetting();
+  const words = useWords();
   const { mess, place, weight } = nth(perspectives, n);
   const { name, score } = nth(words.story.scene.perspectives, n);
   const tile = useAct<Group>((group, t, seconds) => {

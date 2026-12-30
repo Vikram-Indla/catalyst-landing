@@ -11,6 +11,12 @@ Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
   configurable: true,
   value: (kind: string) => (kind === "2d" ? pen : null),
 });
+vi.stubGlobal(
+  "Path2D",
+  class {
+    addPath = vi.fn();
+  },
+);
 Object.defineProperty(document, "fonts", {
   configurable: true,
   value: { ready: Promise.resolve() },

@@ -12,6 +12,7 @@ it("sets the language, the direction and the theme before anything shows", () =>
   expect(page).toContain('lang="ar"');
   expect(page).toContain('dir="rtl"');
   expect(page).toContain('class="fonts"');
+  expect(page).toContain('data-scroll-behavior="smooth"');
   expect(page.indexOf(themeScript)).toBeGreaterThan(0);
   expect(page.indexOf(themeScript)).toBeLessThan(page.indexOf("Words"));
 });

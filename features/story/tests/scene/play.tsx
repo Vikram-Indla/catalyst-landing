@@ -6,6 +6,7 @@ import { afterEach, vi } from "vitest";
 
 import { story } from "@/features/story/logic/state";
 import { SettingScope } from "@/features/story/scene/kit/setting";
+import { WordsScope } from "@/features/story/scene/kit/words";
 import { pen } from "@/packages/design-system/src/test/pen";
 import { messagesFor } from "@/shared/i18n/messages";
 
@@ -67,9 +68,11 @@ export async function play(
     return null;
   }
   const stage = await create(
-    <SettingScope words={messagesFor(isRtl ? "ar" : "en")} isRtl={isRtl} isNarrow={isNarrow}>
-      <Watch />
-      {part}
+    <SettingScope isRtl={isRtl} isNarrow={isNarrow}>
+      <WordsScope words={messagesFor(isRtl ? "ar" : "en")}>
+        <Watch />
+        {part}
+      </WordsScope>
     </SettingScope>,
     size,
   );
@@ -84,4 +87,15 @@ export async function play(
     written: () => write.mock.calls.map(([text]) => text),
     leave: () => stage.unmount(),
   };
+}
+
+/** How much of a part can be seen at each of some moments. */
+export async function seenAt(part: ReactNode, moments: readonly number[]) {
+  const { root, at } = await play(part);
+  const seen: number[] = [];
+  for (const moment of moments) {
+    await at(moment, 1);
+    seen.push(shownIn(root));
+  }
+  return seen;
 }

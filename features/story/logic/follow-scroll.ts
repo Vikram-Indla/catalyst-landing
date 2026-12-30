@@ -1,9 +1,9 @@
 import { story } from "./state";
-import { moduleShare, restOf, shareOf, stepAt, timeAt } from "./steps";
+import type { Timeline } from "./timeline";
 
-function storyTime(section: HTMLElement): number {
+function shareThrough(section: HTMLElement): number {
   const { top, height } = section.getBoundingClientRect();
-  return timeAt(-top / Math.max(1, height - window.innerHeight));
+  return -top / Math.max(1, height - window.innerHeight);
 }
 
 function showStep(section: HTMLElement, step: number): void {
@@ -11,9 +11,9 @@ function showStep(section: HTMLElement, step: number): void {
     words.dataset.on = String(Number(words.dataset.step) === step);
 }
 
-function fillMarks(section: HTMLElement, t: number): void {
+function fillMarks(section: HTMLElement, time: Timeline, t: number): void {
   for (const mark of section.querySelectorAll<HTMLElement>("[data-mark]")) {
-    const share = moduleShare(Number(mark.dataset.mark), t);
+    const share = time.passedOf(Number(mark.dataset.mark), t);
     mark.style.setProperty("--c1-page-filled", String(share));
     if (share > 0 && share < 1) mark.setAttribute("aria-current", "step");
     else mark.removeAttribute("aria-current");
@@ -24,18 +24,18 @@ function fillMarks(section: HTMLElement, t: number): void {
  * Follows the scroll through a section: it sets the story's target, shows the words of the step the visitor is at and
  * fills the marks. Returns what stops it.
  */
-export function followScroll(section: HTMLElement, isStill: boolean): () => void {
+export function followScroll(section: HTMLElement, time: Timeline, isStill: boolean): () => void {
   let frame = 0;
   let shown = -1;
   const update = () => {
     frame = 0;
-    const t = storyTime(section);
-    const step = stepAt(t);
+    const t = time.timeAt(shareThrough(section));
+    const step = time.stepAt(t);
     if (step !== shown) showStep(section, step);
     shown = step;
-    fillMarks(section, t);
+    fillMarks(section, time, t);
     story.isStill = isStill;
-    story.target = isStill ? restOf(step) : t;
+    story.target = isStill ? time.restOf(step) : t;
     story.invalidate?.(4);
   };
   const schedule = () => {
@@ -52,7 +52,8 @@ export function followScroll(section: HTMLElement, isStill: boolean): () => void
 }
 
 /** Moves the page to where a chapter of the story begins. */
-export function scrollToModule(section: HTMLElement, module: number): void {
-  const top = section.offsetTop + shareOf(module) * (section.offsetHeight - window.innerHeight);
+export function scrollToModule(section: HTMLElement, time: Timeline, module: number): void {
+  const top =
+    section.offsetTop + time.shareOf(module) * (section.offsetHeight - window.innerHeight);
   window.scrollTo({ top, behavior: "instant" });
 }

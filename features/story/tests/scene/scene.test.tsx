@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { vi } from "vitest";
 
 import { Scene } from "@/features/story/scene/scene";
-import { messagesFor } from "@/shared/i18n/messages";
 
 interface CanvasStandIn {
   readonly frameloop: string;
@@ -26,7 +25,9 @@ vi.mock("@react-three/fiber", () => ({
   ),
 }));
 vi.mock("@/features/story/scene/rig", () => ({ Rig: () => null }));
-vi.mock("@/features/story/scene/world", () => ({ World: () => "World" }));
+vi.mock("@/features/story/scene/world", () => ({
+  World: ({ children }: { readonly children: ReactNode }) => children,
+}));
 vi.mock("@/features/story/scene/pace", () => ({
   Pace: ({ onSlow }: { readonly onSlow: () => void }) => (
     <button type="button" onClick={onSlow}>
@@ -36,7 +37,8 @@ vi.mock("@/features/story/scene/pace", () => ({
 }));
 
 const scene = {
-  words: messagesFor("en"),
+  zoomAt: () => 1,
+  children: "Story",
   theme: "light",
   isLive: true,
   isStill: false,

@@ -1,9 +1,12 @@
 "use client";
 
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { type ReactNode, useId } from "react";
 
 import { IconButton } from "../icon-button";
 import styles from "./index.module.css";
+import { Menu, type MenuPlace } from "./menu.client";
+import { useOpen } from "./use-open";
 
 /** A place the bar leads to. */
 export interface BarLink {
@@ -11,10 +14,17 @@ export interface BarLink {
   readonly label: string;
 }
 
+/** The bar's menu: pages of one kind under one name. */
+export interface BarMenu {
+  readonly label: string;
+  readonly places: readonly MenuPlace[];
+}
+
 interface FrameProps {
   readonly label: string;
   readonly openLabel: string;
   readonly closeLabel: string;
+  readonly menu: BarMenu;
   readonly links: readonly BarLink[];
   readonly signIn: BarLink;
   readonly brand: ReactNode;
@@ -22,28 +32,10 @@ interface FrameProps {
   readonly action: ReactNode;
 }
 
-function useMenu() {
-  const [isOpen, setOpen] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      button.current?.focus();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [isOpen]);
-  return { isOpen, setOpen, button };
-}
-
 /** The bar with its menu: Escape closes it and gives the focus back, and so does choosing a place. */
 export function Frame(props: FrameProps) {
-  const { label, openLabel, closeLabel, links, signIn, brand, tools, action } = props;
-  const { isOpen, setOpen, button } = useMenu();
+  const { label, openLabel, closeLabel, menu, links, signIn, brand, tools, action } = props;
+  const { isOpen, setOpen, button } = useOpen();
   const id = useId();
   const close = () => {
     setOpen(false);
@@ -54,11 +46,14 @@ export function Frame(props: FrameProps) {
         {brand}
         <nav id={id} className={styles.nav} aria-label={label} data-open={isOpen}>
           <ul className={styles.links}>
+            <li>
+              <Menu {...menu} onPick={close} />
+            </li>
             {[...links, signIn].map(({ href, label: name }) => (
               <li key={href} data-folded={href === signIn.href}>
-                <a href={href} className={styles.link} onClick={close}>
+                <Link href={href} className={styles.link} onClick={close}>
                   {name}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

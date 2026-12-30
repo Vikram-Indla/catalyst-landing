@@ -9,7 +9,7 @@ import {
   sectorOf,
   snapshots,
 } from "@/features/story/logic/scorecard";
-import { restOf } from "@/features/story/logic/steps";
+import { strataTime } from "@/features/story/logic/steps";
 import { messagesFor } from "@/shared/i18n/messages";
 
 const { perspectives: names, periods } = messagesFor("en").story.scene;
@@ -27,16 +27,18 @@ it("works out the overall score of each quarter from the weights", () => {
 });
 
 it("moves from one quarter's score to the next", () => {
-  expect([overallAt(restOf(11)), overallAt(restOf(13)), overallAt(restOf(14))]).toEqual([
-    0, 64, 78,
-  ]);
+  expect([
+    overallAt(strataTime.restOf(11)),
+    overallAt(strataTime.restOf(13)),
+    overallAt(strataTime.restOf(14)),
+  ]).toEqual([0, 64, 78]);
   expect(overallAt(snapshots[1])).toBeCloseTo(71);
-  expect(scoreAt(0, restOf(14))).toBe(84);
+  expect(scoreAt(0, strataTime.restOf(14))).toBe(84);
 });
 
 it("is loose first, then in place round the ring", () => {
-  expect([gatheredAt(4, restOf(11)), ringAt(restOf(11))]).toEqual([0, 0]);
-  expect([gatheredAt(4, restOf(13)), ringAt(restOf(13))]).toEqual([1, 1]);
+  expect([gatheredAt(4, strataTime.restOf(11)), ringAt(strataTime.restOf(11))]).toEqual([0, 0]);
+  expect([gatheredAt(4, strataTime.restOf(13)), ringAt(strataTime.restOf(13))]).toEqual([1, 1]);
 });
 
 it("bands a score as low, fair or good", () => {

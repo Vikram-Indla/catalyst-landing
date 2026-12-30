@@ -6,6 +6,7 @@ import { span } from "../../logic/easing";
 import { days, monthGrown, targetDays } from "../../logic/result";
 import { solid } from "../kit/palette";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { useAct } from "../kit/use-act";
 import { useColumn } from "../kit/use-column";
 import { Label } from "../parts/label";
@@ -64,7 +65,8 @@ function Target() {
 
 /** The result: the goal's days, month by month, down to the target. */
 export function Result() {
-  const { lead, words } = useSetting();
+  const { lead } = useSetting();
+  const words = useWords();
   const chart = useAct<Group>((group, t) => {
     group.visible = t > 9.98;
   });

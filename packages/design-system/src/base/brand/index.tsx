@@ -1,7 +1,5 @@
-import Link from "next/link";
-
 import { Logo } from "../logo";
-import styles from "./index.module.css";
+import { HomeLink } from "./home-link.client";
 
 interface BrandProps {
   readonly name: string;
@@ -12,9 +10,9 @@ interface BrandProps {
 /** The mark and the product's name, which lead to the page's first screen. */
 export function Brand({ name, href, label }: BrandProps) {
   return (
-    <Link href={href} className={styles.root} aria-label={label}>
+    <HomeLink href={href} label={label}>
       <Logo />
       <span>{name}</span>
-    </Link>
+    </HomeLink>
   );
 }

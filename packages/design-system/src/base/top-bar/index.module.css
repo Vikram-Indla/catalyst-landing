@@ -85,6 +85,8 @@
     inset-block-start: var(--c1-page-bar);
     inset-inline: 0;
     display: none;
+    max-block-size: calc(var(--c1-page-view) - var(--c1-page-bar));
+    overflow-y: auto;
     padding: var(--c1-space-100) var(--c1-space-250) var(--c1-space-250);
     margin: 0;
     background: var(--c1-elevation-surface);

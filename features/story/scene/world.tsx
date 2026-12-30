@@ -1,24 +1,18 @@
 import { useThree } from "@react-three/fiber";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { type Group, Mesh, MeshStandardMaterial, type Object3D } from "three";
 
 import { story } from "../logic/state";
-import { Everyday } from "./everyday/everyday";
-import { Execution } from "./execution/execution";
-import { Goal } from "./goal/goal";
-import { Result } from "./goal/result";
 import { applyPalette, disposePalette, readToken } from "./kit/palette";
 import { useSetting } from "./kit/setting";
 import { disposeSolids } from "./kit/solid";
 import { useAct } from "./kit/use-act";
 import { Lights } from "./lights";
-import { Scorecard } from "./scorecard/scorecard";
-import { Strategy } from "./strategy/strategy";
-import { Value } from "./value/value";
 
 interface WorldProps {
   readonly hasShadows: boolean;
   readonly onReady: (isReady: boolean) => void;
+  readonly children: ReactNode;
 }
 
 function takeLight(object: Object3D): void {
@@ -56,8 +50,8 @@ function useStart(onReady: WorldProps["onReady"]): void {
   }, [scene, gl, invalidate, onReady]);
 }
 
-/** The whole world: one goal and everything that happens to it, turning a little as the story moves on. */
-export function World({ hasShadows, onReady }: WorldProps) {
+/** The world a story plays in, with its light and its shadows, turning a little as the story moves on. */
+export function World({ hasShadows, onReady, children }: WorldProps) {
   useState(applyPalette);
   useStart(onReady);
   const { lead } = useSetting();
@@ -77,13 +71,7 @@ export function World({ hasShadows, onReady }: WorldProps) {
           <planeGeometry args={[40, 30]} />
           <shadowMaterial transparent opacity={Number(readToken("shadow"))} />
         </mesh>
-        <Strategy />
-        <Goal />
-        <Execution />
-        <Value />
-        <Scorecard />
-        <Everyday />
-        <Result />
+        {children}
       </group>
     </>
   );

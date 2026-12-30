@@ -3,7 +3,10 @@
     "file": "app/[locale]/error.tsx",
     "reason": "Next.js runs an error boundary in the browser"
   },
-  { "file": "app/global-error.tsx", "reason": "Next.js runs an error boundary in the browser" },
+  {
+    "file": "app/global-error.tsx",
+    "reason": "Next.js runs an error boundary in the browser"
+  },
   {
     "file": "features/request-access/components/request-form/form.client.tsx",
     "reason": "Holds what the visitor types and checks it"
@@ -13,11 +16,23 @@
     "reason": "Reads and changes the theme in the browser"
   },
   {
+    "file": "features/story/components/hub-story/story.client.tsx",
+    "reason": "Follows the scroll and draws the hub's 3D scene"
+  },
+  {
     "file": "features/story/components/story-section/story.client.tsx",
     "reason": "Follows the scroll and draws the 3D scene"
   },
   {
+    "file": "packages/design-system/src/base/brand/home-link.client.tsx",
+    "reason": "Goes back up when the visitor is already on the page it leads to"
+  },
+  {
     "file": "packages/design-system/src/base/top-bar/frame.client.tsx",
     "reason": "Opens and closes the menu on a narrow screen"
+  },
+  {
+    "file": "packages/design-system/src/base/top-bar/menu.client.tsx",
+    "reason": "Opens and closes the group of pages in the bar"
   }
 ]

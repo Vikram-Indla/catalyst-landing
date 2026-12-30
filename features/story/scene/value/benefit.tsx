@@ -5,6 +5,7 @@ import { nth, range } from "@/shared/functions/list/list";
 import { span } from "../../logic/easing";
 import { millionSpot, reachOf, targets } from "../../logic/value";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { useAct } from "../kit/use-act";
 import { Label } from "../parts/label";
 import { Slab } from "../parts/slab";
@@ -18,7 +19,8 @@ interface BenefitProps {
 
 /** What stands under one pile, and the line its money has to reach. */
 export function Benefit({ n }: BenefitProps) {
-  const { lead, words } = useSetting();
+  const { lead } = useSetting();
+  const words = useWords();
   const { benefits } = words.story.scene;
   const { x } = millionSpot({ benefit: n, level: 0 });
   const { y } = millionSpot({ benefit: n, level: nth(targets, n) });

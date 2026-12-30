@@ -8,6 +8,8 @@
   --c1-page-control: 44px;
   --c1-page-view: 100svh;
   --c1-page-story: 1900vh;
+  --c1-page-story-short: 720vh;
+  --c1-page-menu: 38rem;
   --c1-page-story-words: min(25rem, 40%);
   --c1-page-choice: min(100%, 11rem);
   --c1-page-aside: min(40%, 34rem);
@@ -47,6 +49,7 @@
   --c1-scene-green: #82b536;
   --c1-scene-amber: #f5cd47;
   --c1-scene-red: #e2483d;
+  --c1-scene-purple: #964ac0;
   --c1-scene-sign: #292a2e;
   --c1-scene-sky-light: #ffffff;
   --c1-scene-ground-light: #e6ecf5;
@@ -55,6 +58,7 @@
   --c1-scene-ink-faint: #7d818a;
   --c1-scene-ink-on-tone: #18191a;
   --c1-scene-ink-on-blue: #ffffff;
+  --c1-scene-ink-on-badge: #ffffff;
   --c1-scene-status-good: #b3df72;
   --c1-scene-status-info: #8fb8f6;
   --c1-scene-status-bad: #fd9891;

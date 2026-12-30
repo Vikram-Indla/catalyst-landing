@@ -14,6 +14,10 @@
 }
 
 @media (min-width: 1280px) {
+  .root[data-columns="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .root[data-columns="3"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

@@ -2,14 +2,14 @@ import type { Group } from "three";
 
 import { span } from "../../logic/easing";
 import { overallAt } from "../../logic/scorecard";
-import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { unfold, useAct } from "../kit/use-act";
 import { Count } from "../parts/count";
 import { Label } from "../parts/label";
 
 /** The overall score, in the middle of the ring. */
 export function Overall() {
-  const { words } = useSetting();
+  const words = useWords();
   const figure = useAct<Group>((group, t) => {
     unfold(group, span(t, 7.64, 7.78));
   });

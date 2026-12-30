@@ -14,11 +14,13 @@ interface LabelProps {
   readonly align?: Align | undefined;
   readonly ink?: Ink | undefined;
   readonly weight?: number | undefined;
+  readonly isRtl?: boolean | undefined;
+  readonly room?: number | undefined;
 }
 
 const newInscription = () => new Inscription();
 
-/** Text inside the scene in the page's own font, drawn once and shown on a flat strip, so it stays sharp. */
+/** Text inside the scene in the page's own font, drawn once and shown on a flat strip, so it stays sharp. `isRtl` is for text in the other language, and longer text than `room` is written smaller. */
 export function Label({
   text,
   size = 0.1,
@@ -26,9 +28,12 @@ export function Label({
   align = "left",
   ink = "text",
   weight = 500,
+  isRtl: ownWay,
+  room = Infinity,
 }: LabelProps) {
   const [x, y, z] = at;
-  const { isRtl } = useSetting();
+  const { isRtl: pageWay } = useSetting();
+  const isRtl = ownWay ?? pageWay;
   const inscription = useMade(newInscription);
   const mesh = useRef<Mesh>(null);
   const [hasFonts, setHasFonts] = useState(false);
@@ -44,10 +49,11 @@ export function Label({
   useLayoutEffect(() => {
     inscription.forget();
     inscription.write({ text, weight, align: "center", isRtl }, ink);
-    const [wide, tall] = inscription.sizeFor(size);
+    const [asked] = inscription.sizeFor(size);
+    const [wide, tall] = inscription.sizeFor(size * Math.min(1, room / asked));
     mesh.current?.scale.set(wide, tall, 1);
     mesh.current?.position.set(x + shiftOf(align, wide), y, z);
-  }, [inscription, text, weight, isRtl, ink, size, align, x, y, z, hasFonts]);
+  }, [inscription, text, weight, isRtl, ink, size, align, room, x, y, z, hasFonts]);
   return (
     <mesh ref={mesh} material={inscription.material} renderOrder={2}>
       <planeGeometry />

@@ -1,6 +1,7 @@
 import { useThree } from "@react-three/fiber";
 import type { Camera } from "three";
 
+import { zoomAt } from "@/features/story/logic/shots";
 import { story } from "@/features/story/logic/state";
 import { Rig } from "@/features/story/scene/rig";
 
@@ -15,7 +16,7 @@ function Eye() {
 
 const scene = (
   <>
-    <Rig />
+    <Rig zoomAt={zoomAt} />
     <Eye />
   </>
 );

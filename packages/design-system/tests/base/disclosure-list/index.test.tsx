@@ -13,4 +13,7 @@ it("opens with the first answer showing and the others closed", () => {
   );
   expect(screen.getByText("Yes")).toBeVisible();
   expect(screen.getByText("No")).not.toBeVisible();
+  const names = screen.getAllByRole("group").map((item) => item.getAttribute("name"));
+  expect(names[0]).toBeTruthy();
+  expect(new Set(names).size).toBe(1);
 });

@@ -5,6 +5,7 @@ import { nth } from "@/shared/functions/list/list";
 import { hubs, hubSpot, risenAt } from "../../logic/everyday";
 import type { StatusTone } from "../kit/palette";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { useAct } from "../kit/use-act";
 import { Chip } from "../parts/chip";
 import { Count } from "../parts/count";
@@ -29,7 +30,8 @@ interface HubProps {
 
 /** One hub of the daily work: its name, a figure and how it stands. */
 export function Hub({ n }: HubProps) {
-  const { lead, start, words } = useSetting();
+  const { lead, start } = useSetting();
+  const words = useWords();
   const { figure, status } = nth(hubs, n);
   const { name, text } = nth(words.story.scene.hubs, n);
   const { x, y } = hubSpot(n);

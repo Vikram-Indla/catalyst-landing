@@ -1,4 +1,5 @@
 import arCoverage from "@/messages/ar/coverage.json" with { type: "json" };
+import arHubs from "@/messages/ar/hubs.json" with { type: "json" };
 import arOpening from "@/messages/ar/opening.json" with { type: "json" };
 import arQuestions from "@/messages/ar/questions.json" with { type: "json" };
 import arPlans from "@/messages/ar/plans.json" with { type: "json" };
@@ -8,6 +9,7 @@ import arShell from "@/messages/ar/shell.json" with { type: "json" };
 import arStates from "@/messages/ar/states.json" with { type: "json" };
 import arStory from "@/messages/ar/story.json" with { type: "json" };
 import enCoverage from "@/messages/en/coverage.json" with { type: "json" };
+import enHubs from "@/messages/en/hubs.json" with { type: "json" };
 import enOpening from "@/messages/en/opening.json" with { type: "json" };
 import enPlans from "@/messages/en/plans.json" with { type: "json" };
 import enQuestions from "@/messages/en/questions.json" with { type: "json" };
@@ -21,6 +23,7 @@ import type { Locale } from "./locale";
 
 const en = {
   coverage: enCoverage,
+  hubs: enHubs,
   opening: enOpening,
   plans: enPlans,
   questions: enQuestions,
@@ -36,6 +39,7 @@ export type Messages = typeof en;
 
 const ar: Messages = {
   coverage: arCoverage,
+  hubs: arHubs,
   opening: arOpening,
   plans: arPlans,
   questions: arQuestions,

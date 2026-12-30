@@ -19,7 +19,8 @@
     "languageLabel": "Switch to Arabic",
     "themeDark": "Use dark theme",
     "themeLight": "Use light theme",
-    "home": "Catalyst home"
+    "home": "Catalyst home",
+    "features": "Features"
   },
   "footer": {
     "tagline": "Work and strategy management, in one workspace.",
@@ -27,5 +28,43 @@
     "company": "Access",
     "rights": "© {year} Catalyst. All rights reserved.",
     "top": "Back to top"
+  },
+  "hubs": {
+    "projects": {
+      "name": "Projects",
+      "line": "From one big job to finished work"
+    },
+    "products": {
+      "name": "Products",
+      "line": "Requests, roadmaps and milestones"
+    },
+    "ideas": {
+      "name": "Ideas",
+      "line": "The good ones, found and followed"
+    },
+    "tests": {
+      "name": "Tests",
+      "line": "Know what works before you go live"
+    },
+    "releases": {
+      "name": "Releases",
+      "line": "Go live with a plan and a record"
+    },
+    "incidents": {
+      "name": "Incidents",
+      "line": "One owner, one clock, one place"
+    },
+    "tasks": {
+      "name": "Tasks",
+      "line": "A fair week for the whole team"
+    },
+    "folio": {
+      "name": "Folio",
+      "line": "The team wiki, beside the work"
+    }
+  },
+  "strata": {
+    "name": "STRATA",
+    "line": "The strategy, from the goal to its result"
   }
 }

@@ -6,6 +6,8 @@ export const sections = {
   top: "top",
   main: "main",
   story: "story",
+  inside: "inside",
+  others: "others",
   more: "more",
   security: "security",
   plans: "plans",

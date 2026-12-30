@@ -6,6 +6,7 @@ import { nth } from "@/shared/functions/list/list";
 import { lerp, span } from "../../logic/easing";
 import { bandOf, overallOf, snapshots } from "../../logic/scorecard";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { useAct } from "../kit/use-act";
 import { Label } from "../parts/label";
 import { Slab } from "../parts/slab";
@@ -17,7 +18,8 @@ interface SnapshotProps {
 
 /** One quarter's score, taken from the middle of the ring and set down where it stays. */
 export function Snapshot({ n }: SnapshotProps) {
-  const { lead, start, end, words } = useSetting();
+  const { lead, start, end } = useSetting();
+  const words = useWords();
   const score = overallOf(n);
   const plate = useAct<Group>((group, t) => {
     const from = nth(snapshots, n);

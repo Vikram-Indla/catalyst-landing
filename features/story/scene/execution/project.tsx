@@ -5,6 +5,7 @@ import { nth } from "@/shared/functions/list/list";
 import { arc, lerp, span } from "../../logic/easing";
 import { landedAt, type Standing, standingOf } from "../../logic/projects";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { useAct } from "../kit/use-act";
 import { Chip } from "../parts/chip";
 import { Label } from "../parts/label";
@@ -28,7 +29,8 @@ interface ProjectProps {
 
 /** One project's name and status. It drifts about with a claim of its own, then takes its row of the calendar. */
 export function Project({ n }: ProjectProps) {
-  const { lead, start, words } = useSetting();
+  const { lead, start } = useSetting();
+  const words = useWords();
   const { status } = words.story.scene;
   const { x, y, tilt } = nth(loose, n);
   const plate = useAct<Group>((group, t, seconds) => {

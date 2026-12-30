@@ -1,4 +1,4 @@
-import { restOf } from "@/features/story/logic/steps";
+import { strataTime } from "@/features/story/logic/steps";
 import {
   cards,
   cardSpot,
@@ -17,7 +17,7 @@ import {
 } from "@/features/story/logic/strategy";
 import { messagesFor } from "@/shared/i18n/messages";
 
-const placed = restOf(1);
+const placed = strataTime.restOf(1);
 
 it("has the words of every card", () => {
   expect(messagesFor("en").story.scene.cards).toHaveLength(cards.length);
@@ -25,7 +25,7 @@ it("has the words of every card", () => {
 
 it("counts two off track, three at risk and three on track once they are in place", () => {
   expect(healths.map((health) => Math.round(countOf(health, placed)))).toEqual([2, 3, 3]);
-  expect(countOf("off", restOf(0))).toBe(0);
+  expect(countOf("off", strataTime.restOf(0))).toBe(0);
   cards.forEach((_, n) => {
     expect(placedAt(n, placed)).toBe(1);
   });
@@ -51,7 +51,7 @@ it("singles out the goal, its theme and its key result", () => {
     "okr",
     "keyResult",
   ]);
-  expect([singledOutAt(placed), singledOutAt(restOf(2))]).toEqual([0, 1]);
+  expect([singledOutAt(placed), singledOutAt(strataTime.restOf(2))]).toEqual([0, 1]);
 });
 
 it("grows the goal out of its card", () => {

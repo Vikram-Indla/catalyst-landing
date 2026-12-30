@@ -1,0 +1,86 @@
+.root {
+  display: flex;
+  gap: var(--c1-space-150);
+  align-items: center;
+  padding: var(--c1-space-100);
+  color: var(--c1-color-text);
+  text-decoration: none;
+  border-radius: var(--c1-radius-large);
+}
+
+.root:hover {
+  background: var(--c1-color-background-neutral-subtle-hovered);
+}
+
+.root[aria-current="page"] {
+  background: var(--c1-color-background-selected);
+}
+
+.root[data-look="card"] {
+  padding: var(--c1-space-200);
+  background: var(--c1-elevation-surface);
+  border: var(--c1-border-width-default) solid var(--c1-color-border);
+}
+
+.root[data-look="card"]:hover {
+  border-color: var(--c1-color-border-bold);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--c1-space-500);
+  block-size: var(--c1-space-500);
+  border-radius: var(--c1-radius-medium);
+}
+
+.words {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.name {
+  font-weight: var(--c1-font-weight-medium);
+}
+
+.line {
+  font-size: var(--c1-font-body-small-size);
+  line-height: var(--c1-font-body-small-line-height);
+  color: var(--c1-color-text-subtle);
+}
+
+.icon[data-tone="purple"] {
+  color: var(--c1-color-icon-accent-purple);
+  background: var(--c1-color-background-accent-purple-subtlest);
+}
+
+.icon[data-tone="teal"] {
+  color: var(--c1-color-icon-accent-teal);
+  background: var(--c1-color-background-accent-teal-subtlest);
+}
+
+.icon[data-tone="green"] {
+  color: var(--c1-color-icon-accent-green);
+  background: var(--c1-color-background-accent-green-subtlest);
+}
+
+.icon[data-tone="blue"] {
+  color: var(--c1-color-icon-accent-blue);
+  background: var(--c1-color-background-accent-blue-subtlest);
+}
+
+.icon[data-tone="red"] {
+  color: var(--c1-color-icon-accent-red);
+  background: var(--c1-color-background-accent-red-subtlest);
+}
+
+.icon[data-tone="orange"] {
+  color: var(--c1-color-icon-accent-orange);
+  background: var(--c1-color-background-accent-orange-subtlest);
+}
+
+.icon[data-tone="yellow"] {
+  color: var(--c1-color-icon-accent-yellow);
+  background: var(--c1-color-background-accent-yellow-subtlest);
+}

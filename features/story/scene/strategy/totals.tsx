@@ -3,6 +3,7 @@ import type { Group } from "three";
 import { span } from "../../logic/easing";
 import { countOf, healths } from "../../logic/strategy";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { unfold, useAct } from "../kit/use-act";
 import { Count } from "../parts/count";
 import { Label } from "../parts/label";
@@ -11,7 +12,8 @@ import { looks } from "../parts/looks";
 
 /** How many of the eight cards stand in each way. The figures count up as the cards find their places. */
 export function Totals() {
-  const { lead, start, words } = useSetting();
+  const { lead, start } = useSetting();
+  const words = useWords();
   const row = useAct<Group>((group, t) => {
     unfold(group, span(t, 1, 1.25) * (1 - span(t, 1.84, 1.96)));
   });

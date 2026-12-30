@@ -17,29 +17,38 @@ interface StoryFrameProps {
   readonly stage: ReactNode;
   readonly steps: readonly StoryStep[];
   readonly modules: readonly string[];
+  readonly hint?: string | undefined;
   readonly onPick: (module: number) => void;
 }
 
 /**
  * The part of the page that stays still while scrolling moves a story on: the stage, one step's words at a time, and a
- * mark for each module that fills as the story passes through it and leads there when pressed.
+ * mark for each module that fills as the story passes through it and leads there when pressed. With a `hint` the story
+ * is a page of its own: it is shorter, its first title is the page's, and the hint says how to go on.
  */
 export function StoryFrame(props: StoryFrameProps) {
-  const { ref, id, label, stage, steps, modules, onPick } = props;
+  const { ref, id, label, stage, steps, modules, hint, onPick } = props;
   return (
-    <section ref={ref} id={id} className={styles.root} aria-label={label}>
+    <section
+      ref={ref}
+      id={id}
+      className={styles.root}
+      aria-label={label}
+      data-page={hint !== undefined}
+    >
       <div className={styles.pin}>
         {stage}
         <div className={styles.words}>
           {steps.map((step, index) => (
             <div key={step.title} className={styles.step} data-step={index} data-on={index === 0}>
               <p className={styles.label}>{step.label}</p>
-              <Heading as="h2" size="title">
+              <Heading as={hint !== undefined && index === 0 ? "h1" : "h2"} size="title">
                 {step.title}
               </Heading>
               <Text size="lede" tone="subtle">
                 {step.body}
               </Text>
+              {hint !== undefined && index === 0 ? <p className={styles.hint}>{hint}</p> : null}
             </div>
           ))}
           <nav className={styles.rail} aria-label={label}>

@@ -1,5 +1,5 @@
 import { hubs, hubSpot, risenAt } from "@/features/story/logic/everyday";
-import { restOf } from "@/features/story/logic/steps";
+import { strataTime } from "@/features/story/logic/steps";
 import { messagesFor } from "@/shared/i18n/messages";
 
 it("has the words of every hub and a place for each", () => {
@@ -10,6 +10,6 @@ it("has the words of every hub and a place for each", () => {
 
 it("is there for its own step only", () => {
   hubs.forEach((_, n) => {
-    expect([14, 15, 16].map((step) => risenAt(n, restOf(step)))).toEqual([0, 1, 0]);
+    expect([14, 15, 16].map((step) => risenAt(n, strataTime.restOf(step)))).toEqual([0, 1, 0]);
   });
 });

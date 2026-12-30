@@ -3,6 +3,7 @@ import type { Group } from "three";
 
 import { span } from "../../logic/easing";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { unfold, useAct } from "../kit/use-act";
 import { Count } from "../parts/count";
 import { Label } from "../parts/label";
@@ -13,7 +14,8 @@ const promised = targets.reduce((sum, target) => sum + target, 0);
 
 /** The total as it is claimed, then as it is confirmed, beside what was promised. */
 export function Headline() {
-  const { lead, start, end, words } = useSetting();
+  const { lead, start, end } = useSetting();
+  const words = useWords();
   const { claimed, counted } = words.story.scene;
   const bar = useAct<Group>((group, t) => {
     unfold(group, span(t, 4.68, 4.86));

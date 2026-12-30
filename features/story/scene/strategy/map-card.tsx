@@ -16,6 +16,7 @@ import {
   turnedAt,
 } from "../../logic/strategy";
 import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { useAct } from "../kit/use-act";
 import { Chip } from "../parts/chip";
 import { Label } from "../parts/label";
@@ -30,7 +31,8 @@ interface MapCardProps {
 const isKnownAt = (n: number, t: number) => placedAt(n, t) > 0.85;
 
 function Origin({ n }: MapCardProps) {
-  const { lead, start, words } = useSetting();
+  const { lead, start } = useSetting();
+  const words = useWords();
   const { file } = nth(words.story.scene.cards, n);
   const names = [file, words.opening.screen.kinds[nth(cards, n).kind]];
   const both = useAct<Group>((group, t) => {
@@ -88,7 +90,8 @@ function place(card: Group, n: number, { x, y, size }: Spot, loose: number): voi
 
 /** One card of the map: it slips about as a loose file, then finds its place. One of them becomes the goal. */
 export function MapCard({ n }: MapCardProps) {
-  const { lead, start, isNarrow, words } = useSetting();
+  const { lead, start, isNarrow } = useSetting();
+  const words = useWords();
   const { health, trend, mess } = nth(cards, n);
   const { name, value } = nth(words.story.scene.cards, n);
   const { status } = words.story.scene;

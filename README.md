@@ -1,8 +1,13 @@
 # Catalyst landing page
 
-The public page for Catalyst: a first screen that shows the product, one 3D story that follows a single goal through
-the four main parts of STRATA and ends with the daily work around them, then security, plans, questions and a request-access form. English and Arabic (right to left), light and
-dark. It is a project of its own, so three.js never enters the main app.
+The public pages for Catalyst, in English and Arabic (right to left), light and dark:
+
+- The first page: a first screen that shows the product, one 3D story that follows a single goal through the four main
+  parts of STRATA, then what is around it, security, plans, questions and a request-access form.
+- `/features/<name>`: one page for each other hub (projects, products, ideas, tests, releases, incidents, tasks and
+  folio), each with a 3D story of its own. The "Features" menu in the top bar leads to them.
+
+It is a project of its own, so three.js never enters the main app.
 
 ## Run it
 
@@ -23,7 +28,9 @@ The browser tests (`npm run test:e2e`), `npm run shots` and `npm run smooth` use
 | All other text | `messages/en/*.json` and `messages/ar/*.json`, one file for each part of the page |
 | Sign-in address and site address | `SIGN_IN_URL` and `SITE_URL`, read when the page is built (`server/config.ts`) |
 | Where a request for access goes | `features/request-access/logic/adapter.ts` |
-| When things happen in the story | `features/story/logic/` (`steps.ts` first) |
+| When things happen in the story of STRATA | `features/story/logic/` (`steps.ts` first) |
+| A hub's story: its words, its numbers, its scene | `messages/<language>/hubs.json`, `features/story/logic/hubs/`, `features/story/scene/hubs/` |
+| Which hubs there are, their icons and colours | `shared/functions/hubs/hubs.ts` |
 
 To edit a price, change `amount` in `plans.ts`. The "Sample prices" label is off; set `showSampleLabel` to `true` to show it.
 
@@ -34,7 +41,7 @@ To edit a price, change `amount` in `plans.ts`. The "Sample prices" label is off
   `sender` in `adapter.ts` to a function that delivers the request, and the thank-you message appears on its own.
 - The sign-in link points to `/sign-in` until `SIGN_IN_URL` is set.
 - Search engines are asked not to list the page (`robots` in `app/[locale]/layout.tsx`). Remove that at launch.
-- Every figure, name and piece of work in the product screen and the story is an example. None is a customer's.
+- Every figure, name and piece of work in the product screen and the stories is an example. None is a customer's.
 
 ## How the code is arranged
 

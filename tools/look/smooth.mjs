@@ -30,7 +30,7 @@ const browser = await chromium.launch({
   args: ["--enable-gpu", "--use-angle=d3d11", "--ignore-gpu-blocklist"],
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-await page.goto(`${origin}/en`);
+await page.goto(`${origin}${process.argv[2] ?? "/en"}`);
 await page.locator("#story [data-ready='true']").waitFor({ timeout: 30_000 });
 await page.waitForTimeout(1500);
 console.log(await page.evaluate(scrollThrough, seconds));

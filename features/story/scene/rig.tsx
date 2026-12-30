@@ -2,7 +2,6 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useRef } from "react";
 import { PerspectiveCamera } from "three";
 
-import { zoomAt } from "../logic/shots";
 import { springTo } from "../logic/spring";
 import { story } from "../logic/state";
 import { useSetting } from "./kit/setting";
@@ -34,8 +33,12 @@ function reachFor(view: View, isNarrow: boolean, fov: number): number {
   return Math.max(1, underTheBar, besideAll / 0.52);
 }
 
+interface RigProps {
+  readonly zoomAt: (t: number) => number;
+}
+
 /** Follows the scroll and moves one steady camera: beside the words on a wide page, below them on a narrow one. */
-export function Rig() {
+export function Rig({ zoomAt }: RigProps) {
   const { lead, isNarrow } = useSetting();
   const camera = useThree((state) => state.camera);
   const speed = useRef(0);

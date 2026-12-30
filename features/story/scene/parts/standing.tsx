@@ -1,7 +1,7 @@
 import type { Health } from "../../logic/strategy";
 import { healths } from "../../logic/strategy";
 import type { Align } from "../kit/ink";
-import { useSetting } from "../kit/setting";
+import { useWords } from "../kit/words";
 import { Chip } from "./chip";
 import { looks } from "./looks";
 import type { Point } from "./slab";
@@ -15,7 +15,7 @@ interface StandingProps {
 
 /** How something stands, as a status that changes with the story. It is away while `now` gives none. */
 export function Standing({ now, at, size, align }: StandingProps) {
-  const { status } = useSetting().words.story.scene;
+  const { status } = useWords().story.scene;
   return (
     <Chip
       states={healths.map((health) => ({ text: status[health], tone: looks[health].chip }))}

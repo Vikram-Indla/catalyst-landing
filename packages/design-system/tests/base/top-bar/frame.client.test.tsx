@@ -1,12 +1,27 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
+import type { ComponentProps } from "react";
+
 import { Frame } from "../../../src/base/top-bar/frame.client";
 
-const bar = {
+const bar: ComponentProps<typeof Frame> = {
   label: "Page",
   openLabel: "Open menu",
   closeLabel: "Close menu",
+  menu: {
+    label: "Features",
+    places: [
+      {
+        href: "/en/features/tests",
+        name: "Tests",
+        line: "Know what works",
+        icon: "flask",
+        tone: "teal",
+        isHere: false,
+      },
+    ],
+  },
   links: [{ href: "#plans", label: "Plans" }],
   signIn: { href: "/sign-in", label: "Sign in" },
   brand: "Catalyst",

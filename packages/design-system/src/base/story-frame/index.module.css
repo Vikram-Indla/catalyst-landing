@@ -3,6 +3,10 @@
   block-size: var(--c1-page-story);
 }
 
+.root[data-page="true"] {
+  block-size: var(--c1-page-story-short);
+}
+
 .pin {
   position: sticky;
   inset-block-start: 0;
@@ -46,6 +50,12 @@
 .label {
   font-weight: var(--c1-font-weight-bold);
   color: var(--c1-color-text-selected);
+}
+
+.hint {
+  margin-block-start: var(--c1-space-100);
+  font-size: var(--c1-font-body-medium-size);
+  color: var(--c1-color-text-subtlest);
 }
 
 .rail {

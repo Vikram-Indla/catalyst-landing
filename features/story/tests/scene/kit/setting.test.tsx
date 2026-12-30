@@ -2,7 +2,6 @@ import { render } from "@testing-library/react";
 import { vi } from "vitest";
 
 import { SettingScope, useSetting } from "@/features/story/scene/kit/setting";
-import { messagesFor } from "@/shared/i18n/messages";
 
 function Reader() {
   const { lead, start, end } = useSetting();
@@ -14,7 +13,7 @@ it.each([
   [true, "-1 right left"],
 ])("turns the scene with the page (right to left: %s)", (isRtl, words) => {
   const { container } = render(
-    <SettingScope words={messagesFor("en")} isRtl={isRtl} isNarrow={false}>
+    <SettingScope isRtl={isRtl} isNarrow={false}>
       <Reader />
     </SettingScope>,
   );

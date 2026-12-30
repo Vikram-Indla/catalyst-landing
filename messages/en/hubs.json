@@ -1,0 +1,991 @@
+{
+  "scroll": "Scroll down",
+  "others": "Every feature has its own story.",
+  "othersBody": "They all work beside STRATA, so the daily work and the strategy stay together.",
+  "projects": {
+    "meta": {
+      "title": "Projects in Catalyst",
+      "description": "Break a big job into work people can finish, see where it gets stuck, and tie it to the goal it serves."
+    },
+    "stage": {
+      "label": "One big job is split into small work, moves across a board, and is finished.",
+      "title": "Online payment",
+      "items": [
+        "Pay a fee",
+        "Get a receipt",
+        "Fix a mistake"
+      ]
+    },
+    "marks": [
+      "One big job",
+      "Smaller pieces",
+      "The sprint",
+      "The board",
+      "Time in status",
+      "Finished"
+    ],
+    "steps": [
+      {
+        "label": "Projects",
+        "title": "“Online payment.” Two words, weeks of work.",
+        "body": "Every project starts as one big promise. In Catalyst it is called an epic. This one says people should pay permit fees online. But nobody can start on something this big."
+      },
+      {
+        "label": "The breakdown",
+        "title": "Open it, and the real work is inside.",
+        "body": "The epic splits into three stories, one for each thing a person wants to do. Each story splits into work small enough for one person. Nothing loses its link to the job above."
+      },
+      {
+        "label": "The sprint",
+        "title": "The team takes only what fits.",
+        "body": "A sprint is a short stretch of work, here two weeks. Five pieces go in. Three wait in the backlog, in order, so everyone knows what comes next."
+      },
+      {
+        "label": "The board",
+        "title": "Everyone moves their own card.",
+        "body": "From in progress, to review, to done. Nobody has to ask how it is going, because the board already says it."
+      },
+      {
+        "label": "The slow part",
+        "title": "Work was not slow. Waiting was.",
+        "body": "Catalyst shows how long work stays in each status. Building took two days. Review took six. Now the team knows what to fix, and it is not the people."
+      },
+      {
+        "label": "Finished",
+        "title": "The last small card finishes the big one.",
+        "body": "Every finished piece counts towards its story, and every story towards the epic. The epic is tied to its goal in STRATA, so leaders see it without asking."
+      }
+    ],
+    "inside": {
+      "title": "What you get in Projects",
+      "points": [
+        {
+          "name": "Boards and backlogs",
+          "text": "Columns that follow your own steps, with rows by person or by epic."
+        },
+        {
+          "name": "Sprints",
+          "text": "Plan a stretch of work, follow it, and see what was left over."
+        },
+        {
+          "name": "Timeline",
+          "text": "Epics and stories over time, and what each one is waiting for."
+        },
+        {
+          "name": "Dashboards",
+          "text": "Workload, overdue work, scope changes and time in status, in blocks you arrange yourself."
+        },
+        {
+          "name": "Work item types",
+          "text": "Epics, features, stories, tasks, subtasks and bugs, each with its own steps."
+        },
+        {
+          "name": "Saved filters",
+          "text": "Find the work that matters to you once, and keep the search."
+        }
+      ]
+    },
+    "scene": {
+      "epic": "Epic",
+      "name": "Online payment",
+      "stories": [
+        "Pay a fee",
+        "Get a receipt",
+        "Fix a mistake"
+      ],
+      "work": [
+        "Payment form",
+        "Send receipt",
+        "Refunds",
+        "Card check",
+        "Print receipt",
+        "Error messages",
+        "Arabic text",
+        "Help page"
+      ],
+      "sprint": "Sprint 1",
+      "backlog": "Backlog",
+      "lanes": [
+        "In progress",
+        "Review",
+        "Done"
+      ],
+      "status": [
+        "To do",
+        "In progress",
+        "Review",
+        "Testing"
+      ],
+      "days": "Days in each status",
+      "stuck": "Waiting here",
+      "done": "Done",
+      "goal": "Goal in STRATA",
+      "pieces": "pieces done"
+    }
+  },
+  "products": {
+    "meta": {
+      "title": "Products in Catalyst",
+      "description": "Score every request the same way, plan what comes next on one roadmap, and show what was delivered."
+    },
+    "stage": {
+      "label": "Nine requests are scored, put in order and placed on a roadmap.",
+      "title": "One roadmap",
+      "items": [
+        "Pay online",
+        "Track a permit",
+        "Arabic forms",
+        "Book a visit"
+      ]
+    },
+    "marks": [
+      "Nine requests",
+      "Four questions",
+      "The order",
+      "The roadmap",
+      "A change",
+      "Delivered"
+    ],
+    "steps": [
+      {
+        "label": "Products",
+        "title": "Nine requests. Room for four.",
+        "body": "Every department wants something in the permit app, and each one says theirs is urgent. The team can build four this year. Someone has to say no, and be able to explain it."
+      },
+      {
+        "label": "The score",
+        "title": "Ask every request the same four questions.",
+        "body": "How much does it help? Does it fit the strategy? How urgent is it? How much risk is there? Each request gets its answers, and they add up to one score."
+      },
+      {
+        "label": "The order",
+        "title": "Now the list puts itself in order.",
+        "body": "The highest score goes to the top. Four are above the line. The other five are not lost: they wait in the backlog, and anyone can see why."
+      },
+      {
+        "label": "The roadmap",
+        "title": "The four become a road.",
+        "body": "Each one gets its place in the year. Teams, managers and partners look at the same roadmap, so nobody plans around an old slide."
+      },
+      {
+        "label": "The change",
+        "title": "In spring, a new law arrives.",
+        "body": "It has to come first, so it goes on the roadmap and the others move back one place. Everyone sees the new plan the same day, and what it cost."
+      },
+      {
+        "label": "Delivered",
+        "title": "A promise, and the day it was kept.",
+        "body": "Each milestone turns green when it is delivered. At the end of the year you do not write a report about the plan. You open it."
+      }
+    ],
+    "inside": {
+      "title": "What you get in Products",
+      "points": [
+        {
+          "name": "Request backlog",
+          "text": "Every business request in one list, with its owner, status and score."
+        },
+        {
+          "name": "Scoring",
+          "text": "Impact, strategic fit, urgency and risk, judged the same way each time."
+        },
+        {
+          "name": "Roadmaps",
+          "text": "Group by product, person, priority or status, and export it for a meeting."
+        },
+        {
+          "name": "Milestones",
+          "text": "The dates that matter, and how each one stands."
+        },
+        {
+          "name": "Releases",
+          "text": "Which version brings which request."
+        },
+        {
+          "name": "Dependencies",
+          "text": "See what is waiting for something else before you promise a date."
+        }
+      ]
+    },
+    "scene": {
+      "asked": "requests",
+      "room": "places this year",
+      "requests": [
+        "Pay online",
+        "Track a permit",
+        "Arabic forms",
+        "Book a visit",
+        "Dark colours",
+        "New logo",
+        "Live chat",
+        "Print view",
+        "Sounds"
+      ],
+      "questions": [
+        "Business impact",
+        "Strategic fit",
+        "Urgency",
+        "Risk"
+      ],
+      "score": "Score",
+      "line": "Room for four",
+      "quarters": [
+        "Winter",
+        "Spring",
+        "Summer",
+        "Autumn",
+        "Next year"
+      ],
+      "law": "New fee law",
+      "fresh": "New",
+      "delivered": "Delivered",
+      "next": "Next",
+      "kept": "delivered"
+    }
+  },
+  "ideas": {
+    "meta": {
+      "title": "Ideas in Catalyst",
+      "description": "Collect ideas from everyone, find the ones worth doing, and tell people what happened to theirs."
+    },
+    "stage": {
+      "label": "One idea from the front desk gathers votes, is scored, approved and delivered.",
+      "title": "Send people a message",
+      "items": [
+        "Votes",
+        "Value and effort",
+        "Decision",
+        "Delivered"
+      ]
+    },
+    "marks": [
+      "One idea",
+      "The votes",
+      "The same idea",
+      "Value and effort",
+      "The decision",
+      "What changed"
+    ],
+    "steps": [
+      {
+        "label": "Ideas",
+        "title": "The best idea came from the front desk.",
+        "body": "Forty times a day, someone asks Huda the same thing: “Where is my permit?” One morning she writes three lines in Catalyst. What if we sent people a message?"
+      },
+      {
+        "label": "The votes",
+        "title": "It turns out she was not alone.",
+        "body": "Colleagues find her idea and vote. They also say how much it matters: critical, important or nice to have. By Thursday, 46 people have spoken up."
+      },
+      {
+        "label": "The same idea",
+        "title": "Three people wrote it. It is one idea.",
+        "body": "Two others had asked for the same thing in different words. The reviewer merges them, so their votes and comments count together."
+      },
+      {
+        "label": "Value and effort",
+        "title": "Worth a lot. Quick to do.",
+        "body": "Each idea is scored twice: how much it is worth, and how much work it takes. On the chart, the quick wins stand apart from the money pits."
+      },
+      {
+        "label": "The decision",
+        "title": "A yes, with a reason. A no gets one too.",
+        "body": "Huda’s idea is approved. Others are declined or parked for later. Every decision keeps its reason, so people keep sharing ideas."
+      },
+      {
+        "label": "What changed",
+        "title": "Now people ask her about other things.",
+        "body": "The idea became a request, the request became work, and the messages went out. The same question used to come 40 times a day. Now it comes 6 times."
+      }
+    ],
+    "inside": {
+      "title": "What you get in Ideas",
+      "points": [
+        {
+          "name": "Easy to send",
+          "text": "A title and a few lines are enough. Say if it is a problem, a chance or an improvement."
+        },
+        {
+          "name": "Votes that say more",
+          "text": "People vote and tell you how much it matters to them."
+        },
+        {
+          "name": "Merge the repeats",
+          "text": "Join ideas that say the same thing, and keep everyone’s support."
+        },
+        {
+          "name": "Value and effort chart",
+          "text": "Quick wins, big bets, fill-ins and money pits, at a glance."
+        },
+        {
+          "name": "Clear decisions",
+          "text": "Approved, declined or parked, always with a reason."
+        },
+        {
+          "name": "From idea to work",
+          "text": "Turn an approved idea into a business request with one step."
+        }
+      ]
+    },
+    "scene": {
+      "idea": "Send people a message",
+      "by": "Huda, front desk",
+      "votes": "votes",
+      "weights": [
+        "Critical",
+        "Important",
+        "Nice to have"
+      ],
+      "twins": [
+        "Text when it is ready",
+        "Permit alerts"
+      ],
+      "merged": "Merged",
+      "value": "Value",
+      "effort": "Effort",
+      "fields": [
+        "Quick wins",
+        "Big bets",
+        "Fill-ins",
+        "Money pits"
+      ],
+      "stages": [
+        "Submitted",
+        "Screening",
+        "Evaluation",
+        "Approved"
+      ],
+      "reasonTitle": "Why",
+      "reason": "Fewer questions, and quick to build",
+      "delivered": "Delivered",
+      "asked": "Times asked in a day",
+      "months": [
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul"
+      ]
+    }
+  },
+  "tests": {
+    "meta": {
+      "title": "Tests in Catalyst",
+      "description": "Know what was checked, what failed and what nobody tested, before you go live."
+    },
+    "stage": {
+      "label": "A wall of checks: one fails, is fixed and passes, and a missing test is found.",
+      "title": "96 checks",
+      "items": [
+        "95 passed",
+        "1 failed"
+      ]
+    },
+    "marks": [
+      "One red tile",
+      "The failed step",
+      "The defect",
+      "The next run",
+      "The gap",
+      "Ready"
+    ],
+    "steps": [
+      {
+        "label": "Tests",
+        "title": "95 say yes. One says no.",
+        "body": "Each tile is one check on the new payment page. It goes live tomorrow. Would you rather hear about the red one tonight, or from the public?"
+      },
+      {
+        "label": "The failed step",
+        "title": "Step three. It charges people twice.",
+        "body": "A test case is a list of steps, each with what should happen. The tester writes down what really happened. That gap is the whole problem, in one line."
+      },
+      {
+        "label": "The defect",
+        "title": "No long email. One defect.",
+        "body": "The tester logs it from the failed step, so the developer gets the steps, the proof and the test itself. It has an owner and a severity from the first minute."
+      },
+      {
+        "label": "The next run",
+        "title": "Fixed is a claim. Passed is a fact.",
+        "body": "The same checks run again. 71 passed the first time, then 88, then 95. This time it is all 96. Every run is kept, so you can see how you got here."
+      },
+      {
+        "label": "The gap",
+        "title": "What did nobody test?",
+        "body": "All green can still hide a hole. Coverage puts each requirement beside its tests, and “Refund a payment” has none. That is the one that would have hurt."
+      },
+      {
+        "label": "Ready",
+        "title": "Four more checks. Now it is ready.",
+        "body": "The team writes the missing tests and runs them. 100 out of 100. “Are we ready?” is no longer a feeling in a meeting. It is a number."
+      }
+    ],
+    "inside": {
+      "title": "What you get in Tests",
+      "points": [
+        {
+          "name": "Test library",
+          "text": "Cases in folders, with steps, test data and what should happen."
+        },
+        {
+          "name": "Plans and cycles",
+          "text": "Choose what to run for a sprint or a release, and who runs it."
+        },
+        {
+          "name": "Defects",
+          "text": "Log one from a failed run, and it stays linked to its test."
+        },
+        {
+          "name": "Coverage",
+          "text": "Each requirement beside its tests, with the gaps in plain sight."
+        },
+        {
+          "name": "Reports",
+          "text": "Release readiness, defect trends and how each sprint is doing."
+        },
+        {
+          "name": "A head start",
+          "text": "Let AI draft test cases from a requirement, then review and edit them."
+        }
+      ]
+    },
+    "scene": {
+      "passed": "passed",
+      "failed": "failed",
+      "inRuns": "Checks passed in each run",
+      "caseName": "Pay with a card",
+      "steps": [
+        "Open the payment page",
+        "Enter the card",
+        "Press Pay once"
+      ],
+      "expected": "Expected: one payment",
+      "actual": "Actual: two payments",
+      "defectName": "Card is charged twice",
+      "owner": "Omar",
+      "high": "High",
+      "fromTest": "From: Pay with a card, step 3",
+      "runs": [
+        "Run 1",
+        "Run 2",
+        "Run 3",
+        "Run 4"
+      ],
+      "requirements": [
+        "Pay a fee",
+        "Get a receipt",
+        "See old payments",
+        "Arabic screens",
+        "Refund a payment"
+      ],
+      "none": "No tests",
+      "ready": "Ready"
+    }
+  },
+  "releases": {
+    "meta": {
+      "title": "Releases in Catalyst",
+      "description": "Plan the date, collect the sign-offs, follow the steps and keep a record of the whole night."
+    },
+    "stage": {
+      "label": "One release evening: sign-offs, the calendar, the steps, a problem, and going live.",
+      "title": "Release 2.0",
+      "items": [
+        "Sign-offs",
+        "Calendar",
+        "Six steps",
+        "Live"
+      ]
+    },
+    "marks": [
+      "The package",
+      "The sign-offs",
+      "The calendar",
+      "The steps",
+      "The problem",
+      "Live"
+    ],
+    "steps": [
+      {
+        "label": "Releases",
+        "title": "Tonight, it goes live.",
+        "body": "Six changes from three teams, packed as one release. A thousand small things could go wrong. The difference is that tonight, everyone has the same plan."
+      },
+      {
+        "label": "18:00",
+        "title": "Three people must say yes.",
+        "body": "Quality, security and the business each sign off here. No chasing on the phone: you can see who has answered, and who everyone is waiting for."
+      },
+      {
+        "label": "19:00",
+        "title": "Are we allowed to do it today?",
+        "body": "Some days are frozen, like the end of the financial year, and nothing may change then. The calendar knows them. Thursday is free."
+      },
+      {
+        "label": "21:00",
+        "title": "Six steps, in order, each with a clock.",
+        "body": "The team follows a runbook: who does what, and how long it should take. It is written before the evening starts, when everyone is calm."
+      },
+      {
+        "label": "21:41",
+        "title": "Step four fails.",
+        "body": "Nobody panics, because the way back was planned too. The step is undone, fixed and run again. It costs 16 minutes, not the whole night."
+      },
+      {
+        "label": "22:24",
+        "title": "Live. And you can replay the night.",
+        "body": "70 minutes were planned, and it took 84. Every step, name and proof is kept. Next time, step four gets more time."
+      }
+    ],
+    "inside": {
+      "title": "What you get in Releases",
+      "points": [
+        {
+          "name": "Release calendar",
+          "text": "Every release and change, with its date and how it stands."
+        },
+        {
+          "name": "Sign-offs",
+          "text": "Who must approve, who has, and a queue for the ones still open."
+        },
+        {
+          "name": "Freeze windows",
+          "text": "Mark the days when nothing may change."
+        },
+        {
+          "name": "Runbooks",
+          "text": "Ordered steps with owners, times and proof. Start from a template."
+        },
+        {
+          "name": "Changes",
+          "text": "See everything in a release, down to the work items behind it."
+        },
+        {
+          "name": "Replay",
+          "text": "Go through a past night step by step, planned beside actual."
+        }
+      ]
+    },
+    "scene": {
+      "name": "Release 2.0",
+      "changes": [
+        "Pay online",
+        "Receipts",
+        "Refunds",
+        "Arabic text",
+        "Faster search",
+        "New help page"
+      ],
+      "gates": [
+        "Quality",
+        "Security",
+        "Business"
+      ],
+      "wait": "Waiting",
+      "yes": "Approved",
+      "month": "March",
+      "days": [
+        "S",
+        "M",
+        "T",
+        "W",
+        "T",
+        "F",
+        "S"
+      ],
+      "frozen": "Frozen",
+      "tonight": "Tonight",
+      "runbook": [
+        "Back up the data",
+        "Close the old page",
+        "Update the database",
+        "Switch the payments",
+        "Check with a real card",
+        "Open the new page"
+      ],
+      "planned": "Planned minutes",
+      "actual": "Actual minutes",
+      "failed": "Failed",
+      "live": "Live"
+    }
+  },
+  "incidents": {
+    "meta": {
+      "title": "Incidents in Catalyst",
+      "description": "One owner, one clock and one place to follow it, from the first alarm to the lasting fix."
+    },
+    "stage": {
+      "label": "Payments stop at night. The incident gets an owner and a clock, the cause is found and it is fixed.",
+      "title": "Payments have stopped",
+      "items": [
+        "Owner",
+        "Clock",
+        "Cause",
+        "Fix"
+      ]
+    },
+    "marks": [
+      "The alarm",
+      "The clock",
+      "The owner",
+      "The cause",
+      "Fixed",
+      "The lasting fix"
+    ],
+    "steps": [
+      {
+        "label": "Incidents",
+        "title": "02:14. Payments stop.",
+        "body": "Most of the city is asleep, but not everyone. Someone is trying to pay for a permit and cannot. This is the moment when a team needs order, not a group chat."
+      },
+      {
+        "label": "02:15",
+        "title": "The clock starts.",
+        "body": "The incident is marked critical, and that sets the targets: answer within 15 minutes, fix within 4 hours. Nobody has to remember the rules at two in the morning."
+      },
+      {
+        "label": "02:19",
+        "title": "Lina has it.",
+        "body": "One owner, after five minutes. The others can follow, add what they see, and go back to sleep if they are not needed. Nobody asks “who is on this?”"
+      },
+      {
+        "label": "02:40",
+        "title": "What changed just before?",
+        "body": "The incident is linked to the work around it. A setting was changed at 02:05, nine minutes before the alarm. That is where Lina looks first."
+      },
+      {
+        "label": "03:31",
+        "title": "Payments are back.",
+        "body": "She puts the old setting back, and the line climbs again. 1 hour and 17 minutes, out of 4 hours. What she did is written down, while she still remembers it."
+      },
+      {
+        "label": "The next morning",
+        "title": "A quick fix is not the end.",
+        "body": "Lina turns the incident into work for the team, so the setting gets a safety check of its own. The numbers in the next months tell you if it worked."
+      }
+    ],
+    "inside": {
+      "title": "What you get in Incidents",
+      "points": [
+        {
+          "name": "Severity and targets",
+          "text": "How serious it is decides how fast to answer and how fast to fix."
+        },
+        {
+          "name": "One place to follow",
+          "text": "Status, owner, comments and files in one view."
+        },
+        {
+          "name": "Boards",
+          "text": "See every open incident, and the ones running out of time."
+        },
+        {
+          "name": "Committee approval",
+          "text": "For the big ones, ask the right people to decide."
+        },
+        {
+          "name": "From incident to work",
+          "text": "Turn it into a story or an epic, so the real cause gets fixed."
+        },
+        {
+          "name": "Analytics",
+          "text": "How many, how old, how fast, and what needs attention."
+        }
+      ]
+    },
+    "scene": {
+      "name": "Payments have stopped",
+      "critical": "Critical",
+      "resolved": "Resolved",
+      "rate": "Payments in a minute",
+      "answer": "Answer in 15 min",
+      "fix": "Fix in 4 hours",
+      "owner": "Lina",
+      "role": "Owner",
+      "followers": [
+        "Sara",
+        "Omar",
+        "Huda",
+        "Yousef"
+      ],
+      "events": [
+        {
+          "time": "00:30",
+          "name": "Backup"
+        },
+        {
+          "time": "02:05",
+          "name": "Setting changed"
+        },
+        {
+          "time": "02:14",
+          "name": "Alarm"
+        }
+      ],
+      "minutes": "9 minutes",
+      "work": "Add a check for settings",
+      "workType": "Story",
+      "month": "Payment incidents in a month",
+      "months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun"
+      ]
+    }
+  },
+  "tasks": {
+    "meta": {
+      "title": "Tasks in Catalyst",
+      "description": "See who has too much, share the work fairly and finish the week without chasing people."
+    },
+    "stage": {
+      "label": "Twenty tasks are shared out fairly between four people and finished by Thursday.",
+      "title": "20 tasks, 4 people",
+      "items": [
+        "Sara",
+        "Omar",
+        "Lina",
+        "Fahad"
+      ]
+    },
+    "marks": [
+      "Sunday morning",
+      "The week",
+      "Fair shares",
+      "One task",
+      "Overdue",
+      "Thursday"
+    ],
+    "steps": [
+      {
+        "label": "Tasks",
+        "title": "Sunday, 9:00. Omar has nine tasks.",
+        "body": "Fahad has two. Nobody planned it that way, and nobody is being lazy. The work was handed out in messages, so no one could see the whole pile."
+      },
+      {
+        "label": "The week",
+        "title": "A full day has a line.",
+        "body": "The calendar shows each person’s week. When someone has more than a day can hold, it turns red. Omar’s Sunday is not a feeling any more. It is on the screen."
+      },
+      {
+        "label": "Fair shares",
+        "title": "So the work moves, not the deadline.",
+        "body": "Four tasks go from Omar to people who have room, and one from Lina. It takes a minute. Everyone now has five."
+      },
+      {
+        "label": "One task",
+        "title": "Everything it needs is on it.",
+        "body": "The date, the owner, a short checklist, and a link to the work it belongs to. Sara can start without asking anyone what it means."
+      },
+      {
+        "label": "Overdue",
+        "title": "Late work gets less each day.",
+        "body": "Five tasks were overdue on Sunday. Then four, two, one. On Thursday there are none. The team did not work longer. It worked on the right things."
+      },
+      {
+        "label": "Thursday",
+        "title": "Thursday, 15:00. Nothing left to chase.",
+        "body": "Twenty out of twenty. The weekly summary writes itself from what was done, so the last hour of the week is not spent on a report."
+      }
+    ],
+    "inside": {
+      "title": "What you get in Tasks",
+      "points": [
+        {
+          "name": "Four ways to look",
+          "text": "The same tasks as a board, a list, a calendar or a timeline."
+        },
+        {
+          "name": "Team workload",
+          "text": "See who is full and who has room before you hand out more."
+        },
+        {
+          "name": "Checklists",
+          "text": "Small steps inside a task, ticked off as you go."
+        },
+        {
+          "name": "Workstreams",
+          "text": "Group tasks by area, and see how healthy each one is."
+        },
+        {
+          "name": "Links",
+          "text": "Tie a task to a story, an incident, a release or a test."
+        },
+        {
+          "name": "Summaries",
+          "text": "What was done today, this week and this month."
+        }
+      ]
+    },
+    "scene": {
+      "people": [
+        "Sara",
+        "Omar",
+        "Lina",
+        "Fahad"
+      ],
+      "overdue": "overdue",
+      "days": [
+        "Sun",
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu"
+      ],
+      "full": "A full day",
+      "task": "Call the print shop",
+      "due": "Due Tuesday",
+      "owner": "Sara",
+      "checks": [
+        "Ask for the price",
+        "Check the paper size",
+        "Order 500 cards",
+        "Tell the front desk"
+      ],
+      "linked": "Belongs to: New permit cards",
+      "late": "Overdue tasks",
+      "done": "done",
+      "streams": [
+        "Permits",
+        "Service centre",
+        "Website"
+      ],
+      "healthy": "Healthy"
+    }
+  },
+  "folio": {
+    "meta": {
+      "title": "Folio, the wiki in Catalyst",
+      "description": "Keep what the team knows beside the work it explains, easy to find, in Arabic and English."
+    },
+    "stage": {
+      "label": "A question is asked. One page answers it, linked to its work, with every version kept.",
+      "title": "Why do we ask for two photos?",
+      "items": [
+        "Search",
+        "The page",
+        "Its versions",
+        "Arabic and English"
+      ]
+    },
+    "marks": [
+      "The question",
+      "The answer",
+      "The links",
+      "Writing together",
+      "The versions",
+      "Two languages"
+    ],
+    "steps": [
+      {
+        "label": "Folio, the wiki",
+        "title": "“Why do we ask for two photos?”",
+        "body": "A new colleague asks on her first day. Everyone knows the rule. Nobody knows the reason. The person who made it left a year ago."
+      },
+      {
+        "label": "The answer",
+        "title": "She types the question. The page is there.",
+        "body": "One search goes through every page the team has written. The decision is on top: one photo is for the card, and one is for the file."
+      },
+      {
+        "label": "The links",
+        "title": "A page that knows its work.",
+        "body": "It is linked to the project, the story and the release where the rule began. Go from the page to the work, or from the work to the page."
+      },
+      {
+        "label": "Writing together",
+        "title": "She adds what she learned.",
+        "body": "Text, tables, pictures, or a small database with its own board and calendar. You can see who else is on the page while you write."
+      },
+      {
+        "label": "The versions",
+        "title": "What did it say before?",
+        "body": "Every version is kept. Open last year’s page, see what was different, and go back to it if you need to. Nothing is lost by improving it."
+      },
+      {
+        "label": "Two languages",
+        "title": "The next person reads it in Arabic.",
+        "body": "The page can be translated between Arabic and English, and the layout turns with it. The answer stays, long after the people who wrote it."
+      }
+    ],
+    "inside": {
+      "title": "What you get in Folio",
+      "points": [
+        {
+          "name": "Workspaces and pages",
+          "text": "A space for each team, with pages inside pages."
+        },
+        {
+          "name": "Search",
+          "text": "Find a page by its words, from one box."
+        },
+        {
+          "name": "Databases",
+          "text": "A table, board, list, calendar or gallery inside a page."
+        },
+        {
+          "name": "Version history",
+          "text": "See what changed, and bring an old version back."
+        },
+        {
+          "name": "Pages to stories",
+          "text": "Turn a written plan into stories for the team."
+        },
+        {
+          "name": "Take it with you",
+          "text": "Export a page as PDF, HTML or Markdown."
+        }
+      ]
+    },
+    "scene": {
+      "query": "Why do we ask for two photos?",
+      "pages": [
+        "Opening hours",
+        "Fees, 2026",
+        "Two photos: why",
+        "Holiday cover",
+        "Phone script"
+      ],
+      "answer": "One for the card, one for the file.",
+      "links": [
+        {
+          "type": "Project",
+          "name": "New permit cards"
+        },
+        {
+          "type": "Story",
+          "name": "Upload a photo"
+        },
+        {
+          "type": "Release",
+          "name": "Release 1.4"
+        }
+      ],
+      "heading": "Two photos: why",
+      "callout": "Since May, a phone photo is fine.",
+      "table": [
+        "Size",
+        "Colour",
+        "Age"
+      ],
+      "writers": [
+        "Mona",
+        "Yousef"
+      ],
+      "versions": [
+        "Version 1",
+        "Version 2",
+        "Version 3",
+        "Now"
+      ],
+      "arabic": "صورتان: لماذا؟",
+      "arabicAnswer": "واحدة للبطاقة، وواحدة للملف.",
+      "english": "English",
+      "arabicName": "العربية"
+    }
+  }
+}

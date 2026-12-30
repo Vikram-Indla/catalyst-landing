@@ -5,4 +5,6 @@ export const pen = {
   measureText: (text: string) => ({ width: text.length * 40 }),
   fillText: vi.fn<(text: string, x: number, y: number) => void>(),
   clearRect: vi.fn(),
+  scale: vi.fn(),
+  fill: vi.fn(),
 };

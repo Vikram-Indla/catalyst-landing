@@ -23,7 +23,8 @@ function fontOf(weight: number): string {
   return [weight, `${letters}px`, family === "" ? "sans-serif" : family].join(" ");
 }
 
-function textureOf(canvas: HTMLCanvasElement): CanvasTexture {
+/** A picture for the graphics card that stays sharp from afar and from the side. */
+export function textureOf(canvas: HTMLCanvasElement): CanvasTexture {
   const texture = new CanvasTexture(canvas);
   texture.minFilter = LinearMipmapLinearFilter;
   texture.magFilter = LinearFilter;
@@ -32,7 +33,8 @@ function textureOf(canvas: HTMLCanvasElement): CanvasTexture {
   return texture;
 }
 
-function materialOf(texture: CanvasTexture): MeshBasicMaterial {
+/** A material that shows only the shape in a picture, in a colour of its own. */
+export function materialOf(texture: CanvasTexture): MeshBasicMaterial {
   const material = new MeshBasicMaterial({
     map: texture,
     transparent: true,

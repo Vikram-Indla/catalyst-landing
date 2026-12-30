@@ -12,10 +12,10 @@ import {
   standingOf,
   todayAt,
 } from "@/features/story/logic/projects";
-import { restOf } from "@/features/story/logic/steps";
+import { strataTime } from "@/features/story/logic/steps";
 import { messagesFor } from "@/shared/i18n/messages";
 
-const [claimed, shown, fixed] = [restOf(3), restOf(5), restOf(6)];
+const [claimed, shown, fixed] = [strataTime.restOf(3), strataTime.restOf(5), strataTime.restOf(6)];
 
 it("has a name for every project", () => {
   expect(messagesFor("en").opening.goal.work).toHaveLength(projectCount);

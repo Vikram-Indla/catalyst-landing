@@ -2,7 +2,7 @@ import { afterEach, beforeEach, vi } from "vitest";
 
 import { followScroll, scrollToModule } from "@/features/story/logic/follow-scroll";
 import { story } from "@/features/story/logic/state";
-import { restOf, shareOf, storyLength, timeAt } from "@/features/story/logic/steps";
+import { storyLength, strataTime } from "@/features/story/logic/steps";
 
 const view = window.innerHeight;
 
@@ -33,8 +33,8 @@ it("turns the scroll into the story's time, its words and its marks", () => {
   const root = section();
   const [first, last, firstMark, lastMark] = root.querySelectorAll<HTMLElement>("p, i");
   scrollTo(root, 0.05);
-  const stop = followScroll(root, false);
-  expect(story.target).toBeCloseTo(timeAt(0.05));
+  const stop = followScroll(root, strataTime, false);
+  expect(story.target).toBeCloseTo(strataTime.timeAt(0.05));
   expect(first?.dataset.on).toBe("true");
   expect(firstMark).toHaveAttribute("aria-current", "step");
   scrollTo(root, 1);
@@ -54,9 +54,9 @@ it("turns the scroll into the story's time, its words and its marks", () => {
 it("jumps from moment to moment for a visitor who asks for less motion", () => {
   const root = section();
   scrollTo(root, 0.02);
-  followScroll(root, true)();
+  followScroll(root, strataTime, true)();
   expect(story.isStill).toBe(true);
-  expect(story.target).toBe(restOf(0));
+  expect(story.target).toBe(strataTime.restOf(0));
 });
 
 it("leads to a chapter by its place in the page", () => {
@@ -67,8 +67,8 @@ it("leads to a chapter by its place in the page", () => {
   });
   const tops: (number | undefined)[] = [];
   vi.stubGlobal("scrollTo", ({ top }: ScrollToOptions) => tops.push(top));
-  scrollToModule(root, 0);
-  scrollToModule(root, 3);
-  expect(tops[0]).toBeCloseTo(500 + shareOf(0) * 1000, 3);
-  expect(tops[1]).toBeCloseTo(500 + shareOf(3) * 1000, 3);
+  scrollToModule(root, strataTime, 0);
+  scrollToModule(root, strataTime, 3);
+  expect(tops[0]).toBeCloseTo(500 + strataTime.shareOf(0) * 1000, 3);
+  expect(tops[1]).toBeCloseTo(500 + strataTime.shareOf(3) * 1000, 3);
 });

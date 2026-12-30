@@ -3,16 +3,6 @@
   "body": "The modules share one set of work item types, one view of people and capacity, and one place to shape it all to your organisation.",
   "dailyLabel": "Everyday hubs",
   "dailyBody": "Where the teams work, each hub with its own screens, next to STRATA.",
-  "daily": [
-    "Projects",
-    "Products",
-    "Ideas",
-    "Tests",
-    "Releases",
-    "Incidents",
-    "Tasks",
-    "Folio"
-  ],
   "typesLabel": "Work item types",
   "typesBody": "Work breaks down the way delivery teams expect, and each type keeps its own workflow.",
   "types": [

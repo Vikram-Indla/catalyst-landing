@@ -1,16 +1,9 @@
-import { nth } from "@/shared/functions/list/list";
-
-import { clamp01, lerp, ramp } from "./easing";
+import { Timeline } from "./timeline";
 
 /** The story's length, in its own time. */
 export const storyLength = 11;
 
-/**
- * When each step's words appear, which chapter it belongs to (0 to 3 are STRATA's four parts, 4 is the everyday work and
- * 5 the result), and the moment that stands for it when motion is reduced. The words themselves are `steps` in
- * `messages/<language>/story.json`.
- */
-export const steps = [
+const steps = [
   { at: 0, module: 0, rest: 0.5 },
   { at: 0.95, module: 0, rest: 1.5 },
   { at: 1.6, module: 0, rest: 1.8 },
@@ -30,47 +23,9 @@ export const steps = [
   { at: 9.98, module: 5, rest: storyLength },
 ] as const;
 
-const settled = 0.55;
-const leaving = 0.82;
-
 /**
- * The story's time at a share of the scroll. Every step gets the same length of scrolling: its picture forms, then all
- * but stands still while its words are read, and then it makes way for the next.
+ * When each step's words appear, which chapter it belongs to (0 to 3 are STRATA's four parts, 4 is the everyday work and
+ * 5 the result), and the moment that stands for it when motion is reduced. The words themselves are `steps` in
+ * `messages/<language>/story.json`.
  */
-export function timeAt(share: number): number {
-  const place = clamp01(share) * steps.length;
-  const index = Math.min(steps.length - 1, Math.floor(place));
-  const { at, rest } = nth(steps, index);
-  const next = steps[index + 1]?.at ?? storyLength;
-  const k = place - index;
-  const still = lerp(rest, next, 0.12);
-  if (k < settled) return lerp(at, rest, k / settled);
-  if (k < leaving) return lerp(rest, still, ramp(k, settled, leaving));
-  return lerp(still, next, ramp(k, leaving, 1));
-}
-
-/** The step whose words are on screen. */
-export function stepAt(t: number): number {
-  return steps.findLastIndex(({ at }) => t >= at);
-}
-
-/** The moment a chapter of the story begins. */
-export function moduleStart(module: number): number {
-  return steps.find((step) => step.module === module)?.at ?? storyLength;
-}
-
-/** How much of a chapter has passed, 0 to 1. */
-export function moduleShare(module: number, t: number): number {
-  return ramp(t, moduleStart(module), moduleStart(module + 1));
-}
-
-/** The moment that stands for a step when motion is reduced. */
-export function restOf(step: number): number {
-  return nth(steps, step).rest;
-}
-
-/** The share of the scroll at which a chapter begins, once its first words are up. */
-export function shareOf(module: number): number {
-  const first = steps.findIndex((step) => step.module === module);
-  return ((first === -1 ? steps.length : first) + 0.1) / steps.length;
-}
+export const strataTime = new Timeline(steps, storyLength);

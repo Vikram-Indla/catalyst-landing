@@ -40,7 +40,7 @@ interface LozengeProps {
 function Lozenge({ state: { text, tone }, size, align }: LozengeProps) {
   const { isRtl } = useSetting();
   const fill = useMade(fills[tone]);
-  const wide = text.length * size * (isRtl ? 0.68 : 0.8) + size * 1.5;
+  const wide = Math.max(4.6, text.length * (isRtl ? 0.68 : 0.8) + 1.5) * size;
   return (
     <group position={[shiftOf(align, wide), 0, 0]}>
       <Slab size={[Math.round(wide * 100) / 100, size * 2.1, 0.03]} round={0.04} material={fill} />
@@ -76,7 +76,7 @@ export function Chip({
   return (
     <group ref={chip} position={at}>
       {states.map((state) => (
-        <Lozenge key={state.text} state={state} size={size} align={align} />
+        <Lozenge key={[state.text, state.tone].join()} state={state} size={size} align={align} />
       ))}
     </group>
   );

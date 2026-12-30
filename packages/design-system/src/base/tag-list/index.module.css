@@ -5,6 +5,7 @@
 }
 
 .item {
+  position: relative;
   display: inline-flex;
   gap: var(--c1-space-075);
   align-items: center;
@@ -14,6 +15,22 @@
   background: var(--c1-elevation-surface);
   border: var(--c1-border-width-default) solid var(--c1-color-border);
   border-radius: var(--c1-radius-full);
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: var(--c1-radius-full);
+}
+
+.item:has(.link):hover {
+  background: var(--c1-color-background-neutral-subtle-hovered);
 }
 
 .icon {
