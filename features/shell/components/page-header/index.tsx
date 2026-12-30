@@ -1,9 +1,8 @@
 import { Brand, ButtonLink, LanguageLink, TopBar } from "@catalyst/design-system";
 import { useMessages } from "next-intl";
 
-import { config } from "@/server/config";
 import { hubLooks, hubPath, type HubSlug, hubSlugs } from "@/shared/functions/hubs/hubs";
-import { sections, site } from "@/shared/functions/site/site";
+import { sections, signInPath, site } from "@/shared/functions/site/site";
 import type { Locale } from "@/shared/i18n/locale";
 
 import { ThemeToggle } from "../theme-toggle";
@@ -36,7 +35,7 @@ export function PageHeader({ locale, hub }: PageHeaderProps) {
         { href: `/${locale}#${sections.plans}`, label: nav.plans },
         { href: `/${locale}#${sections.questions}`, label: nav.questions },
       ]}
-      signIn={{ href: config.signInUrl, label: nav.signIn }}
+      signIn={{ href: signInPath, label: nav.signIn }}
       brand={<Brand name={site.name} href={`/${locale}`} label={nav.home} />}
       tools={
         <>

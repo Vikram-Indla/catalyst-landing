@@ -36,3 +36,28 @@ test("opens in English when no language is asked for", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/(en|ar)$/);
 });
+
+test("forwards sign-in to the address the host was given", async ({
+  page,
+  request,
+  locale,
+  words,
+}) => {
+  await page.goto(`/${locale}`);
+  for (const link of await page.getByRole("link", { name: words.shell.nav.signIn }).all())
+    await expect(link).toHaveAttribute("href", "/sign-in");
+  const answer = await request.get("/sign-in", { maxRedirects: 0 });
+  expect(answer.status()).toBe(307);
+  expect(answer.headers().location).toBe("https://app.example.com/sign-in");
+});
+
+test("shows the whole page before any script runs", async ({ browser, baseURL, locale }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const place of ["", "/features/tests"]) {
+    await page.goto(`${baseURL}/${locale}${place}`);
+    await expect(page.locator("main h1")).toBeVisible();
+    await expect(page.locator("footer")).toBeVisible();
+  }
+  await context.close();
+});

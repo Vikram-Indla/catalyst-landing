@@ -10,8 +10,7 @@ import {
 } from "@catalyst/design-system";
 import { useMessages } from "next-intl";
 
-import { config } from "@/server/config";
-import { sections } from "@/shared/functions/site/site";
+import { sections, signInPath } from "@/shared/functions/site/site";
 
 import { RequestForm } from "../request-form";
 
@@ -32,7 +31,10 @@ export function RequestSection() {
               </Heading>
               <NumberedSteps items={words.aside} />
               <Text tone="subtle">
-                {words.haveAccount} <TextLink href={config.signInUrl}>{shell.nav.signIn}</TextLink>
+                {words.haveAccount}{" "}
+                <TextLink href={signInPath} isAway>
+                  {shell.nav.signIn}
+                </TextLink>
               </Text>
             </Stack>
           </>

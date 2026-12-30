@@ -35,11 +35,8 @@ interface FrameProps {
 /** The bar with its menu: Escape closes it and gives the focus back, and so does choosing a place. */
 export function Frame(props: FrameProps) {
   const { label, openLabel, closeLabel, menu, links, signIn, brand, tools, action } = props;
-  const { isOpen, setOpen, button } = useOpen();
+  const { isOpen, setOpen, close, button } = useOpen();
   const id = useId();
-  const close = () => {
-    setOpen(false);
-  };
   return (
     <header className={styles.root}>
       <div className={styles.inner}>
@@ -49,13 +46,18 @@ export function Frame(props: FrameProps) {
             <li>
               <Menu {...menu} onPick={close} />
             </li>
-            {[...links, signIn].map(({ href, label: name }) => (
-              <li key={href} data-folded={href === signIn.href}>
+            {links.map(({ href, label: name }) => (
+              <li key={href}>
                 <Link href={href} className={styles.link} onClick={close}>
                   {name}
                 </Link>
               </li>
             ))}
+            <li data-folded="true">
+              <a href={signIn.href} className={styles.link}>
+                {signIn.label}
+              </a>
+            </li>
           </ul>
         </nav>
         <div className={styles.tools}>

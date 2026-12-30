@@ -12,4 +12,10 @@ it("has an arrow only when it stands alone", () => {
     </TextLink>,
   );
   expect(container.querySelector("svg")).toHaveAttribute("data-turned", "true");
+  rerender(
+    <TextLink href="/sign-in" isAway>
+      Sign in
+    </TextLink>,
+  );
+  expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/sign-in");
 });

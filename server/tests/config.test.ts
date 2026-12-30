@@ -9,7 +9,7 @@ it("works on a local copy without any setting", async () => {
   vi.stubEnv("SIGN_IN_URL", undefined);
   vi.stubEnv("SITE_URL", undefined);
   const { config } = await import("@/server/config");
-  expect(config).toEqual({ signInUrl: "/sign-in", siteUrl: "http://localhost:3400" });
+  expect(config).toEqual({ signInUrl: "/", siteUrl: "http://localhost:3400" });
 });
 
 it("takes the addresses of the host", async () => {

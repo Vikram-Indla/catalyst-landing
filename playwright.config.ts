@@ -45,6 +45,7 @@ export default defineConfig({
   projects,
   webServer: {
     command: `npx next start -p ${port}`,
+    env: { SIGN_IN_URL: "https://app.example.com/sign-in" },
     url: `${origin}/en`,
     reuseExistingServer: false,
     timeout: 60_000,

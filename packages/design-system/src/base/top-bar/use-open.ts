@@ -16,5 +16,8 @@ export function useOpen() {
       window.removeEventListener("keydown", onKey);
     };
   }, [isOpen]);
-  return { isOpen, setOpen, button };
+  const close = () => {
+    setOpen(false);
+  };
+  return { isOpen, setOpen, close, button };
 }

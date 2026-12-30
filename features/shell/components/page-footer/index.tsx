@@ -1,9 +1,8 @@
 import { Brand, PageFoot } from "@catalyst/design-system";
 import { useMessages, useTranslations } from "next-intl";
 
-import { config } from "@/server/config";
 import { hubPath, hubSlugs } from "@/shared/functions/hubs/hubs";
-import { sections, site } from "@/shared/functions/site/site";
+import { sections, signInPath, site } from "@/shared/functions/site/site";
 import type { Locale } from "@/shared/i18n/locale";
 
 interface PageFooterProps {
@@ -38,7 +37,7 @@ export function PageFooter({ locale }: PageFooterProps) {
           title: footer.company,
           links: [
             { href: `#${sections.request}`, label: nav.requestAccess },
-            { href: config.signInUrl, label: nav.signIn },
+            { href: signInPath, label: nav.signIn, isAway: true },
             { href: `/${locale}#${sections.questions}`, label: nav.questions },
           ],
         },

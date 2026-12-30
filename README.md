@@ -26,7 +26,8 @@ The browser tests (`npm run test:e2e`), `npm run shots` and `npm run smooth` use
 | --- | --- |
 | Plans, prices, currency, feature lines, the "Sample prices" label | `features/plans/plans.ts` |
 | All other text | `messages/en/*.json` and `messages/ar/*.json`, one file for each part of the page |
-| Sign-in address and site address | `SIGN_IN_URL` and `SITE_URL`, read when the page is built (`server/config.ts`) |
+| Sign-in address | `SIGN_IN_URL`, read when the server starts: a change needs a restart, not a build |
+| Site address | `SITE_URL`, read when the site is built |
 | Where a request for access goes | `features/request-access/logic/adapter.ts` |
 | When things happen in the story of STRATA | `features/story/logic/` (`steps.ts` first) |
 | A hub's story: its words, its numbers, its scene | `messages/<language>/hubs.json`, `features/story/logic/hubs/`, `features/story/scene/hubs/` |
@@ -39,9 +40,18 @@ To edit a price, change `amount` in `plans.ts`. The "Sample prices" label is off
 - **Every price is a sample** (SAR 49 and SAR 99 per user, per month). The feature lines are a first draft.
 - **The request form is not connected.** It checks the details and then says, truthfully, that nothing was sent. Set
   `sender` in `adapter.ts` to a function that delivers the request, and the thank-you message appears on its own.
-- The sign-in link points to `/sign-in` until `SIGN_IN_URL` is set.
+- "Sign in" leads to `/sign-in`, which forwards to `SIGN_IN_URL`. Until that is set it leads back to the first page.
 - Search engines are asked not to list the page (`robots` in `app/[locale]/layout.tsx`). Remove that at launch.
 - Every figure, name and piece of work in the product screen and the stories is an example. None is a customer's.
+
+## Run it in a container
+
+```
+docker build --build-arg SITE_URL=https://<this site> -t catalyst-landing .
+docker run -p 8080:8080 -e SIGN_IN_URL=https://<the app>/sign-in catalyst-landing
+```
+
+The same image runs on Google Cloud Run. To change the sign-in address there, change `SIGN_IN_URL` on the service.
 
 ## How the code is arranged
 

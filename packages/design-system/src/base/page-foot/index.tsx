@@ -5,7 +5,11 @@ import styles from "./index.module.css";
 
 interface LinkGroup {
   readonly title: string;
-  readonly links: readonly { readonly href: string; readonly label: string }[];
+  readonly links: readonly {
+    readonly href: string;
+    readonly label: string;
+    readonly isAway?: boolean | undefined;
+  }[];
 }
 
 interface PageFootProps {
@@ -29,8 +33,8 @@ export function PageFoot({ brand, tagline, groups, rights, top }: PageFootProps)
           {groups.map(({ title, links }) => (
             <nav key={title} className={styles.group} aria-label={title}>
               <h2 className={styles.title}>{title}</h2>
-              {links.map(({ href, label }) => (
-                <TextLink key={href} href={href} look="plain">
+              {links.map(({ href, label, isAway }) => (
+                <TextLink key={href} href={href} look="plain" isAway={isAway}>
                   {label}
                 </TextLink>
               ))}
