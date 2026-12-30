@@ -7,14 +7,13 @@ import styles from "./index.module.css";
 interface PageMessageProps {
   readonly title: string;
   readonly body?: string | undefined;
-  readonly isBusy?: boolean | undefined;
   readonly children?: ReactNode | undefined;
 }
 
-/** A page that has only one thing to say: it is on its way, it is not there, or it broke. */
-export function PageMessage({ title, body, isBusy, children }: PageMessageProps) {
+/** A page that has only one thing to say: it is not there, or it broke. */
+export function PageMessage({ title, body, children }: PageMessageProps) {
   return (
-    <div className={styles.root} role={isBusy ? "status" : undefined} aria-busy={isBusy}>
+    <div className={styles.root}>
       <Heading as="h1" size="card">
         {title}
       </Heading>
