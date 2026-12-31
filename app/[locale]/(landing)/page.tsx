@@ -6,6 +6,7 @@ import { OpeningSection } from "@/features/opening/components/opening-section";
 import { PlansSection } from "@/features/plans/components/plans-section";
 import { QuestionsSection } from "@/features/questions/components/questions-section";
 import { RequestSection } from "@/features/request-access/components/request-section";
+import { SectorsSection } from "@/features/sectors/components/sectors-section";
 import { SecuritySection } from "@/features/security/components/security-section";
 import { PageFooter } from "@/features/shell/components/page-footer";
 import { PageHeader } from "@/features/shell/components/page-header";
@@ -27,6 +28,7 @@ export default async function LandingPage({ params }: PageProps) {
       <PageHeader locale={locale} />
       <Landmark id={sections.main}>
         <OpeningSection />
+        <SectorsSection />
         <StorySection />
         <CoverageSection />
         <SecuritySection />

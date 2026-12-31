@@ -16,8 +16,8 @@
     "reason": "Reads and changes the theme in the browser"
   },
   {
-    "file": "features/story/components/hub-story/story.client.tsx",
-    "reason": "Follows the scroll and draws the hub's 3D scene"
+    "file": "features/story/components/tale-story/story.client.tsx",
+    "reason": "Follows the scroll and draws the 3D scene of a hub or a sector"
   },
   {
     "file": "features/story/components/story-section/story.client.tsx",

@@ -1,4 +1,5 @@
 export { Badge } from "./base/badge";
+export { BeforeAfter } from "./base/before-after";
 export { Brand } from "./base/brand";
 export { Button } from "./base/button";
 export { ButtonLink } from "./base/button-link";

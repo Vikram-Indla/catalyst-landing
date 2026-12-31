@@ -7,3 +7,8 @@ it("ticks each line", () => {
   expect(screen.getByRole("list", { name: "Includes" })).toHaveTextContent("BoardsTests");
   expect(container.querySelectorAll("svg")).toHaveLength(2);
 });
+
+it("can mark what goes wrong instead", () => {
+  render(<TickList mark="worry" items={["Reports are late"]} />);
+  expect(screen.getByRole("list")).toHaveAttribute("data-mark", "worry");
+});

@@ -20,7 +20,8 @@
     "themeDark": "Use dark theme",
     "themeLight": "Use light theme",
     "home": "Catalyst home",
-    "features": "Features"
+    "features": "Features",
+    "sectors": "Industries"
   },
   "footer": {
     "tagline": "Work and strategy management, in one workspace.",
@@ -66,5 +67,19 @@
   "strata": {
     "name": "STRATA",
     "line": "The strategy, from the goal to its result"
+  },
+  "sectors": {
+    "government": {
+      "name": "Government",
+      "line": "One programme, many agencies"
+    },
+    "telecom": {
+      "name": "Telecom",
+      "line": "The licence, the network, the launch"
+    },
+    "banking": {
+      "name": "Banking",
+      "line": "New rules, safe changes, clear proof"
+    }
   }
 }

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 
-import { Story } from "@/features/story/components/hub-story/story.client";
+import { Story } from "@/features/story/components/tale-story/story.client";
 import { messagesFor } from "@/shared/i18n/messages";
 
 it("leads to a step from its mark", async () => {
@@ -10,7 +10,7 @@ it("leads to a step from its mark", async () => {
   const { hubs } = messagesFor("en");
   render(
     <Story
-      hub="tests"
+      tale="tests"
       label="Tests"
       hint="Scroll down"
       told={hubs.tests}

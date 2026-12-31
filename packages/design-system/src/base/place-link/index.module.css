@@ -16,6 +16,10 @@
   background: var(--c1-color-background-selected);
 }
 
+.root[data-look="plain"] {
+  padding: 0;
+}
+
 .root[data-look="card"] {
   padding: var(--c1-space-200);
   background: var(--c1-elevation-surface);

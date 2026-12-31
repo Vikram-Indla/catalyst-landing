@@ -6,6 +6,9 @@ The public pages for Catalyst, in English and Arabic (right to left), light and 
   parts of STRATA, then what is around it, security, plans, questions and a request-access form.
 - `/features/<name>`: one page for each other hub (projects, products, ideas, tests, releases, incidents, tasks and
   folio), each with a 3D story of its own. The "Features" menu in the top bar leads to them.
+- `/industries/<name>`: one page for each kind of organisation (government, telecom, banking), with its own 3D story and
+  its usual problems, each shown as it is today and as it is with Catalyst. The first page asks "Where do you work?" and
+  the "Industries" menu leads to them too.
 
 It is a project of its own, so three.js never enters the main app.
 
@@ -31,6 +34,8 @@ The browser tests (`npm run test:e2e`), `npm run shots` and `npm run smooth` use
 | Where a request for access goes | `features/request-access/logic/adapter.ts` |
 | When things happen in the story of STRATA | `features/story/logic/` (`steps.ts` first) |
 | A hub's story: its words, its numbers, its scene | `messages/<language>/hubs.json`, `features/story/logic/hubs/`, `features/story/scene/hubs/` |
+| An industry's page: its problems, its story | `messages/<language>/sectors.json`, `features/sectors/`, `features/story/logic/sectors/`, `features/story/scene/sectors/` |
+| Which industries there are, their icons and colours | `shared/functions/sectors/sectors.ts` |
 | Which hubs there are, their icons and colours | `shared/functions/hubs/hubs.ts` |
 
 To edit a price, change `amount` in `plans.ts`. The "Sample prices" label is off; set `showSampleLabel` to `true` to show it.

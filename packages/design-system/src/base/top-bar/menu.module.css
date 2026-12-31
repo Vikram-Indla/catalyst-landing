@@ -68,6 +68,11 @@
   box-shadow: var(--c1-elevation-shadow-overlay);
 }
 
+.list[data-few="true"] {
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: calc(var(--c1-page-menu) * 0.6);
+}
+
 @media (max-width: 1279px) {
   .button {
     display: none;
@@ -95,7 +100,9 @@
     border-block-end: var(--c1-border-width-default) solid var(--c1-color-border);
   }
 
-  .list {
+  .list,
+  .list[data-few="true"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     inline-size: auto;
     padding: 0;
     background: none;

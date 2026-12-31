@@ -21,6 +21,7 @@ interface MenuProps {
   readonly onPick: () => void;
 }
 
+const few = 4;
 const isMouse = (event: Event) => "pointerType" in event && event.pointerType === "mouse";
 
 function usePanel() {
@@ -86,7 +87,7 @@ export function Menu({ label, places, onPick }: MenuProps) {
       </button>
       <p className={styles.title}>{label}</p>
       <div id={id} className={styles.panel} data-open={isOpen}>
-        <ul className={styles.list} aria-label={label}>
+        <ul className={styles.list} aria-label={label} data-few={places.length < few}>
           {places.map((place) => (
             <li key={place.href}>
               <PlaceLink {...place} onPick={pick} />

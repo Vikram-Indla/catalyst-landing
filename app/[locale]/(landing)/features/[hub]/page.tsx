@@ -7,7 +7,7 @@ import { OthersSection } from "@/features/hubs/components/others-section";
 import { RequestSection } from "@/features/request-access/components/request-section";
 import { PageFooter } from "@/features/shell/components/page-footer";
 import { PageHeader } from "@/features/shell/components/page-header";
-import { HubStory } from "@/features/story/components/hub-story";
+import { TaleStory } from "@/features/story/components/tale-story";
 import { hubPath, hubSlugs, isHub } from "@/shared/functions/hubs/hubs";
 import { sections } from "@/shared/functions/site/site";
 import { isLocale } from "@/shared/i18n/locale";
@@ -40,9 +40,9 @@ export default async function HubPage({ params }: PageProps) {
   return (
     <Page>
       <SkipLink href={`#${sections.main}`}>{messagesFor(locale).shell.nav.skip}</SkipLink>
-      <PageHeader locale={locale} hub={hub} />
+      <PageHeader locale={locale} path={hubPath(hub)} />
       <Landmark id={sections.main}>
-        <HubStory hub={hub} />
+        <TaleStory tale={hub} />
         <InsideSection hub={hub} />
         <OthersSection hub={hub} />
         <RequestSection />
