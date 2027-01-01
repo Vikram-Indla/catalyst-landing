@@ -2,6 +2,8 @@ import { formatNumber, formatTenths } from "@catalyst/design-system";
 import { useEffect } from "react";
 import type { Mesh } from "three";
 
+import { figuresIn } from "@/shared/functions/figures/figures";
+
 import { type Align, Inscription, shiftOf } from "../kit/ink";
 import type { Ink } from "../kit/palette";
 import { useSetting } from "../kit/setting";
@@ -43,7 +45,7 @@ export function Count({
     });
   }, [inscription]);
   const figure = useAct<Mesh>((_, t) => {
-    const text = written(value(t), hasTenths);
+    const text = figuresIn(isRtl ? "ar" : "en", written(value(t), hasTenths));
     const weight = isSentence ? 450 : 653;
     inscription.write({ text, weight, align, isRtl: isSentence && isRtl }, ink);
   });

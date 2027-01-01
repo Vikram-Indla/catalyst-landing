@@ -17,7 +17,7 @@ const custom: Plan = {
 
 it("puts the currency where each language puts it", () => {
   expect(priceText(fixed, "en")).toBe("SAR 1,250");
-  expect(priceText(fixed, "ar")).toBe("1,250 ر.س");
+  expect(priceText(fixed, "ar")).toBe("١٬٢٥٠ ر.س");
   expect(priceNote(fixed, "en")).toBe("per user, per month");
 });
 

@@ -18,6 +18,7 @@ import enSecurity from "@/messages/en/security.json" with { type: "json" };
 import enShell from "@/messages/en/shell.json" with { type: "json" };
 import enStates from "@/messages/en/states.json" with { type: "json" };
 import enStory from "@/messages/en/story.json" with { type: "json" };
+import { figuresIn } from "@/shared/functions/figures/figures";
 
 import type { Locale } from "./locale";
 
@@ -50,7 +51,17 @@ const ar: Messages = {
   story: arStory,
 };
 
-/** Every word of one locale. */
+function withFigures<Words>(words: Words): Words;
+function withFigures(words: unknown): unknown {
+  if (typeof words === "string") return figuresIn("ar", words);
+  if (Array.isArray(words)) return words.map((word) => withFigures<unknown>(word));
+  if (typeof words !== "object" || words === null) return words;
+  return Object.fromEntries(Object.entries(words).map(([key, word]) => [key, withFigures(word)]));
+}
+
+const arabic = withFigures(ar);
+
+/** Every word of one locale, its figures in the digits of that language. */
 export function messagesFor(locale: Locale): Messages {
-  return locale === "ar" ? ar : en;
+  return locale === "ar" ? arabic : en;
 }

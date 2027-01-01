@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Mesh } from "three";
 
+import { figuresIn } from "@/shared/functions/figures/figures";
+
 import { type Align, Inscription, shiftOf } from "../kit/ink";
 import type { Ink } from "../kit/palette";
 import { useSetting } from "../kit/setting";
@@ -48,7 +50,8 @@ export function Label({
   }, []);
   useLayoutEffect(() => {
     inscription.forget();
-    inscription.write({ text, weight, align: "center", isRtl }, ink);
+    const written = figuresIn(isRtl ? "ar" : "en", text);
+    inscription.write({ text: written, weight, align: "center", isRtl }, ink);
     const [asked] = inscription.sizeFor(size);
     const [wide, tall] = inscription.sizeFor(size * Math.min(1, room / asked));
     mesh.current?.scale.set(wide, tall, 1);

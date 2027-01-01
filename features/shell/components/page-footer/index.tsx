@@ -1,6 +1,7 @@
 import { Brand, PageFoot } from "@catalyst/design-system";
 import { useMessages, useTranslations } from "next-intl";
 
+import { figuresIn } from "@/shared/functions/figures/figures";
 import { hubPath, hubSlugs } from "@/shared/functions/hubs/hubs";
 import { sections, signInPath, site } from "@/shared/functions/site/site";
 import type { Locale } from "@/shared/i18n/locale";
@@ -42,7 +43,7 @@ export function PageFooter({ locale }: PageFooterProps) {
           ],
         },
       ]}
-      rights={t("rights", { year: String(site.year) })}
+      rights={t("rights", { year: figuresIn(locale, String(site.year)) })}
       top={{ href: `#${sections.top}`, label: footer.top }}
     />
   );
