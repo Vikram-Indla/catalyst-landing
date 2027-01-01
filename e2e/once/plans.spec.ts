@@ -7,8 +7,8 @@ test("turns a plan over to what it holds, and back", async ({ page, locale, word
   await first.getByRole("button", { name: words.plans.open }).click();
   const back = first.getByRole("button", { name: words.plans.close });
   await expect(back).toBeFocused();
-  await expect(first.getByRole("link")).toHaveCount(0);
+  await expect(first.locator("[inert]")).toContainText(words.plans.open);
   await back.press("Enter");
   await expect(first.getByRole("button", { name: words.plans.open })).toBeFocused();
-  await expect(first.getByRole("link")).toHaveAttribute("href", "#request");
+  await expect(first.locator("[inert]")).toContainText(words.plans.close);
 });
