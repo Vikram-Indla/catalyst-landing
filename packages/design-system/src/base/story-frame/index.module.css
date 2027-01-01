@@ -110,6 +110,14 @@
 }
 
 @media (max-width: 767px) {
+  .root {
+    block-size: calc(var(--c1-page-story) * 1.4);
+  }
+
+  .root[data-page="true"] {
+    block-size: calc(var(--c1-page-story-short) * 1.4);
+  }
+
   .words {
     align-items: start;
     padding-block-start: calc(var(--c1-page-bar) + var(--c1-space-300));

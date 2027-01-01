@@ -1,3 +1,4 @@
+import { paceScroll } from "./pace-scroll";
 import { story } from "./state";
 import type { Timeline } from "./timeline";
 
@@ -22,7 +23,7 @@ function fillMarks(section: HTMLElement, time: Timeline, t: number): void {
 
 /**
  * Follows the scroll through a section: it sets the story's target, shows the words of the step the visitor is at and
- * fills the marks. Returns what stops it.
+ * fills the marks. With motion, the story also keeps its own pace. Returns what stops it.
  */
 export function followScroll(section: HTMLElement, time: Timeline, isStill: boolean): () => void {
   let frame = 0;
@@ -42,9 +43,11 @@ export function followScroll(section: HTMLElement, time: Timeline, isStill: bool
     if (frame === 0) frame = requestAnimationFrame(update);
   };
   update();
+  const stopPace = isStill ? undefined : paceScroll(section, time.count);
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
   return () => {
+    stopPace?.();
     cancelAnimationFrame(frame);
     window.removeEventListener("scroll", schedule);
     window.removeEventListener("resize", schedule);

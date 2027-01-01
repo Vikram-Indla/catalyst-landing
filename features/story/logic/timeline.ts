@@ -22,6 +22,10 @@ export class Timeline {
     readonly length: number,
   ) {}
 
+  get count(): number {
+    return this.steps.length;
+  }
+
   timeAt(share: number): number {
     const place = clamp01(share) * this.steps.length;
     const index = Math.min(this.steps.length - 1, Math.floor(place));

@@ -54,3 +54,27 @@ test("does not load the scene before the page has settled", async ({ page, local
   await expect(page.locator("#story canvas")).toHaveCount(0);
   await expect(page.locator("#story [data-ready]")).toHaveAttribute("data-ready", "false");
 });
+
+test("keeps an unhurried pace under a wheel that never stops", async ({
+  page,
+  locale,
+  isMobile,
+}) => {
+  test.skip(isMobile, "A phone has no wheel");
+  await page.goto(`/${locale}/features/tests`);
+  const placeNow = () =>
+    page.locator("#story").evaluate((story) => {
+      const { top, height } = story.getBoundingClientRect();
+      return { step: (-top / (height - window.innerHeight)) * 6, at: performance.now() / 1000 };
+    });
+  await page.locator("#story").evaluate((story) => {
+    const top = story.getBoundingClientRect().top + window.scrollY + 1;
+    window.scrollTo({ top, behavior: "instant" });
+  });
+  await page.mouse.move(700, 500);
+  const before = await placeNow();
+  for (let turn = 0; turn < 12; turn += 1) await page.mouse.wheel(0, 900);
+  const after = await placeNow();
+  expect(after.step).toBeGreaterThan(before.step);
+  expect(after.step - before.step).toBeLessThan(0.3 + (after.at - before.at) * 0.5);
+});
