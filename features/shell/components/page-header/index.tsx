@@ -1,8 +1,7 @@
 import { Brand, ButtonLink, LanguageLink, TopBar } from "@catalyst/design-system";
 import { useMessages } from "next-intl";
 
-import { hubLooks, hubPath, hubSlugs } from "@/shared/functions/hubs/hubs";
-import { sectorLooks, sectorPath, sectorSlugs } from "@/shared/functions/sectors/sectors";
+import { hubLooks, hubPath, type HubSlug, hubSlugs } from "@/shared/functions/hubs/hubs";
 import { sections, signInPath, site } from "@/shared/functions/site/site";
 import type { Locale } from "@/shared/i18n/locale";
 
@@ -10,43 +9,27 @@ import { ThemeToggle } from "../theme-toggle";
 
 interface PageHeaderProps {
   readonly locale: Locale;
-  readonly path?: string | undefined;
+  readonly hub?: HubSlug | undefined;
 }
 
-function useMenus(locale: Locale, here: string) {
-  const { nav, hubs, sectors } = useMessages().shell;
-  const placeOf = (path: string) => ({ href: `/${locale}${path}`, isHere: path === here });
-  return [
-    {
-      label: nav.sectors,
-      places: sectorSlugs.map((slug) => ({
-        ...sectors[slug],
-        ...sectorLooks[slug],
-        ...placeOf(sectorPath(slug)),
-      })),
-    },
-    {
-      label: nav.features,
-      places: hubSlugs.map((slug) => ({
-        ...hubs[slug],
-        ...hubLooks[slug],
-        ...placeOf(hubPath(slug)),
-      })),
-    },
-  ];
-}
-
-/** The top of the page: the brand, the pages of the features and the sectors, the first page's sections, the language and theme, and the ways in. `path` is the page's own, inside its language. */
-export function PageHeader({ locale, path = "" }: PageHeaderProps) {
-  const { nav } = useMessages().shell;
-  const menus = useMenus(locale, path);
+/** The top of the page: the brand, the features' own pages, the first page's sections, the language and theme, and the ways in. */
+export function PageHeader({ locale, hub }: PageHeaderProps) {
+  const { nav, hubs } = useMessages().shell;
   const other: Locale = locale === "en" ? "ar" : "en";
   return (
     <TopBar
       label={nav.label}
       openLabel={nav.menu}
       closeLabel={nav.close}
-      menus={menus}
+      menu={{
+        label: nav.features,
+        places: hubSlugs.map((slug) => ({
+          ...hubs[slug],
+          ...hubLooks[slug],
+          href: `/${locale}${hubPath(slug)}`,
+          isHere: slug === hub,
+        })),
+      }}
       links={[
         { href: `/${locale}#${sections.security}`, label: nav.security },
         { href: `/${locale}#${sections.plans}`, label: nav.plans },
@@ -56,7 +39,11 @@ export function PageHeader({ locale, path = "" }: PageHeaderProps) {
       brand={<Brand name={site.name} href={`/${locale}`} label={nav.home} />}
       tools={
         <>
-          <LanguageLink href={`/${other}${path}`} lang={other} label={nav.languageLabel}>
+          <LanguageLink
+            href={`/${other}${hub === undefined ? "" : hubPath(hub)}`}
+            lang={other}
+            label={nav.languageLabel}
+          >
             {nav.language}
           </LanguageLink>
           <ThemeToggle toDark={nav.themeDark} toLight={nav.themeLight} />

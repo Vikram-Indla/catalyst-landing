@@ -8,8 +8,6 @@ export const signInPath = "/sign-in";
 export const sections = {
   top: "top",
   main: "main",
-  sectors: "sectors",
-  problems: "problems",
   story: "story",
   inside: "inside",
   others: "others",

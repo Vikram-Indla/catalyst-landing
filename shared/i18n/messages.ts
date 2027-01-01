@@ -5,7 +5,6 @@ import arQuestions from "@/messages/ar/questions.json" with { type: "json" };
 import arPlans from "@/messages/ar/plans.json" with { type: "json" };
 import arRequest from "@/messages/ar/request-access.json" with { type: "json" };
 import arSecurity from "@/messages/ar/security.json" with { type: "json" };
-import arSectors from "@/messages/ar/sectors.json" with { type: "json" };
 import arShell from "@/messages/ar/shell.json" with { type: "json" };
 import arStates from "@/messages/ar/states.json" with { type: "json" };
 import arStory from "@/messages/ar/story.json" with { type: "json" };
@@ -16,7 +15,6 @@ import enPlans from "@/messages/en/plans.json" with { type: "json" };
 import enQuestions from "@/messages/en/questions.json" with { type: "json" };
 import enRequest from "@/messages/en/request-access.json" with { type: "json" };
 import enSecurity from "@/messages/en/security.json" with { type: "json" };
-import enSectors from "@/messages/en/sectors.json" with { type: "json" };
 import enShell from "@/messages/en/shell.json" with { type: "json" };
 import enStates from "@/messages/en/states.json" with { type: "json" };
 import enStory from "@/messages/en/story.json" with { type: "json" };
@@ -30,7 +28,6 @@ const en = {
   plans: enPlans,
   questions: enQuestions,
   "request-access": enRequest,
-  sectors: enSectors,
   security: enSecurity,
   shell: enShell,
   states: enStates,
@@ -47,7 +44,6 @@ const ar: Messages = {
   plans: arPlans,
   questions: arQuestions,
   "request-access": arRequest,
-  sectors: arSectors,
   security: arSecurity,
   shell: arShell,
   states: arStates,

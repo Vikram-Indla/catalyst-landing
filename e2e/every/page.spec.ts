@@ -1,8 +1,7 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
-import { hubPath, hubSlugs } from "../../shared/functions/hubs/hubs";
-import { sectorPath, sectorSlugs } from "../../shared/functions/sectors/sectors";
+import { hubSlugs } from "../../shared/functions/hubs/hubs";
 import { expect, test } from "../fixtures/landing";
 
 async function scan(page: Page) {
@@ -29,22 +28,12 @@ test("is accessible, fits the screen and reports no problem", async ({
   expect(problems).toEqual([]);
 });
 
-const tales = [
-  ...hubSlugs.map((slug) => ({ slug, path: hubPath(slug) })),
-  ...sectorSlugs.map((slug) => ({ slug, path: sectorPath(slug) })),
-];
-
-for (const { slug, path } of tales)
-  test(`tells the story of ${slug} and is accessible`, async ({
-    page,
-    locale,
-    words,
-    problems,
-  }) => {
+for (const hub of hubSlugs)
+  test(`tells the story of ${hub} and is accessible`, async ({ page, locale, words, problems }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(`/${locale}${path}`);
+    await page.goto(`/${locale}/features/${hub}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      { ...words.hubs, ...words.sectors }[slug].steps[0]?.title ?? "",
+      words.hubs[hub].steps[0]?.title ?? "",
     );
     await expect(page.locator("#story [data-ready]")).toHaveAttribute("data-ready", "true", {
       timeout: 20_000,

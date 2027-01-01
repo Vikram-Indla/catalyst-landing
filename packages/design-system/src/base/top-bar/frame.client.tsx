@@ -14,7 +14,7 @@ export interface BarLink {
   readonly label: string;
 }
 
-/** One menu of the bar: pages of one kind under one name. */
+/** The bar's menu: pages of one kind under one name. */
 export interface BarMenu {
   readonly label: string;
   readonly places: readonly MenuPlace[];
@@ -24,7 +24,7 @@ interface FrameProps {
   readonly label: string;
   readonly openLabel: string;
   readonly closeLabel: string;
-  readonly menus: readonly BarMenu[];
+  readonly menu: BarMenu;
   readonly links: readonly BarLink[];
   readonly signIn: BarLink;
   readonly brand: ReactNode;
@@ -32,17 +32,9 @@ interface FrameProps {
   readonly action: ReactNode;
 }
 
-function Menus({ menus, onPick }: Pick<FrameProps, "menus"> & { readonly onPick: () => void }) {
-  return menus.map((menu) => (
-    <li key={menu.label}>
-      <Menu {...menu} onPick={onPick} />
-    </li>
-  ));
-}
-
-/** The bar with its menus: Escape closes it and gives the focus back, and so does choosing a place. */
+/** The bar with its menu: Escape closes it and gives the focus back, and so does choosing a place. */
 export function Frame(props: FrameProps) {
-  const { label, openLabel, closeLabel, menus, links, signIn, brand, tools, action } = props;
+  const { label, openLabel, closeLabel, menu, links, signIn, brand, tools, action } = props;
   const { isOpen, setOpen, close, button } = useOpen();
   const id = useId();
   return (
@@ -51,7 +43,9 @@ export function Frame(props: FrameProps) {
         {brand}
         <nav id={id} className={styles.nav} aria-label={label} data-open={isOpen}>
           <ul className={styles.links}>
-            <Menus menus={menus} onPick={close} />
+            <li>
+              <Menu {...menu} onPick={close} />
+            </li>
             {links.map(({ href, label: name }) => (
               <li key={href}>
                 <Link href={href} className={styles.link} onClick={close}>

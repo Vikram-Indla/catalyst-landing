@@ -26,6 +26,4 @@ export const kinds = {
   project: { icon: "project", tone: "blue" },
   page: { icon: "book-with-bookmark", tone: "amber" },
   roadmap: { icon: "roadmap", tone: "purple" },
-  site: { icon: "phone", tone: "purple" },
-  office: { icon: "office-building", tone: "blue" },
 } as const satisfies Readonly<Record<string, Kind>>;

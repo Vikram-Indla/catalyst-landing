@@ -2,21 +2,21 @@ import type { ComponentType } from "react";
 import { vi } from "vitest";
 
 import { evenTime } from "@/features/story/logic/hubs/even-time";
-import type { HubSceneProps, Tale } from "@/features/story/scene/hubs/hub-stage";
+import type { HubSceneProps } from "@/features/story/scene/hubs/hub-stage";
+import type { HubSlug } from "@/shared/functions/hubs/hubs";
 import type { Locale } from "@/shared/i18n/locale";
 import { messagesFor } from "@/shared/i18n/messages";
 
 import { play, shownIn } from "../play";
 
-/** Plays the whole story of a hub or a sector in one language, and says how much can be seen when each step is at rest. */
-export async function tellStory<Slug extends Tale>(
+/** Plays a hub's whole story in one language, and says how much can be seen when each step is at rest. */
+export async function tellStory<Slug extends HubSlug>(
   Told: ComponentType<HubSceneProps<Slug>>,
-  tale: Slug,
+  hub: Slug,
   locale: Locale,
 ) {
   const isRtl = locale === "ar";
-  const { hubs, sectors } = messagesFor(locale);
-  const words: HubSceneProps<Slug>["words"] = { ...hubs, ...sectors }[tale].scene;
+  const words: HubSceneProps<Slug>["words"] = messagesFor(locale).hubs[hub].scene;
   const { root, at } = await play(
     <Told
       theme="light"

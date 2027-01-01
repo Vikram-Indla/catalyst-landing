@@ -24,24 +24,6 @@ test("opens a hub's page from the menu, at its top", async ({ page, locale, word
   await expectTop(page);
 });
 
-test("leads from the question on the first page to the visitor's own industry", async ({
-  page,
-  locale,
-  words,
-}) => {
-  await page.goto(`/${locale}`);
-  await page
-    .locator("#sectors")
-    .getByRole("link", { name: words.sectors.home.action })
-    .nth(1)
-    .click();
-  await expect(page).toHaveURL(new RegExp(`/${locale}/industries/telecom$`));
-  await expectTop(page);
-  await expect(page.locator("#problems h3")).toHaveCount(
-    words.sectors.telecom.problems.items.length,
-  );
-});
-
 test("opens the next hub's page at its top too", async ({ page, locale }) => {
   await page.goto(`/${locale}/features/tests`);
   await page.locator(`#others a[href='/${locale}/features/folio']`).click();

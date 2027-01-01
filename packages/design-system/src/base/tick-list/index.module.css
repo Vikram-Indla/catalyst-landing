@@ -16,7 +16,3 @@
   margin-block-start: var(--c1-space-050);
   color: var(--c1-color-icon-brand);
 }
-
-.root[data-mark="worry"] svg {
-  color: var(--c1-color-icon-accent-orange);
-}

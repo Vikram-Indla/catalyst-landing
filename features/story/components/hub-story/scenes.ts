@@ -1,10 +1,12 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
-import type { HubSceneProps, Tale } from "../../scene/hubs/hub-stage";
+import type { HubSlug } from "@/shared/functions/hubs/hubs";
 
-/** The scene of each hub and each sector, fetched only on the page that tells its story. */
-export const scenes: { readonly [Slug in Tale]: ComponentType<HubSceneProps<Slug>> } = {
+import type { HubSceneProps } from "../../scene/hubs/hub-stage";
+
+/** Each hub's scene, fetched only on the page that tells its story. */
+export const scenes: { readonly [Slug in HubSlug]: ComponentType<HubSceneProps<Slug>> } = {
   projects: dynamic(
     async () => (await import("../../scene/hubs/projects/projects-scene")).ProjectsScene,
     { ssr: false },
@@ -33,16 +35,4 @@ export const scenes: { readonly [Slug in Tale]: ComponentType<HubSceneProps<Slug
   folio: dynamic(async () => (await import("../../scene/hubs/folio/folio-scene")).FolioScene, {
     ssr: false,
   }),
-  government: dynamic(
-    async () => (await import("../../scene/sectors/government/government-scene")).GovernmentScene,
-    { ssr: false },
-  ),
-  telecom: dynamic(
-    async () => (await import("../../scene/sectors/telecom/telecom-scene")).TelecomScene,
-    { ssr: false },
-  ),
-  banking: dynamic(
-    async () => (await import("../../scene/sectors/banking/banking-scene")).BankingScene,
-    { ssr: false },
-  ),
 };

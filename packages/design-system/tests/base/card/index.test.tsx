@@ -8,8 +8,3 @@ it("is a plain surface unless it is given another tone", () => {
   rerender(<Card tone="chosen">One</Card>);
   expect(screen.getByText("One")).toHaveAttribute("data-tone", "chosen");
 });
-
-it("keeps its foot after everything else", () => {
-  const { container } = render(<Card foot="Last">One</Card>);
-  expect(container).toHaveTextContent("OneLast");
-});

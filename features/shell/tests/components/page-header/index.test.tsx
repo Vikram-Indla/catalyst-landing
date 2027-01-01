@@ -13,7 +13,7 @@ it("leads to the page's sections and to the sign-in, and has no login form", () 
 });
 
 it("leads home from the logo, also on a hub's page", () => {
-  show(<PageHeader locale="ar" path="/features/tests" />, "ar");
+  show(<PageHeader locale="ar" hub="tests" />, "ar");
   expect(screen.getByRole("banner").querySelector("a")).toHaveAttribute("href", "/ar");
 });
 
@@ -23,18 +23,10 @@ it("offers the other language", () => {
 });
 
 it("keeps the visitor on the same hub's page in the other language", () => {
-  show(<PageHeader locale="en" path="/features/tests" />);
+  show(<PageHeader locale="en" hub="tests" />);
   expect(screen.getByRole("link", { current: "page" })).toHaveAttribute(
     "href",
     "/en/features/tests",
   );
   expect(screen.getByText("العربية").closest("a")).toHaveAttribute("href", "/ar/features/tests");
-});
-
-it("marks the sector whose page this is", () => {
-  show(<PageHeader locale="en" path="/industries/banking" />);
-  expect(screen.getByRole("link", { current: "page" })).toHaveAttribute(
-    "href",
-    "/en/industries/banking",
-  );
 });
