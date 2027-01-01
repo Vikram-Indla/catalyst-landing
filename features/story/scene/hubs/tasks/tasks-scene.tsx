@@ -1,3 +1,4 @@
+import { Errand } from "../../robot/errand";
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Heaps } from "./heaps";
 import { Late } from "./late";
@@ -17,6 +18,7 @@ export function TasksScene({ words, ...frame }: HubSceneProps<"tasks">) {
       <Week words={words} />
       <OneTask words={words} />
       <Late words={words} />
+      <Errand hub="tasks" />
     </HubStage>
   );
 }

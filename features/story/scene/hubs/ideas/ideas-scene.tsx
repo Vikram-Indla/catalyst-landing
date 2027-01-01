@@ -1,3 +1,4 @@
+import { Errand } from "../../robot/errand";
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Decision } from "./decision";
 import { Desk } from "./desk";
@@ -14,6 +15,7 @@ export function IdeasScene({ words, ...frame }: HubSceneProps<"ideas">) {
       <Matrix words={words} />
       <Decision words={words} />
       <Idea words={words} />
+      <Errand hub="ideas" />
     </HubStage>
   );
 }

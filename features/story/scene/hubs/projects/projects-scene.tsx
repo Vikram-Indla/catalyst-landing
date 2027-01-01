@@ -1,5 +1,6 @@
 import { range } from "@/shared/functions/list/list";
 
+import { Errand } from "../../robot/errand";
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Epic } from "./epic";
 import { Lanes } from "./lanes";
@@ -20,6 +21,7 @@ export function ProjectsScene({ words, ...frame }: HubSceneProps<"projects">) {
         <WorkCard key={n} n={n} words={words} />
       ))}
       <Waiting words={words} />
+      <Errand hub="projects" />
     </HubStage>
   );
 }

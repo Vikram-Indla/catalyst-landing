@@ -1,3 +1,4 @@
+import { Errand } from "../../robot/errand";
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Answers } from "./answers";
 import { Order } from "./order";
@@ -14,6 +15,7 @@ export function ProductsScene({ words, ...frame }: HubSceneProps<"products">) {
       {words.requests.map((name, n) => (
         <Request key={name} n={n} name={name} />
       ))}
+      <Errand hub="products" />
     </HubStage>
   );
 }

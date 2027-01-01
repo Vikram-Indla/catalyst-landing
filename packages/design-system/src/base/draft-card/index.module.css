@@ -4,6 +4,7 @@
 }
 
 .given {
+  position: relative;
   display: grid;
   gap: var(--c1-space-075);
   padding: var(--c1-space-250);
@@ -15,6 +16,7 @@
 
 .made {
   composes: raised from "../../shapes.module.css";
+  position: relative;
   display: grid;
   gap: var(--c1-space-150);
   padding: var(--c1-space-300);

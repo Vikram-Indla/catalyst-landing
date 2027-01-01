@@ -8,6 +8,7 @@ export { ChoiceCards } from "./base/choice-cards";
 export { DisclosureList } from "./base/disclosure-list";
 export { Document } from "./base/document";
 export { DraftCard } from "./base/draft-card";
+export { RobotStand } from "./base/robot-stand";
 export { FieldError } from "./base/field-error";
 export { FieldLabel } from "./base/field-label";
 export { FlipCard } from "./base/flip-card";

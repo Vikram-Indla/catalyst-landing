@@ -1,5 +1,9 @@
 [
   {
+    "file": "features/ai/components/ai-section/robot.client.tsx",
+    "reason": "Draws the 3D robot above the example"
+  },
+  {
     "file": "app/[locale]/error.tsx",
     "reason": "Next.js runs an error boundary in the browser"
   },

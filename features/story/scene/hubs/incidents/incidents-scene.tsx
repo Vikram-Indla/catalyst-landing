@@ -1,3 +1,4 @@
+import { Errand } from "../../robot/errand";
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Alarm } from "./alarm";
 import { Cause } from "./cause";
@@ -16,6 +17,7 @@ export function IncidentsScene({ words, ...frame }: HubSceneProps<"incidents">) 
       <Owner words={words} />
       <Cause words={words} />
       <LastingFix words={words} />
+      <Errand hub="incidents" />
     </HubStage>
   );
 }

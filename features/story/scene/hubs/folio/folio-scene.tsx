@@ -1,3 +1,4 @@
+import { Errand } from "../../robot/errand";
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Languages } from "./languages";
 import { Links } from "./links";
@@ -14,6 +15,7 @@ export function FolioScene({ words, ...frame }: HubSceneProps<"folio">) {
       <Page words={words} />
       <Versions words={words} />
       <Languages words={words} />
+      <Errand hub="folio" />
     </HubStage>
   );
 }

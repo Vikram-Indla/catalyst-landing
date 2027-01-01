@@ -1,0 +1,11 @@
+.root {
+  block-size: var(--c1-page-robot);
+  margin-block-end: calc(-1 * var(--c1-space-600));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--c1-duration-xlarge) var(--c1-motion-ease-standard);
+}
+
+.root[data-ready="true"] {
+  opacity: 1;
+}

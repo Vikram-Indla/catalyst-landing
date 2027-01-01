@@ -1,8 +1,11 @@
 import { DraftCard, Grid, Point, Section, SectionHeading, Split } from "@catalyst/design-system";
-import { useMessages } from "next-intl";
+import { useLocale, useMessages } from "next-intl";
 
 import type { HubSlug } from "@/shared/functions/hubs/hubs";
 import { sections } from "@/shared/functions/site/site";
+import { directionOf } from "@/shared/i18n/locale";
+
+import { Robot } from "./robot.client";
 
 const titleId = "ai-title";
 
@@ -24,11 +27,14 @@ export function AiSection({ hub }: AiSectionProps) {
       <Split
         align="center"
         start={
-          <DraftCard
-            given={{ label: ai.given, text: example.given }}
-            made={{ label: example.label, lines: example.made }}
-            note={ai.kept}
-          />
+          <>
+            <Robot isRtl={directionOf(useLocale()) === "rtl"} />
+            <DraftCard
+              given={{ label: ai.given, text: example.given }}
+              made={{ label: example.label, lines: example.made }}
+              note={ai.kept}
+            />
+          </>
         }
         end={
           <Grid

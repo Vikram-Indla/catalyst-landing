@@ -1,7 +1,7 @@
 import { range } from "@/shared/functions/list/list";
 
 import { along } from "../../../logic/along";
-import { arc, during, span } from "../../../logic/easing";
+import { arc, during, lerp, span } from "../../../logic/easing";
 import { across, checks, failing, passedAt } from "../../../logic/hubs/tests";
 import { Chip } from "../../parts/chip";
 import { Move, type Pose } from "../../parts/move";
@@ -12,6 +12,8 @@ import type { HubSceneProps } from "../hub-stage";
 type WallProps = Pick<HubSceneProps<"tests">, "words">;
 
 const all = checks.first + checks.added;
+
+const hand: Required<Pick<Pose, "x" | "y">> = { x: -1.75, y: 2.75 };
 
 function placeOf(n: number): Pose {
   return { x: ((n % across) - 4.5) * 0.56, y: (4.5 - Math.floor(n / across)) * 0.41 };
@@ -25,9 +27,9 @@ function poseOf(n: number, t: number, seconds: number): Pose {
   const wave = Math.sin(seconds * 1.1 + x * 0.9 + y) * 0.05;
   const drop = isAdded ? span(t, from, from + 0.24) : 1;
   return {
-    x,
-    y,
-    z: wave + (isOut ? 0.55 + Math.sin(seconds * 2.4) * 0.08 : 0) + (1 - drop) * 2.4,
+    x: lerp(hand.x, x, drop),
+    y: lerp(hand.y, y, drop),
+    z: wave + (isOut ? 0.55 + Math.sin(seconds * 2.4) * 0.08 : 0) + arc(drop) * 1.6,
     size: isAdded ? drop : 1,
   };
 }

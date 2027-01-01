@@ -1,3 +1,4 @@
+import { Errand } from "../../robot/errand";
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Coverage } from "./coverage";
 import { FailedCase } from "./failed-case";
@@ -12,6 +13,7 @@ export function TestsScene({ words, ...frame }: HubSceneProps<"tests">) {
       <FailedCase words={words} />
       <Runs words={words} />
       <Coverage words={words} />
+      <Errand hub="tests" />
     </HubStage>
   );
 }

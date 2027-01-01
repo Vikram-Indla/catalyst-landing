@@ -1,3 +1,4 @@
+import { Errand } from "../../robot/errand";
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Gates } from "./gates";
 import { Month } from "./month";
@@ -12,6 +13,7 @@ export function ReleasesScene({ words, ...frame }: HubSceneProps<"releases">) {
       <Gates words={words} />
       <Month words={words} />
       <Runbook words={words} />
+      <Errand hub="releases" />
     </HubStage>
   );
 }
