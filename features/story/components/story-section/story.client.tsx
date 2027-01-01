@@ -4,6 +4,7 @@ import { StoryFrame } from "@catalyst/design-system";
 import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 
+import { nth } from "@/shared/functions/list/list";
 import { sections } from "@/shared/functions/site/site";
 
 import { followScroll, scrollToModule } from "../../logic/follow-scroll";
@@ -26,7 +27,8 @@ interface StoryProps {
 export function Story({ label, words, isRtl }: StoryProps) {
   const root = useRef<HTMLElement>(null);
   const isStill = useMedia("(prefers-reduced-motion: reduce)");
-  const { story, opening } = words;
+  const { story } = words;
+  const { goals } = story.scene;
   useEffect(
     () => (root.current === null ? undefined : followScroll(root.current, strataTime, isStill)),
     [isStill],
@@ -41,8 +43,8 @@ export function Story({ label, words, isRtl }: StoryProps) {
       stage={
         <Stage
           label={story.label}
-          title={opening.goal.title}
-          items={opening.goal.work}
+          title={nth(goals, 0).title}
+          items={goals.slice(1).map(({ title }) => title)}
           isRtl={isRtl}
           isStill={isStill}
           draw={(frame) => <StrataScene {...frame} words={words} />}

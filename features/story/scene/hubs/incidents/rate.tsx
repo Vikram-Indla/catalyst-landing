@@ -31,7 +31,32 @@ function Board({ name }: { readonly name: string }) {
   );
 }
 
-/** Sign-ins in a minute: the line that falls when the night goes wrong, and climbs again when it is put right. */
+function Signs({ words }: RateProps) {
+  return words.signs.map((sign, n) => (
+    <Move
+      key={sign}
+      pose={(t, seconds) => ({
+        x: -2.175 + n * 1.45,
+        y: 0.5 + Math.sin(seconds * 1.1 + n * 1.7) * 0.03,
+        z: 0.24,
+        size: span(t, -0.3 + n * 0.14, -0.1 + n * 0.14),
+      })}
+    >
+      <Slab size={[1.36, 0.4, 0.1]} round={0.12} tone="amber" />
+      <Label
+        text={sign}
+        size={0.112}
+        weight={600}
+        ink="on-tone"
+        align="center"
+        room={1.22}
+        at={[0, 0, 0.065]}
+      />
+    </Move>
+  ));
+}
+
+/** The internet traffic: three slow evenings, the line that falls when the cable goes dark, and its climb when that is put right. */
 export function Rate({ words }: RateProps) {
   return (
     <>
@@ -43,6 +68,7 @@ export function Rate({ words }: RateProps) {
           drawn={(t) => 0.9 + 0.1 * ramp(t, 0, 0.7)}
           tone={() => "red"}
         />
+        <Signs words={words} />
       </Move>
       <Move pose={(t) => ({ y: -2.15, z: 0, size: during(t, 4.04, 4.94) })}>
         <Board name={words.rate} />

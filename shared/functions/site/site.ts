@@ -11,6 +11,7 @@ export const sections = {
   story: "story",
   inside: "inside",
   others: "others",
+  ai: "ai",
   more: "more",
   security: "security",
   plans: "plans",

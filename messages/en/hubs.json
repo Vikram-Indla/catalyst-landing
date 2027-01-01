@@ -5,19 +5,19 @@
   "projects": {
     "meta": {
       "title": "Projects in Catalyst",
-      "description": "Turn a new rule or a big promise into work people can finish, see where it gets stuck, and show that it was done."
+      "description": "Turn a new law or a big promise into work people can finish, see where it gets stuck, and show that it was done."
     },
     "stage": {
-      "label": "A new rule is split into small work, moves across a board, and is finished.",
-      "title": "New privacy rule",
+      "label": "A new licence law is split into small work, moves across a board, and is finished.",
+      "title": "Shop licences online",
       "items": [
-        "Ask for consent",
-        "Show my data",
-        "Delete my data"
+        "Apply online",
+        "Pay the fee",
+        "Inspect the shop"
       ]
     },
     "marks": [
-      "The new rule",
+      "The new law",
       "The real work",
       "The sprint",
       "The board",
@@ -27,33 +27,33 @@
     "steps": [
       {
         "label": "Projects",
-        "title": "The new privacy rule is forty pages long.",
-        "body": "It comes from the regulator. By 30 June, people must be able to say yes or no to how their data is used. The PDF is forwarded to eleven departments, and each one thinks another has it."
+        "title": "Every shop licence must be online by 30 June.",
+        "body": "It’s the law now, and it’s forty pages long. The PDF goes to eleven departments, and each one thinks another has it. Outside, shop owners are still queuing at eight in the morning with a folder of papers."
       },
       {
         "label": "The breakdown",
-        "title": "Turn the pages into work.",
-        "body": "In Catalyst the rule becomes one big job, called an epic. It opens into three stories, one for each thing people must be able to do. Each story opens into pieces one person can finish, and every piece still leads back to the rule."
+        "title": "Turn the forty pages into work.",
+        "body": "In Catalyst the law becomes one big job, called an epic. It opens into three stories: apply, pay, and have the shop inspected. AI can suggest the stories and the smaller pieces, and the team keeps the ones that make sense. Every piece leads back to the law."
       },
       {
         "label": "The sprint",
         "title": "The team takes what fits in two weeks.",
-        "body": "That is a sprint. Five pieces go in, and three wait in the backlog, in order. If somebody senior wants one more, you can show them which one would have to come out."
+        "body": "That is a sprint. Five pieces go in, and three wait in the backlog, in order. When somebody senior calls to add one more, you can show them which one would have to come out."
       },
       {
         "label": "The board",
         "title": "Nobody has to ask how it’s going.",
-        "body": "People move their own cards, from in progress to review to done. The weekly status meeting has less and less to talk about."
+        "body": "The application form is done and the inspection visit is in review. People move their own cards, so the Sunday status meeting gets a little shorter every week."
       },
       {
         "label": "The slow part",
-        "title": "Building took two days. The review took six.",
-        "body": "Catalyst shows how long work stays in each status. The developers were on time, and then their work sat in a queue waiting for someone to approve it. You can fix that while there is still time before June."
+        "title": "Building took two days. Legal took six.",
+        "body": "Catalyst shows how long work stays in each status. The developers were on time, and then every form sat on one desk, waiting for Legal to approve it. It’s still April, so you can fix that before June."
       },
       {
         "label": "Finished",
-        "title": "Finished, and you can show it.",
-        "body": "Every finished piece counts towards its story, and every story towards the epic. When the regulator asks how you meet the rule, you open it and go from the rule to the work."
+        "title": "The first owner gets a licence on their phone.",
+        "body": "Every finished piece counts towards its story, and every story towards the epic. When the auditors ask how you met the law, you open it and go from the law down to the work."
       }
     ],
     "inside": {
@@ -87,21 +87,21 @@
     },
     "scene": {
       "epic": "Epic",
-      "name": "New privacy rule",
+      "name": "Shop licences online",
       "stories": [
-        "Ask for consent",
-        "Show my data",
-        "Delete my data"
+        "Apply online",
+        "Pay the fee",
+        "Inspect the shop"
       ],
       "work": [
-        "Consent screen",
-        "My data page",
-        "Delete request",
-        "Branch form",
-        "Identity check",
-        "Old copies",
+        "Application form",
+        "Fee payment",
+        "Inspection visit",
+        "Owner ID check",
+        "Payment receipt",
+        "Wrong address",
         "Arabic text",
-        "Deletion proof"
+        "Photos of the shop"
       ],
       "sprint": "Sprint 1",
       "backlog": "Backlog",
@@ -117,9 +117,9 @@
         "Testing"
       ],
       "days": "Days in each status",
-      "stuck": "Waiting here",
+      "stuck": "Waiting for Legal",
       "done": "Done",
-      "goal": "Goal in STRATA",
+      "goal": "A licence in 10 days",
       "pieces": "pieces done"
     }
   },
@@ -129,13 +129,13 @@
       "description": "Score every request the same way, explain every no, and keep the plan up to date when the rules change."
     },
     "stage": {
-      "label": "Nine requests are scored, put in order and placed on a roadmap.",
+      "label": "Nine requests for a phone company’s app are scored, put in order and placed on a roadmap.",
       "title": "One roadmap",
       "items": [
-        "National ID",
-        "Track a request",
-        "Arabic forms",
-        "Book a visit"
+        "Roaming bill alerts",
+        "eSIM in the app",
+        "Report no signal",
+        "Order 5G at home"
       ]
     },
     "marks": [
@@ -149,33 +149,33 @@
     "steps": [
       {
         "label": "Products",
-        "title": "Nine requests. Room for four.",
-        "body": "Every department wants something in the app, and all of it is urgent. One request came from someone very senior. The team can build four this year, so five people are going to hear no."
+        "title": "Nine requests for the app. Room for four.",
+        "body": "The shops want eSIM in the app. Sales wants gift data. Customers want to stop coming home from holiday to a 3,000-riyal roaming bill. One request came from someone very senior, and it’s ringtones."
       },
       {
         "label": "The score",
-        "title": "Ask all of them the same four questions.",
-        "body": "How much does it help? Does it fit the strategy? How urgent is it? How much risk is there? The answers add up to one score, and the senior request gets the same questions as the rest."
+        "title": "Ask all nine the same four questions.",
+        "body": "How much does it help? Does it fit the strategy? How urgent is it? How much risk is there? The answers add up to one score, and the ringtones get the same questions as the rest."
       },
       {
         "label": "The order",
         "title": "Now you can explain the no.",
-        "body": "The highest score goes to the top, and four are above the line. The other five wait in the backlog with their answers beside them, so anyone who asks can see why."
+        "body": "Roaming bill alerts come out first with 86, and four requests are above the line. The other five wait in the backlog with their answers beside them. Ringtones got 20, and anyone who asks can see why."
       },
       {
         "label": "The roadmap",
         "title": "The four get their place in the year.",
-        "body": "Teams, managers and suppliers look at the same roadmap. Nobody is planning around a slide from last October."
+        "body": "The roaming alerts go first, so they’re ready before the summer holidays. AI drafts the big pieces of work inside each request, and the team picks from them. The network team, the shops and the suppliers all look at the same roadmap."
       },
       {
         "label": "The change",
         "title": "In spring, the regulator changes the rules.",
-        "body": "There is a new fraud rule, and it can’t wait. It goes on the roadmap and the others move back one place. Everyone sees the new plan the same day, and what had to move to make room."
+        "body": "People must be able to change company in a day and keep their number. It can’t wait, so it goes on the roadmap and the others move back one place. Everyone sees the new plan the same day, and what had to move."
       },
       {
         "label": "Delivered",
-        "title": "At the end of the year, you just open it.",
-        "body": "Each milestone turns green on the day it’s delivered. You don’t have to rebuild the year from old emails to write the annual report."
+        "title": "This August, nobody comes home to that bill.",
+        "body": "Each milestone turns green on the day it’s delivered. At the end of the year you open the roadmap, and most of the annual report is already there."
       }
     ],
     "inside": {
@@ -211,15 +211,15 @@
       "asked": "requests",
       "room": "places this year",
       "requests": [
-        "National ID",
-        "Track a request",
-        "Arabic forms",
-        "Book a visit",
+        "Roaming bill alerts",
+        "eSIM in the app",
+        "Report no signal",
+        "Order 5G at home",
         "Live chat",
         "New home page",
-        "Print view",
+        "Gift data",
         "Dark colours",
-        "Sounds"
+        "Ringtones"
       ],
       "questions": [
         "Business impact",
@@ -236,7 +236,7 @@
         "Autumn",
         "Next year"
       ],
-      "law": "New fraud rule",
+      "law": "Keep your number",
       "fresh": "New",
       "delivered": "Delivered",
       "next": "Next",
@@ -249,7 +249,7 @@
       "description": "Collect ideas from everyone, find the ones worth doing, and tell people what happened to theirs."
     },
     "stage": {
-      "label": "One idea from the counter gathers votes, is scored, approved and delivered.",
+      "label": "One idea from the licence counter gathers votes, is scored, approved and delivered.",
       "title": "Send people a message",
       "items": [
         "Votes",
@@ -269,8 +269,8 @@
     "steps": [
       {
         "label": "Ideas",
-        "title": "“Where is my request?” Forty times a day.",
-        "body": "Huda works at the counter. She hears it all day, and the call centre hears it too. One morning she writes three lines in Catalyst. What if we sent people a message?"
+        "title": "“Where is my licence?” Forty times a day.",
+        "body": "Huda works at the licence counter. People take a morning off work to come and ask her, and the answer is usually “not yet”. One day she writes three lines in Catalyst. What if we sent them a message?"
       },
       {
         "label": "The votes",
@@ -280,22 +280,22 @@
       {
         "label": "The same idea",
         "title": "Two others had asked for the same thing.",
-        "body": "One was in the call centre, and one was in a branch on the other side of the country. They had used different words. The reviewer merges them, so their votes and comments count together."
+        "body": "One works in the call centre, and one in a small office 900 km away. They had used different words. The reviewer merges them, so their votes and comments count together."
       },
       {
         "label": "Value and effort",
         "title": "Worth a lot, and quick to do.",
-        "body": "Each idea is scored twice: how much it’s worth, and how much work it takes. Hers lands with the quick wins, far from the projects that eat a budget."
+        "body": "Each idea is scored twice: how much it’s worth, and how much work it takes. Hers lands with the quick wins, a long way from the new building everyone has been talking about."
       },
       {
         "label": "The decision",
         "title": "Approved, and the reason is written down.",
-        "body": "Other ideas are declined or parked for later, and those get a reason too. People keep sending ideas when somebody answers them."
+        "body": "Other ideas are declined or parked for later, and those get a reason too. Huda’s becomes a request with one click, and AI drafts the first pieces of work for the team to choose from."
       },
       {
         "label": "What changed",
         "title": "Now she hears it six times a day.",
-        "body": "The idea became a request, the request became work, and the messages went out. The line at the counter is shorter, and so is the one on the phone."
+        "body": "Your papers arrived. We’re checking them. Your licence is ready. Three short messages, and people stay at work. Huda has time for the ones who really need her help."
       }
     ],
     "inside": {
@@ -329,7 +329,7 @@
     },
     "scene": {
       "idea": "Send people a message",
-      "by": "Huda, at the counter",
+      "by": "Huda, licence counter",
       "votes": "votes",
       "weights": [
         "Critical",
@@ -374,7 +374,7 @@
       "description": "Know what was checked, what failed and what nobody tested, before you go live."
     },
     "stage": {
-      "label": "A wall of checks: one fails, is fixed and passes, and a missing test is found.",
+      "label": "A wall of checks on a bank’s instant transfers: one fails, is fixed and passes, and a missing test is found.",
       "title": "96 checks",
       "items": [
         "95 passed",
@@ -393,12 +393,12 @@
       {
         "label": "Tests",
         "title": "95 checks passed. One didn’t.",
-        "body": "Each tile is one check on the new payment page, and it goes live tomorrow. You can hear about the red one tonight, or read about it online in the morning."
+        "body": "Each tile is one check on the bank’s new instant transfers. They go live tomorrow, and salaries arrive on Thursday. You can hear about the red tile tonight, or from your customers at the end of the week."
       },
       {
         "label": "The failed step",
-        "title": "Step three charges people twice.",
-        "body": "A test case is a list of steps, and each step says what should happen. The tester writes down what really happened. They pressed Pay once, and two payments went out."
+        "title": "Step three sends the money twice.",
+        "body": "The tester sends 500 riyals to her sister. She presses Send once. The test says one transfer should go out, and two do. She writes down what really happened, right beside what should have."
       },
       {
         "label": "The defect",
@@ -412,13 +412,13 @@
       },
       {
         "label": "The gap",
-        "title": "Nobody had tested refunds.",
-        "body": "Everything is green, and something is still missing. Coverage puts each requirement beside its tests, and “Refund a payment” has none. You would have found out on the first busy day."
+        "title": "What if you type the wrong account?",
+        "body": "Everything is green, and something is still missing. Coverage puts each requirement beside its tests, and “Get money back” has none. Somebody types one wrong digit every single day."
       },
       {
         "label": "Ready",
         "title": "100 out of 100. Now it can go.",
-        "body": "The team writes the four missing checks and runs them. Tomorrow the committee will ask if you are ready, and you can show them instead of saying “we think so”."
+        "body": "AI drafts the missing cases from the requirement. A tester reads them, fixes two and runs all four. Tomorrow the risk committee will ask if you’re ready, and you can open this page instead of saying “we think so”."
       }
     ],
     "inside": {
@@ -454,18 +454,18 @@
       "passed": "passed",
       "failed": "failed",
       "inRuns": "Checks passed in each run",
-      "caseName": "Pay with a card",
+      "caseName": "Send an instant transfer",
       "steps": [
-        "Open the payment page",
-        "Enter the card",
-        "Press Pay once"
+        "Choose who to pay",
+        "Enter 500 riyals",
+        "Press Send once"
       ],
-      "expected": "Expected: one payment",
-      "actual": "Actual: two payments",
-      "defectName": "Card is charged twice",
+      "expected": "Expected: one transfer",
+      "actual": "Actual: two transfers",
+      "defectName": "Money is sent twice",
       "owner": "Omar",
       "high": "High",
-      "fromTest": "From: Pay with a card, step 3",
+      "fromTest": "From: Instant transfer, step 3",
       "runs": [
         "Run 1",
         "Run 2",
@@ -473,11 +473,11 @@
         "Run 4"
       ],
       "requirements": [
-        "Make a payment",
+        "Send a transfer",
         "Get a receipt",
-        "See old payments",
+        "See old transfers",
         "Arabic screens",
-        "Refund a payment"
+        "Get money back"
       ],
       "none": "No tests",
       "ready": "Ready"
@@ -489,8 +489,8 @@
       "description": "Plan the date, collect the sign-offs, follow the steps and keep a record of the whole night."
     },
     "stage": {
-      "label": "One release evening: sign-offs, the calendar, the steps, a problem, and going live.",
-      "title": "Release 2.0",
+      "label": "The night a bank moves its accounts to a new system: sign-offs, the calendar, the steps, a problem, and going live.",
+      "title": "Core banking 2.0",
       "items": [
         "Sign-offs",
         "Calendar",
@@ -509,8 +509,8 @@
     "steps": [
       {
         "label": "Releases",
-        "title": "Tonight, it goes live.",
-        "body": "Six changes from three teams, in one release. Last time, half the building was on the phone and nobody was sure who had said yes. Tonight they all have the same plan."
+        "title": "Tonight, two million accounts move.",
+        "body": "The bank is replacing the system that holds everyone’s money. Six changes from three teams, in one night. Last time, half the building was on the phone and nobody was sure who had said yes."
       },
       {
         "label": "18:00",
@@ -520,7 +520,7 @@
       {
         "label": "19:00",
         "title": "Nothing changes around salary day.",
-        "body": "That is when everyone opens the app at once, so those days are frozen. The same goes for the end of the quarter. The calendar shows them to everyone, and Thursday the 19th is free."
+        "body": "Salaries arrive on the 27th, and everyone opens the app at once. So those days are frozen, up to the end of the quarter. The calendar shows them to everyone, and Thursday the 19th is free."
       },
       {
         "label": "21:00",
@@ -530,12 +530,12 @@
       {
         "label": "21:41",
         "title": "Step four fails.",
-        "body": "The accounts don’t move across. The way back was planned too, so the step is undone, fixed and run again. It costs 16 minutes, and nobody outside the room notices."
+        "body": "The accounts don’t move across. The way back was planned too, so the step is undone, fixed and run again. It costs 16 minutes. Somebody at a cash machine gets their 200 riyals and never knows."
       },
       {
         "label": "22:24",
-        "title": "Live, with a record of the whole night.",
-        "body": "70 minutes were planned, and it took 84. Every step, name and proof is kept. When an auditor asks who approved it, you can answer without searching your inbox."
+        "title": "Live, and everyone’s money is where it was.",
+        "body": "70 minutes were planned, and it took 84. AI writes the release notes from the six changes, and someone reads them over coffee. Every step, name and proof is kept for the day the central bank asks who approved it."
       }
     ],
     "inside": {
@@ -568,14 +568,14 @@
       ]
     },
     "scene": {
-      "name": "Release 2.0",
+      "name": "Core banking 2.0",
       "changes": [
-        "Pay online",
-        "Receipts",
-        "Refunds",
+        "Instant transfers",
+        "Salary files",
+        "Card limits",
         "New sign-in",
-        "Faster search",
-        "Arabic text"
+        "Standing orders",
+        "Arabic statements"
       ],
       "gates": [
         "Quality",
@@ -597,8 +597,8 @@
       "frozen": "Frozen",
       "tonight": "Tonight",
       "runbook": [
-        "Back up the data",
-        "Pause the old system",
+        "Back up the accounts",
+        "Close the old system",
         "Update the database",
         "Move the accounts",
         "Check a real account",
@@ -616,8 +616,8 @@
       "description": "One owner, one clock and one place to follow it, from the first alarm to the lasting fix."
     },
     "stage": {
-      "label": "Sign-in stops at night. The incident gets an owner and a clock, the cause is found and it is fixed.",
-      "title": "Nobody can sign in",
+      "label": "A sea cable goes dark at night. The incident gets an owner and a clock, the cause is found and the traffic moves again.",
+      "title": "The sea cable is dark",
       "items": [
         "Owner",
         "Clock",
@@ -636,33 +636,33 @@
     "steps": [
       {
         "label": "Incidents",
-        "title": "02:14. Nobody can sign in.",
-        "body": "The app is down, and people are already posting about it. In most places this is when a group chat starts, with forty people guessing."
+        "title": "02:14. The sea cable goes dark.",
+        "body": "It didn’t come from nowhere. Evenings had been slow for three weeks, 214 people had complained, and an engineer had asked in a chat “is it just me?”. Somebody saw each sign, and nobody saw all of them. Now half the country has no internet."
       },
       {
         "label": "02:15",
         "title": "The clock starts.",
-        "body": "The incident is marked critical, and that sets the targets: answer within 15 minutes, fix within 4 hours. Nobody has to look up the service agreement at two in the morning."
+        "body": "This time it’s written down. The incident is marked critical, and that sets the targets: answer within 15 minutes, fix within 4 hours. Nobody has to look up the service agreement at two in the morning."
       },
       {
         "label": "02:19",
         "title": "Five minutes later, Lina has it.",
-        "body": "The others can follow and add what they see, or go back to sleep if they aren’t needed. When the director calls, there is one person to ask."
+        "body": "The others can follow and add what they see, or go back to sleep if they aren’t needed. When the chief executive calls, there is one person to ask."
       },
       {
         "label": "02:40",
-        "title": "A supplier changed something at 02:05.",
-        "body": "The incident is linked to the work around it, so the change shows up: one setting, nine minutes before the alarm. Nobody had told the night team. That is where Lina looks first."
+        "title": "The other side switched it off at 02:05.",
+        "body": "The partner abroad had seen the slow evenings too, and planned a repair for that night. Their notice went to someone who left in spring. Once it’s linked to the incident, anyone can see it: nine minutes before the alarm."
       },
       {
         "label": "03:31",
-        "title": "03:31. People can sign in again.",
-        "body": "She puts the old setting back, and the line climbs. It took 1 hour and 17 minutes, out of 4 hours. What she did is written down while she still remembers it."
+        "title": "03:31. The traffic is moving again.",
+        "body": "Lina’s team sends it through a second cable, and the line climbs. It took 1 hour and 17 minutes, out of 4 hours. What they did is written down while they still remember it."
       },
       {
         "label": "The next morning",
-        "title": "In the morning, the questions come.",
-        "body": "How long was it down? What caused it? Who fixed it? The answers are already on the page. Lina also turns the incident into work for the team, so that setting gets a check of its own. The next months show if it helped."
+        "title": "“Why did nobody tell us?”",
+        "body": "From now on, a slow evening gets logged too. AI finds the incidents that look alike and you link them, so three weeks of small signs become one problem with an owner. The next months show if it helped."
       }
     ],
     "inside": {
@@ -695,10 +695,10 @@
       ]
     },
     "scene": {
-      "name": "Nobody can sign in",
+      "name": "The sea cable is dark",
       "critical": "Critical",
       "resolved": "Resolved",
-      "rate": "Sign-ins in a minute",
+      "rate": "Internet traffic",
       "answer": "Answer in 15 min",
       "fix": "Fix in 4 hours",
       "owner": "Lina",
@@ -712,11 +712,11 @@
       "events": [
         {
           "time": "00:30",
-          "name": "Backup"
+          "name": "Night shift"
         },
         {
           "time": "02:05",
-          "name": "Supplier change"
+          "name": "Partner’s work"
         },
         {
           "time": "02:14",
@@ -724,9 +724,9 @@
         }
       ],
       "minutes": "9 minutes",
-      "work": "Add a check for settings",
+      "work": "Log every slow evening",
       "workType": "Story",
-      "month": "Sign-in incidents in a month",
+      "month": "Surprise outages in a month",
       "months": [
         "Jan",
         "Feb",
@@ -734,6 +734,11 @@
         "Apr",
         "May",
         "Jun"
+      ],
+      "signs": [
+        "Slow evenings",
+        "214 complaints",
+        "“Is it just me?”"
       ]
     }
   },
@@ -743,7 +748,7 @@
       "description": "See who has too much, share the work fairly and close every finding before its date."
     },
     "stage": {
-      "label": "Twenty things to fix after an audit are shared out between four people and closed by Thursday.",
+      "label": "Twenty things the auditors found in a bank are shared out between four people and closed by Thursday.",
       "title": "20 tasks, 4 people",
       "items": [
         "Sara",
@@ -763,8 +768,8 @@
     "steps": [
       {
         "label": "Tasks",
-        "title": "The audit left 20 things to fix.",
-        "body": "It’s Sunday, 9:00, and the answer is due on Thursday. Omar has nine of them and Fahad has two. The work was handed out in messages, so nobody saw the whole pile."
+        "title": "The auditors found 20 things. They’re back on Thursday.",
+        "body": "One of them keeps the bank’s director awake: people who left last year can still open customer accounts. It’s Sunday, 9:00. Omar has nine of the 20 and Fahad has two. The work was handed out in messages, so nobody saw the whole pile."
       },
       {
         "label": "The week",
@@ -778,8 +783,8 @@
       },
       {
         "label": "One task",
-        "title": "“Remove old access.” What does that mean?",
-        "body": "It’s all in the task: the date, the owner, a short checklist, and the audit finding it belongs to. Sara can start without calling anyone to ask."
+        "title": "“Close old staff access.” Where do you start?",
+        "body": "It’s all in the task: the date, the owner, a short checklist, and the audit finding it belongs to. The note behind it was one unclear line, so AI helped Sara rewrite it. She can start without calling anyone."
       },
       {
         "label": "Overdue",
@@ -788,8 +793,8 @@
       },
       {
         "label": "Thursday",
-        "title": "Thursday, 15:00. All twenty are closed.",
-        "body": "The weekly summary is made from what was done, so nobody spends the last afternoon of the week writing a report about it."
+        "title": "Thursday, 15:00. The auditors walk in.",
+        "body": "All twenty are closed, each with its proof. Sara shows them the day the last old account was shut. The weekly summary wrote itself from what was done, so nobody was up late making slides."
       }
     ],
     "inside": {
@@ -837,7 +842,7 @@
         "Thu"
       ],
       "full": "A full day",
-      "task": "Remove old access",
+      "task": "Close old staff access",
       "due": "Due Tuesday",
       "owner": "Sara",
       "checks": [
@@ -863,8 +868,8 @@
       "description": "Keep what the team knows beside the work it explains, easy to find, in Arabic and English."
     },
     "stage": {
-      "label": "A question is asked. One page answers it, linked to its work, with every version kept.",
-      "title": "Why two signatures?",
+      "label": "An engineer asks why there is no phone tower. One page answers it, linked to its work, with every version kept.",
+      "title": "Why no tower here?",
       "items": [
         "Search",
         "The page",
@@ -883,33 +888,33 @@
     "steps": [
       {
         "label": "Folio, the wiki",
-        "title": "“Why does this need two signatures?”",
-        "body": "A new colleague asks on her first day. Everyone follows the rule, and nobody knows the reason. The person who wrote it left a year ago."
+        "title": "“Why can’t we put a tower here?”",
+        "body": "Three streets have no signal, and people complain every week. On her first day, a new engineer finds the perfect roof. Everyone tells her no, and nobody remembers why. The person who knew left a year ago."
       },
       {
         "label": "The answer",
         "title": "She types the question and finds the page.",
-        "body": "One search goes through every page the team has written. The decision is on top: one person checks the request, and another one approves it."
+        "body": "You can search in your own words, and AI works out which pages you mean. The reason is on top: planes come in right over that roof, and nothing there may be higher than 20 metres."
       },
       {
         "label": "The links",
         "title": "It leads to the work behind it.",
-        "body": "The page is linked to the project, the story and the release where the rule began. You can go from the page to the work, or from the work to the page."
+        "body": "The page is linked to the project, the story and the release where the rule began. She can see who asked the airport, when they asked, and what the airport said."
       },
       {
         "label": "Writing together",
         "title": "She adds what she learned.",
-        "body": "Text, tables, pictures, or a small database with its own board and calendar. You can see who else is on the page while you write."
+        "body": "Small antennas on the street lights are allowed. She writes that down, with a table of the three streets, and a colleague fills in the heights beside her. You can see who else is on the page while you write."
       },
       {
         "label": "The versions",
-        "title": "What did the policy say last year?",
-        "body": "Sooner or later somebody asks, and it may well be an auditor. Every version is kept. Open last year’s page, see what was different, and go back to it if you need to."
+        "title": "What did the rule say last year?",
+        "body": "Sooner or later somebody asks, and it may well be the regulator. Every version is kept. Open last year’s page, see what was different, and go back to it if you need to."
       },
       {
         "label": "Two languages",
         "title": "The next person reads it in Arabic.",
-        "body": "The page can be translated between Arabic and English, and the layout turns with it. One day she will move on too, and the answer will still be here."
+        "body": "AI translates the page between Arabic and English, and the layout turns with it. The three streets have signal now. One day she will move on too, and the answer will still be here."
       }
     ],
     "inside": {
@@ -942,35 +947,35 @@
       ]
     },
     "scene": {
-      "query": "Why two signatures?",
+      "query": "Why no tower here?",
       "pages": [
-        "Opening hours",
-        "Fees, 2026",
-        "Two signatures: why",
-        "Holiday cover",
-        "Phone script"
+        "Roaming prices 2026",
+        "Fibre in old buildings",
+        "Towers by the airport",
+        "Generator fuel",
+        "Site visit checklist"
       ],
-      "answer": "One person checks, one approves.",
+      "answer": "Nothing above 20 metres.",
       "links": [
         {
           "type": "Project",
-          "name": "New approval rules"
+          "name": "City coverage"
         },
         {
           "type": "Story",
-          "name": "Sign online"
+          "name": "Ask the airport"
         },
         {
           "type": "Release",
-          "name": "Release 1.4"
+          "name": "Coverage map 1.4"
         }
       ],
-      "heading": "Two signatures: why",
-      "callout": "Since May, you can sign online.",
+      "heading": "Towers by the airport",
+      "callout": "Street-light antennas are fine.",
       "table": [
-        "Amount",
-        "First",
-        "Second"
+        "Street",
+        "Height",
+        "Signal"
       ],
       "writers": [
         "Mona",
@@ -982,8 +987,8 @@
         "Version 3",
         "Now"
       ],
-      "arabic": "توقيعان: لماذا؟",
-      "arabicAnswer": "شخص يراجع، وآخر يعتمد.",
+      "arabic": "الأبراج قرب المطار",
+      "arabicAnswer": "لا شيء أعلى من 20 متراً.",
       "english": "English",
       "arabicName": "العربية"
     }

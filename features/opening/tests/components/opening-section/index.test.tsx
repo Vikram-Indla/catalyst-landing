@@ -7,5 +7,8 @@ it("says what Catalyst is and offers one main step", () => {
   show(<OpeningSection />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Every goal, with");
   expect(screen.getByRole("link", { name: "Request access" })).toHaveAttribute("href", "#request");
-  expect(screen.getByRole("link", { name: "Follow one goal" })).toHaveAttribute("href", "#story");
+  expect(screen.getByRole("link", { name: "See how three of them end" })).toHaveAttribute(
+    "href",
+    "#story",
+  );
 });

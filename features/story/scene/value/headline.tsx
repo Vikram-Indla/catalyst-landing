@@ -33,7 +33,7 @@ export function Headline() {
       />
       <Show from={5.98} to={7}>
         <Label
-          text={`${words.opening.screen.target} ${String(promised)}`}
+          text={`${words.story.scene.target} ${String(promised)}`}
           size={0.135}
           weight={600}
           align={end}

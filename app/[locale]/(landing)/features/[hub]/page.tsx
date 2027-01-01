@@ -2,6 +2,7 @@ import { Landmark, Page, SkipLink } from "@catalyst/design-system";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { AiSection } from "@/features/ai/components/ai-section";
 import { InsideSection } from "@/features/hubs/components/inside-section";
 import { OthersSection } from "@/features/hubs/components/others-section";
 import { RequestSection } from "@/features/request-access/components/request-section";
@@ -43,6 +44,7 @@ export default async function HubPage({ params }: PageProps) {
       <PageHeader locale={locale} hub={hub} />
       <Landmark id={sections.main}>
         <HubStory hub={hub} />
+        <AiSection hub={hub} />
         <InsideSection hub={hub} />
         <OthersSection hub={hub} />
         <RequestSection />

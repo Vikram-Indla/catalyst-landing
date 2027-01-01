@@ -40,7 +40,7 @@ test("tells the whole story without 3D", async ({ page, locale, words, goToStep,
   await goToStep(16);
   await expect(page.locator("#story canvas")).toHaveCount(0);
   await expect(
-    page.locator("#story").getByText(words.opening.goal.title, { exact: true }),
+    page.locator("#story").getByText(words.story.scene.goals[0]?.title ?? "", { exact: true }),
   ).toBeVisible();
   await expect(page.locator("[data-step='16'] h2")).toBeVisible();
   expect(problems).toEqual([]);

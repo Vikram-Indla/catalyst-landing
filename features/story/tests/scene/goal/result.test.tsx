@@ -10,6 +10,6 @@ it("draws eight months, the last one in the colour of the target", async () => {
   expect(shownIn(root)).toBe(0);
   await at(strataTime.restOf(16));
   expect(shownWith(root, solid("blue"))).toHaveLength(7);
-  expect(shownWith(root, solid("green"))).toHaveLength(31);
+  expect(shownWith(root, solid("green"))).toHaveLength(33);
   expect(written()).toEqual(expect.arrayContaining(["30", "17", "10", "Jan", "Aug"]));
 });

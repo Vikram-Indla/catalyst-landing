@@ -11,7 +11,7 @@ it.each([true, false])("falls from the mess into its place (narrow: %s)", async 
   expect(Math.abs(card?.rotation.z ?? 0)).toBeGreaterThan(0.1);
   await at(strataTime.restOf(1));
   expect(card?.rotation.z).toBeCloseTo(0);
-  expect(written()).toEqual(expect.arrayContaining(["Halve repeat visits", "40%", "At risk"]));
+  expect(written()).toEqual(expect.arrayContaining(["Open accounts by phone", "40%", "At risk"]));
   await at(2.3);
   expect(shownIn(root)).toBe(0);
 });

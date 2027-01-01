@@ -10,5 +10,5 @@ it("gets its target line and its status when it is measured", async () => {
   expect(shownWith(root, solid("green"))).toHaveLength(0);
   await at(strataTime.restOf(10));
   expect(shownWith(root, solid("green"))).toHaveLength(9);
-  expect(written()).toEqual(expect.arrayContaining(["Online payments", "At risk"]));
+  expect(written()).toEqual(expect.arrayContaining(["Accounts by phone", "At risk"]));
 });

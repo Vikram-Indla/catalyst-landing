@@ -5,7 +5,7 @@ import { useWords, WordsScope } from "@/features/story/scene/kit/words";
 import { messagesFor } from "@/shared/i18n/messages";
 
 function Reader() {
-  return <p>{useWords().opening.goal.title}</p>;
+  return <p>{useWords().story.scene.today}</p>;
 }
 
 it("hands the words down to the parts of the story", () => {
@@ -15,7 +15,7 @@ it("hands the words down to the parts of the story", () => {
       <Reader />
     </WordsScope>,
   );
-  expect(screen.getByText(words.opening.goal.title)).toBeVisible();
+  expect(screen.getByText(words.story.scene.today)).toBeVisible();
 });
 
 it("says so when a part stands without its words", () => {

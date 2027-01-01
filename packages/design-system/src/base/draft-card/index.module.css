@@ -1,0 +1,28 @@
+.root {
+  display: grid;
+  gap: var(--c1-space-200);
+}
+
+.given {
+  display: grid;
+  gap: var(--c1-space-075);
+  padding: var(--c1-space-250);
+  margin-inline-end: var(--c1-space-600);
+  background: var(--c1-elevation-surface-sunken);
+  border-radius: var(--c1-radius-xxlarge);
+  border-end-start-radius: var(--c1-radius-small);
+}
+
+.made {
+  composes: raised from "../../shapes.module.css";
+  display: grid;
+  gap: var(--c1-space-150);
+  padding: var(--c1-space-300);
+  margin-inline-start: var(--c1-space-400);
+  border-start-end-radius: var(--c1-radius-small);
+}
+
+.label {
+  font-size: var(--c1-font-body-small-size);
+  color: var(--c1-color-text-subtle);
+}

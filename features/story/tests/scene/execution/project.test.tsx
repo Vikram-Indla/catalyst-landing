@@ -11,5 +11,5 @@ it("drifts at an angle, then lies straight in its row", async () => {
   await at(strataTime.restOf(5), 2);
   expect(plate?.rotation.z).toBeCloseTo(0);
   expect(plate?.scale.x).toBeCloseTo(1);
-  expect(written()).toEqual(expect.arrayContaining(["Identity check", "On track", "45 days late"]));
+  expect(written()).toEqual(expect.arrayContaining(["Landing permit", "On track", "45 days late"]));
 });

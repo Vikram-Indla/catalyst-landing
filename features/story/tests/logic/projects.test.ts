@@ -18,7 +18,7 @@ import { messagesFor } from "@/shared/i18n/messages";
 const [claimed, shown, fixed] = [strataTime.restOf(3), strataTime.restOf(5), strataTime.restOf(6)];
 
 it("has a name for every project", () => {
-  expect(messagesFor("en").opening.goal.work).toHaveLength(projectCount);
+  expect(messagesFor("en").story.scene.projects).toHaveLength(projectCount);
 });
 
 it("lets every project claim to be on track until they share a calendar", () => {

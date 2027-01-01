@@ -23,7 +23,7 @@ function draw({ theme, onReady }: SceneFrame) {
 
 const stage = {
   label: "The goal",
-  title: "Answer requests in 10 days",
+  title: "A licence in 10 days",
   items: ["Forms"],
   isRtl: false,
   isStill: false,
@@ -36,7 +36,7 @@ afterEach(() => {
 
 it("keeps its drawing where there is no 3D", () => {
   render(<Stage {...stage} />);
-  expect(screen.getByRole("img")).toHaveTextContent("Answer requests in 10 days");
+  expect(screen.getByRole("img")).toHaveTextContent("A licence in 10 days");
   expect(screen.getByRole("img")).toHaveAttribute("data-ready", "false");
 });
 

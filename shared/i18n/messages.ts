@@ -1,3 +1,4 @@
+import arAi from "@/messages/ar/ai.json" with { type: "json" };
 import arCoverage from "@/messages/ar/coverage.json" with { type: "json" };
 import arHubs from "@/messages/ar/hubs.json" with { type: "json" };
 import arOpening from "@/messages/ar/opening.json" with { type: "json" };
@@ -8,6 +9,7 @@ import arSecurity from "@/messages/ar/security.json" with { type: "json" };
 import arShell from "@/messages/ar/shell.json" with { type: "json" };
 import arStates from "@/messages/ar/states.json" with { type: "json" };
 import arStory from "@/messages/ar/story.json" with { type: "json" };
+import enAi from "@/messages/en/ai.json" with { type: "json" };
 import enCoverage from "@/messages/en/coverage.json" with { type: "json" };
 import enHubs from "@/messages/en/hubs.json" with { type: "json" };
 import enOpening from "@/messages/en/opening.json" with { type: "json" };
@@ -23,6 +25,7 @@ import { figuresIn } from "@/shared/functions/figures/figures";
 import type { Locale } from "./locale";
 
 const en = {
+  ai: enAi,
   coverage: enCoverage,
   hubs: enHubs,
   opening: enOpening,
@@ -39,6 +42,7 @@ const en = {
 export type Messages = typeof en;
 
 const ar: Messages = {
+  ai: arAi,
   coverage: arCoverage,
   hubs: arHubs,
   opening: arOpening,

@@ -13,12 +13,12 @@ import { Slab } from "../parts/slab";
 import { rowOf } from "./places";
 
 const loose = [
-  { x: -1.75, y: 0.95, tilt: 0.12 },
-  { x: 1.6, y: 0.75, tilt: -0.16 },
-  { x: -1.45, y: -0.55, tilt: -0.1 },
-  { x: 1.8, y: -0.8, tilt: 0.14 },
-  { x: -1.8, y: -2, tilt: 0.16 },
-  { x: 1.4, y: -2.25, tilt: -0.09 },
+  { x: -1.75, y: 1.05, tilt: 0.1 },
+  { x: 1.6, y: 0.95, tilt: -0.13 },
+  { x: -1.45, y: 0.05, tilt: -0.08 },
+  { x: 1.8, y: -0.1, tilt: 0.11 },
+  { x: -1.8, y: -0.95, tilt: 0.1 },
+  { x: 1.4, y: -1.1, tilt: -0.07 },
 ] as const;
 
 const standings: readonly Standing[] = ["claimed", "late", "waiting", "done"];
@@ -50,7 +50,8 @@ export function Project({ n }: ProjectProps) {
     <group ref={plate}>
       <Slab size={[1.72, 0.54, 0.09]} round={0.1} />
       <Label
-        text={nth(words.opening.goal.work, n)}
+        text={nth(words.story.scene.projects, n)}
+        room={1.55}
         size={0.092}
         weight={600}
         align={start}

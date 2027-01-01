@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import styles from "./index.module.css";
 
 interface GridProps {
-  readonly columns: 2 | 3 | 4;
+  readonly columns: 1 | 2 | 3 | 4;
   readonly items: readonly { readonly id: string; readonly content: ReactNode }[];
 }
 

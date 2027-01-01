@@ -1,5 +1,5 @@
 {
-  "label": "The four parts of STRATA: strategy, execution, value and the scorecard, each going from messy to arranged. Then the daily work around them.",
+  "label": "Three promises pass through STRATA’s four parts: a licence in 10 days, a new sea cable and a bank account opened by phone. Each goes from a mess to order, and then the daily work joins them.",
   "modules": [
     "Strategy Management",
     "Strategy Execution",
@@ -10,88 +10,88 @@
   "steps": [
     {
       "label": "Before Catalyst",
-      "title": "The strategy is spread over eight files.",
-      "body": "Leadership made one promise: every request gets an answer in 10 days. A licence, an account, a new line, whatever people ask for, it takes 30 today. The promise is in one file and the results are in another, so nobody can say where it slips."
+      "title": "You promised a licence in 10 days. It takes 30.",
+      "body": "The promise is in a slide deck and the real number is in a spreadsheet. The sea cable, the bank branches and the budget each have a file too. There are eight in all, and the one you need is in somebody’s email."
     },
     {
       "label": "STRATA: Strategy Management",
-      "title": "STRATA puts it on one map.",
-      "body": "At the top are the themes, the big changes you want. Under them are the OKRs, your goals. At the bottom are the key results, the numbers that show if a goal is being reached."
+      "title": "STRATA puts all of it on one map.",
+      "body": "At the top are the big promises: serve people faster, connect the country. Under them are the goals, such as a licence in 10 days or a new sea cable. At the bottom are the numbers that show if it’s really happening."
     },
     {
       "label": "STRATA: Strategy Management",
-      "title": "Now you can see which goal is slipping.",
-      "body": "An answer still takes 30 days, so that goal is off track and the theme above it is at risk. The people at the top and the people doing the work see the same map. Let’s follow that goal."
+      "title": "One red line, and you know where to look.",
+      "body": "Licences still take 30 days, so that goal is off track and the promise above it is at risk. The director and the person at the licence desk see the same red card. The sea cable is green. Keep an eye on that one."
     },
     {
       "label": "Before Catalyst",
-      "title": "Six projects. Every report says “on track”.",
-      "body": "Six projects are meant to bring the 30 days down. Each one reports in its own format, and each report is green. The goal is still late, and the next committee will ask why."
+      "title": "Then the old sea cable goes dark.",
+      "body": "There were signs for weeks: slow evenings, angry calls, an engineer asking in a chat. Nobody put them in one place. The new cable should take over, but it’s on a ship that isn’t allowed to land. Last Sunday, all six of its projects said “on track”."
     },
     {
       "label": "STRATA: Strategy Execution",
-      "title": "So put all six on one calendar.",
-      "body": "Each project gets a card with its dates and its status. Nobody had seen them side by side before, including the ones a supplier or another department runs."
+      "title": "Put the six projects on one calendar.",
+      "body": "The survey, the permit, the ship, the landing station. They belong to different companies in two countries, and nobody had ever seen them side by side."
     },
     {
       "label": "STRATA: Strategy Execution",
-      "title": "Here is the delay.",
-      "body": "Identity check will finish 45 days late. It needs a system that belongs to another organisation, and nobody had written that down. Fee payment and Visit booking can’t start until it’s done."
+      "title": "There it is. The landing permit.",
+      "body": "It comes from an authority in the other country, and it will be 45 days late. Nobody had written down that the cable needs it. The shore landing can’t start without it, and the ship can’t either."
     },
     {
       "label": "STRATA: Strategy Execution",
-      "title": "Give it an owner and a date, and the rest can move.",
-      "body": "The other side agrees to a date, and the bars move back. The first plan stays as a thin line under each bar, so you can compare it with what really happened. One by one, the projects finish."
+      "title": "It gets an owner and a date, and the ship sails.",
+      "body": "Omar calls the other side every Sunday until they agree on a day. The plan moves back. If the permit slips again, everyone waiting behind it will see it. The thin line under each bar is the first plan, so you can compare."
     },
     {
       "label": "Before Catalyst",
-      "title": "Three departments claim SAR 12 million.",
-      "body": "The projects are done, and Finance asks what they brought in. Three departments each send a number. Together it comes to 12 million, and nobody has checked it."
+      "title": "“We saved 12 million.” On what?",
+      "body": "A bank moved account opening from the branch to the phone. The branches say it saved them 5 million, the app team says 4, and the paper budget says 3. It looks wonderful in the report. Then the board asks for the details."
     },
     {
       "label": "STRATA: Value Management",
-      "title": "Some of it is the same money.",
-      "body": "People who pay online visit less, and fewer visits need less paper. So the same saving sits in more than one report. STRATA marks a gain that is claimed twice as an overlap, where everyone can see it."
+      "title": "Three of those millions were counted twice.",
+      "body": "When a branch closes, its tellers and its printers go with it. The branches counted that money. The app team and the paper budget counted some of it again. STRATA marks the overlap where everyone can see it."
     },
     {
       "label": "STRATA: Value Management",
-      "title": "So it is counted once.",
-      "body": "The overlap goes back to the benefit it belongs to, and 12 million becomes 9. The number is smaller, and you can explain every riyal of it when the auditors ask."
+      "title": "So the bank counts them once.",
+      "body": "12 million becomes 9. It’s a smaller number, and behind every riyal there is a closed branch, a bill or a contract. You can open it in front of the auditors."
     },
     {
       "label": "STRATA: Value Management",
-      "title": "Then you see what is still missing.",
-      "body": "The dashed line is what each benefit promised. As new savings are confirmed, two of them reach it. Online payments is still 1 million short, so you know where to look."
+      "title": "Then you see what’s still missing.",
+      "body": "The dashed line is what each one promised. New savings come in, and two of them reach it. Accounts by phone is a million short, because many people start on the phone and still finish in a branch. That’s what to fix next."
     },
     {
       "label": "Before Catalyst",
-      "title": "Five departments, five kinds of score.",
-      "body": "How is the organisation doing? One department says 92%, one says 4.1 out of 5, and another says B+. Somebody will spend a week turning that into one slide."
+      "title": "“We had a good year.” Did you?",
+      "body": "Finance says 92%. Customer care says 4.1 out of 5. Operations gives itself a B+, in a year when the network went down four times. Somebody will spend a week turning all this into one slide."
     },
     {
       "label": "STRATA: Balanced Scorecard",
-      "title": "First, agree on what matters most.",
-      "body": "The scorecard looks at the organisation from five sides, called perspectives. Each one gets a weight. The bigger the weight, the longer its part of the ring."
+      "title": "First, agree on what matters.",
+      "body": "The scorecard looks at the organisation from five sides, called perspectives. Each has a weight. Here, money and customers weigh the most, so their parts of the ring are the longest."
     },
     {
       "label": "STRATA: Balanced Scorecard",
-      "title": "Then one score, with the reasons behind it.",
-      "body": "Every perspective is scored out of 100, and together they make 64. Operations is the red one, at 55. When someone asks why the score isn’t higher, you open it and show them."
+      "title": "64 out of 100, and you can see why.",
+      "body": "Operations is red at 55. Behind that B+ were repairs that took nine hours, when customers were promised four. You open the score, and the reason is inside."
     },
     {
       "label": "STRATA: Balanced Scorecard",
-      "title": "Each quarter stays on the record.",
-      "body": "At the end of a quarter the score is saved and never changes after that. 64, then 71, then 78. If the whole team changes next year, the history is still here."
+      "title": "Nobody can rewrite last quarter.",
+      "body": "When a quarter closes, its score is locked. 64, then 71, then 78. Directors move on and boards change, and the history is still here for the next ones."
     },
     {
       "label": "Around STRATA",
       "title": "The daily work is here too.",
-      "body": "The teams doing the work have their own hubs: projects, products, ideas, tests, releases, incidents, tasks, and Folio, the team wiki. All of it sits beside the strategy it serves."
+      "body": "The steps of a licence, the checks on a transfer, the night the cable went dark, the auditors’ list. Each has a hub of its own, beside the goal it belongs to, and each has its own story."
     },
     {
       "label": "The result",
-      "title": "30 days became 10.",
-      "body": "The map showed which goal was slipping, and the calendar showed why. The savings were counted once, and the score went from 64 to 78. That was one goal. You probably have a few more."
+      "title": "A licence now takes 10 days.",
+      "body": "The cable went live in August, and the bank can explain all 11 million. Somewhere in your own plan there is probably a permit that nobody has written down. It’s better to find it this week than from the captain of a ship."
     }
   ],
   "scene": {
@@ -112,50 +112,50 @@
     },
     "cards": [
       {
-        "name": "Faster service",
-        "value": "2 OKRs",
+        "name": "Serve people faster",
+        "value": "2 goals",
         "file": "strategy-final-v3.pptx"
       },
       {
-        "name": "Lower cost to serve",
-        "value": "1 OKR",
-        "file": "savings-plan.xlsx"
+        "name": "Connect the country",
+        "value": "1 goal",
+        "file": "network-plan.xlsx"
       },
       {
-        "name": "Answer requests in 10 days",
+        "name": "A licence in 10 days",
         "value": "0%",
         "file": "goals-new.docx"
       },
       {
-        "name": "Halve repeat visits",
+        "name": "Open accounts by phone",
         "value": "40%",
-        "file": "visits-old.xlsx"
+        "file": "branches-old.xlsx"
       },
       {
-        "name": "Move payments online",
+        "name": "Sea cable live by August",
         "value": "70%",
-        "file": "payments.pptx"
+        "file": "cable-status.pptx"
       },
       {
-        "name": "Days to answer a request",
+        "name": "Days to get a licence",
         "value": "30",
-        "file": "requests-v3.xlsx"
+        "file": "licences-v3.xlsx"
       },
       {
-        "name": "Visits for each request",
-        "value": "1.6",
-        "file": "survey-q2.pdf"
+        "name": "Accounts opened by phone",
+        "value": "41%",
+        "file": "app-report-q2.pdf"
       },
       {
-        "name": "Payments made online",
-        "value": "64%",
-        "file": "online-fees.csv"
+        "name": "Cable loaded on the ship",
+        "value": "2,300 km",
+        "file": "supplier-list.csv"
       }
     ],
     "today": "Today",
     "benefits": [
-      "Fewer visits",
-      "Online payments",
+      "Closed branches",
+      "Accounts by phone",
       "Less paper"
     ],
     "claimed": "SAR million claimed",
@@ -192,36 +192,72 @@
     "hubs": [
       {
         "name": "Projects",
-        "text": "work items done"
+        "text": "licence steps done"
       },
       {
         "name": "Products",
-        "text": "on the roadmap"
+        "text": "new app features"
       },
       {
         "name": "Ideas",
-        "text": "scored this month"
+        "text": "from the counter"
       },
       {
         "name": "Tests",
-        "text": "checks run"
+        "text": "transfer checks"
       },
       {
         "name": "Releases",
-        "text": "this quarter"
+        "text": "go live this quarter"
       },
       {
         "name": "Incidents",
-        "text": "fixed in 38 minutes"
+        "text": "cable, fixed at 03:31"
       },
       {
         "name": "Tasks",
-        "text": "shared by the team"
+        "text": "audit findings"
       },
       {
         "name": "Folio",
-        "text": "pages of know-how"
+        "text": "rules explained"
       }
-    ]
+    ],
+    "goals": [
+      {
+        "title": "A licence in 10 days",
+        "unit": "days today",
+        "target": "Target 10"
+      },
+      {
+        "title": "Sea cable live by August",
+        "unit": "days late",
+        "target": "2,300 km"
+      },
+      {
+        "title": "Open accounts by phone",
+        "unit": "of every 100",
+        "target": "Target 80"
+      }
+    ],
+    "projects": [
+      "Seabed survey",
+      "Landing permit",
+      "Shore landing",
+      "Load the ship",
+      "Lay the cable",
+      "Landing station"
+    ],
+    "outcomes": [
+      {
+        "name": "Sea cable",
+        "value": "Live in August"
+      },
+      {
+        "name": "Bank savings",
+        "value": "SAR 11 million"
+      }
+    ],
+    "target": "Target"
   }
 }

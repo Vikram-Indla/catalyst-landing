@@ -1,6 +1,7 @@
 import { Landmark, Page, SkipLink } from "@catalyst/design-system";
 import { notFound } from "next/navigation";
 
+import { AiSection } from "@/features/ai/components/ai-section";
 import { CoverageSection } from "@/features/coverage/components/coverage-section";
 import { OpeningSection } from "@/features/opening/components/opening-section";
 import { PlansSection } from "@/features/plans/components/plans-section";
@@ -28,6 +29,7 @@ export default async function LandingPage({ params }: PageProps) {
       <Landmark id={sections.main}>
         <OpeningSection />
         <StorySection />
+        <AiSection />
         <CoverageSection />
         <SecuritySection />
         <PlansSection locale={locale} />

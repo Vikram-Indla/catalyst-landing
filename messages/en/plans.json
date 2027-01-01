@@ -4,5 +4,7 @@
   "sample": "Sample prices",
   "sampleHint": "These prices are examples and have not been agreed.",
   "recommended": "Most complete",
-  "includes": "Includes"
+  "includes": "Includes",
+  "open": "See what’s inside",
+  "close": "Back to the price"
 }

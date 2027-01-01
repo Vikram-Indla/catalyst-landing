@@ -4,12 +4,15 @@ import { nth, range } from "@/shared/functions/list/list";
 
 import { span } from "../../logic/easing";
 import { days, monthGrown, targetDays } from "../../logic/result";
+import { kinds } from "../../logic/kinds";
 import { solid } from "../kit/palette";
 import { useSetting } from "../kit/setting";
 import { useWords } from "../kit/words";
 import { useAct } from "../kit/use-act";
 import { useColumn } from "../kit/use-column";
 import { Label } from "../parts/label";
+import { Move } from "../parts/move";
+import { Plate } from "../parts/plate";
 import { Slab } from "../parts/slab";
 
 const high = 3;
@@ -63,7 +66,23 @@ function Target() {
   );
 }
 
-/** The result: the goal's days, month by month, down to the target. */
+function Outcomes() {
+  return useWords().story.scene.outcomes.map(({ name, value }, n) => (
+    <Move
+      key={name}
+      pose={(t) => ({
+        x: 0.55 + n * 1.95,
+        y: 2.95 - n * 0.02,
+        z: 0.3,
+        size: span(t, 10.35 + n * 0.1, 10.55 + n * 0.1),
+      })}
+    >
+      <Plate wide={1.85} tall={0.62} title={value} note={name} mark={kinds.done} letters={0.115} />
+    </Move>
+  ));
+}
+
+/** The result: the goal's days, month by month, down to the target, beside what became of the other promises. */
 export function Result() {
   const { lead } = useSetting();
   const words = useWords();
@@ -78,6 +97,7 @@ export function Result() {
         </group>
       ))}
       <Target />
+      <Outcomes />
     </group>
   );
 }

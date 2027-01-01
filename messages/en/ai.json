@@ -1,0 +1,254 @@
+{
+  "given": "Someone types",
+  "kept": "You read it, change what’s wrong and keep what’s right.",
+  "home": {
+    "title": "AI writes the first draft. You decide.",
+    "body": "It works inside the hubs, on the things that eat your week. People read, change and choose what to keep.",
+    "points": [
+      {
+        "name": "A law becomes work",
+        "text": "It splits a big job into stories and subtasks. Nothing is created until you choose."
+      },
+      {
+        "name": "A story becomes tests",
+        "text": "It drafts the test cases, and a tester reviews them."
+      },
+      {
+        "name": "A night becomes notes",
+        "text": "It writes the release notes from what changed."
+      },
+      {
+        "name": "Small signs become one problem",
+        "text": "It finds incidents that look alike, so you can link them before the big one."
+      },
+      {
+        "name": "Forty pages become one answer",
+        "text": "Ask your documents, and see where the answer comes from."
+      },
+      {
+        "name": "Arabic becomes English",
+        "text": "And back again, for requests, work items and pages."
+      }
+    ],
+    "example": {
+      "given": "“New law, shops must apply online by 30 June”",
+      "label": "AI drafts",
+      "made": [
+        "Apply for a licence online",
+        "Pay the fee",
+        "Book the inspection",
+        "Tell the owner what’s missing"
+      ]
+    }
+  },
+  "hubs": {
+    "projects": {
+      "title": "What AI does in Projects",
+      "points": [
+        {
+          "name": "Breaks the work down",
+          "text": "It suggests stories for an epic and subtasks for a story. Nothing is created until you choose."
+        },
+        {
+          "name": "Makes it clear",
+          "text": "It rewrites a rough description and drafts how you’ll know the work is done."
+        },
+        {
+          "name": "Catches you up",
+          "text": "It turns forty comments into a few lines, and finds work that looks like yours."
+        }
+      ],
+      "example": {
+        "given": "“People should be able to pay for the licence online”",
+        "label": "AI drafts",
+        "made": [
+          "A shop owner can pay by card or bank transfer",
+          "The receipt arrives by text message",
+          "If the payment fails, nothing already filled in is lost"
+        ]
+      }
+    },
+    "products": {
+      "title": "What AI does in Products",
+      "points": [
+        {
+          "name": "Plans the request",
+          "text": "It reads a business request and suggests the epics to build it. You pick."
+        },
+        {
+          "name": "Makes it clear",
+          "text": "It turns a hurried note from a busy department into a request people can score."
+        },
+        {
+          "name": "Works in both languages",
+          "text": "It translates a request between Arabic and English."
+        }
+      ],
+      "example": {
+        "given": "“customers angry about roaming bills, do something”",
+        "label": "AI drafts",
+        "made": [
+          "Problem: people see the cost of roaming only on the bill",
+          "Wanted: a text message at 50%, 80% and 100% of the limit",
+          "Who it helps: everyone who travels this summer"
+        ]
+      }
+    },
+    "ideas": {
+      "title": "What AI does once an idea is approved",
+      "points": [
+        {
+          "name": "Plans the work",
+          "text": "The idea becomes a request, and AI suggests the epics to build it. You pick."
+        },
+        {
+          "name": "Makes it clear",
+          "text": "Three lines from the counter become a request a team can start on."
+        },
+        {
+          "name": "Works in both languages",
+          "text": "An idea written in Arabic can be read by the team that builds it in English."
+        }
+      ],
+      "example": {
+        "given": "“send people a message when the licence moves”",
+        "label": "AI drafts",
+        "made": [
+          "Tell the owner at every step",
+          "Let people choose Arabic or English",
+          "Show the counter staff what was sent"
+        ]
+      }
+    },
+    "tests": {
+      "title": "What AI does in Tests",
+      "points": [
+        {
+          "name": "Drafts the test cases",
+          "text": "It reads a story and writes the cases to check it. A tester reviews and edits them."
+        },
+        {
+          "name": "Fills in the awkward values",
+          "text": "An amount one riyal under the limit, a date at midnight. The steps come with values to try."
+        },
+        {
+          "name": "Finds the same defect",
+          "text": "It looks for defects like this one, so a fault isn’t reported five times."
+        }
+      ],
+      "example": {
+        "given": "“A transfer must never be sent twice”",
+        "label": "AI drafts",
+        "made": [
+          "Press Send twice, quickly",
+          "Lose the connection halfway",
+          "Send the same amount to the same person, on purpose",
+          "Send at 23:59 and check the date"
+        ]
+      }
+    },
+    "releases": {
+      "title": "What AI does in Releases",
+      "points": [
+        {
+          "name": "Writes the release notes",
+          "text": "It drafts them from the changes in the release. You edit before they go out."
+        },
+        {
+          "name": "Sums up the release",
+          "text": "A short text on what’s in, what’s done and what still needs attention."
+        },
+        {
+          "name": "Catches you up",
+          "text": "It shortens the long comment thread on any change."
+        }
+      ],
+      "example": {
+        "given": "6 changes, 84 minutes, one long night",
+        "label": "AI drafts",
+        "made": [
+          "New: see your transfers as they happen",
+          "Better: the app opens faster on salary day",
+          "Fixed: the Arabic receipt now shows the right date"
+        ]
+      }
+    },
+    "incidents": {
+      "title": "What AI does in Incidents",
+      "points": [
+        {
+          "name": "Finds the ones like it",
+          "text": "It looks for work that resembles this incident, and you decide what to link."
+        },
+        {
+          "name": "Sums up the night",
+          "text": "Somebody who joins at 03:00 reads a few lines instead of eighty comments."
+        },
+        {
+          "name": "Makes it clear",
+          "text": "It turns notes typed at two in the morning into a description others can follow."
+        }
+      ],
+      "example": {
+        "given": "“is it just me or is the internet slow again tonight”",
+        "label": "AI finds",
+        "made": [
+          "Same coast, last Tuesday, 21:00",
+          "Same coast, last Thursday, 20:40",
+          "Complaints from two cities, Saturday evening"
+        ]
+      }
+    },
+    "tasks": {
+      "title": "What AI does in Tasks",
+      "points": [
+        {
+          "name": "Makes it clear",
+          "text": "It rewrites a one-line task so the next person can start on it."
+        },
+        {
+          "name": "Splits it up",
+          "text": "It suggests the smaller steps inside a big task. You keep what you need."
+        },
+        {
+          "name": "Catches you up",
+          "text": "It sums up the comments while you were away."
+        }
+      ],
+      "example": {
+        "given": "“fix old access”",
+        "label": "AI drafts",
+        "made": [
+          "List everyone who left since January",
+          "Close their access to the payment system",
+          "Send the auditors the proof"
+        ]
+      }
+    },
+    "folio": {
+      "title": "What AI does in Folio",
+      "points": [
+        {
+          "name": "Answers from your documents",
+          "text": "Ask a question and get the answer with the place it came from."
+        },
+        {
+          "name": "Finds the page",
+          "text": "Search in your own words, in a full sentence if you like."
+        },
+        {
+          "name": "Translates the page",
+          "text": "From Arabic to English or back. The original stays as it was."
+        }
+      ],
+      "example": {
+        "given": "“Why can’t we put a tower on that roof?”",
+        "label": "AI answers",
+        "made": [
+          "Planes land over it, and the limit is 20 metres",
+          "From the page: Towers near the airport"
+        ]
+      }
+    }
+  }
+}

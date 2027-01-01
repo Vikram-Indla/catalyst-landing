@@ -12,6 +12,6 @@ it("stays from the second chapter to the end, and counts down to the target", as
     expect(shownIn(root)).toBeGreaterThan(5);
   }
   expect(written()).toEqual(
-    expect.arrayContaining(["Answer requests in 10 days", "30", "10", "Off track", "On track"]),
+    expect.arrayContaining(["A licence in 10 days", "30", "10", "Off track", "On track"]),
   );
 });

@@ -9,6 +9,10 @@
   min-inline-size: 0;
 }
 
+.root[data-columns="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .root[data-columns="3"] > .item:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }

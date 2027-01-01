@@ -1,0 +1,112 @@
+.root {
+  --c1-page-side: 0deg;
+  --c1-page-turn: 0deg;
+  --c1-page-near: 0;
+
+  composes: root from "../product-window/slab.module.css";
+  display: grid;
+  block-size: 100%;
+  transition: transform calc(var(--c1-duration-xlarge) * 1.7) var(--c1-page-ease-settle);
+  transform: translateZ(calc(var(--c1-space-500) * var(--c1-page-near)))
+    rotateX(calc(4deg - var(--c1-page-lean-y, 0) * 14deg))
+    rotateY(calc(var(--c1-page-side) + var(--c1-page-turn) + var(--c1-page-lean-x, 0) * 16deg));
+}
+
+.root::before {
+  border-radius: var(--c1-radius-xxlarge);
+  box-shadow: var(--c1-elevation-shadow-window);
+}
+
+.root[data-side="start"] {
+  --c1-page-side: 13deg;
+}
+
+.root[data-side="end"] {
+  --c1-page-side: -13deg;
+}
+
+.root[data-side="start"]:dir(rtl) {
+  --c1-page-side: -13deg;
+}
+
+.root[data-side="end"]:dir(rtl) {
+  --c1-page-side: 13deg;
+}
+
+.root[data-chosen="true"] {
+  --c1-page-near: 1.6;
+}
+
+.root[data-turned="true"] {
+  --c1-page-turn: 180deg;
+}
+
+.face {
+  position: relative;
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-rows: 1fr auto;
+  gap: var(--c1-space-250);
+  min-inline-size: 0;
+  padding: var(--c1-space-350);
+  color: var(--c1-color-text);
+  background: var(--c1-elevation-surface-raised);
+  border: var(--c1-border-width-default) solid var(--c1-color-border);
+  border-radius: var(--c1-radius-xxlarge);
+  backface-visibility: hidden;
+  transform: translateZ(var(--c1-space-075));
+}
+
+.face[data-face="back"] {
+  color: var(--c1-page-on-brand);
+  background: var(--c1-page-brand-pressed);
+  border-color: transparent;
+  transform: rotateY(180deg) translateZ(var(--c1-space-075));
+}
+
+.root[data-chosen="true"] > .face[data-face="front"] {
+  border-color: var(--c1-color-border-selected);
+}
+
+.content {
+  display: grid;
+  gap: var(--c1-space-200);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.face[data-face="back"] svg {
+  color: inherit;
+}
+
+.turner {
+  composes: root from "../button/index.module.css";
+  color: var(--c1-color-link);
+  border-color: transparent;
+}
+
+.face[data-face="back"] > .turner {
+  color: inherit;
+}
+
+.turner::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.content a {
+  position: relative;
+  z-index: var(--c1-z-page);
+}
+
+@media (scripting: none) {
+  .face[data-face="back"] {
+    grid-area: 2 / 1;
+    transform: none;
+  }
+
+  .turner {
+    display: none;
+  }
+}

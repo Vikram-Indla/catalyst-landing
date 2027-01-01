@@ -42,5 +42,9 @@
   {
     "file": "packages/design-system/src/base/product-window/tilt.client.tsx",
     "reason": "Leans the product's window towards the mouse"
+  },
+  {
+    "file": "packages/design-system/src/base/flip-card/flip.client.tsx",
+    "reason": "Turns the card over when the visitor asks"
   }
 ]

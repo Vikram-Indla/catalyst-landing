@@ -1,8 +1,8 @@
 {
   "title": "Every goal, with the work behind it.",
-  "lede": "STRATA, the heart of Catalyst, ties every goal to its projects, the value they bring and the score they earn. The daily work sits right beside it.",
+  "lede": "A licence that takes 30 days. A sea cable that stops without warning. Savings nobody can explain. STRATA, the heart of Catalyst, shows you which goal is in trouble, what is holding it up and who can fix it.",
   "primary": "Request access",
-  "secondary": "Follow one goal",
+  "secondary": "See how three of them end",
   "screen": {
     "label": "The Command Centre in Catalyst, with the strategy map: problems, and the goals, projects and people behind them. Choose a card to see more.",
     "search": "Search catalyst",
@@ -135,14 +135,174 @@
     },
     "cards": [
       {
-        "name": "People wait too long for an answer",
-        "figure": "17",
-        "unit": "days today, 30 in January",
-        "text": "A licence, an account, a new line. Whatever they ask for, people judge you by how long it takes.",
+        "name": "Connect the whole west coast",
+        "figure": "2,300",
+        "unit": "km of new sea cable",
+        "text": "Hospitals, banks and every phone on the coast will run on it. For now, all of that is waiting for one ship.",
         "links": [
           {
-            "name": "Online form",
-            "note": "Live since March"
+            "name": "New sea cable by August",
+            "note": "Off track"
+          },
+          {
+            "name": "Inland fibre",
+            "note": "On time"
+          }
+        ]
+      },
+      {
+        "name": "New sea cable live by August",
+        "figure": "45",
+        "unit": "days behind the plan",
+        "text": "Six projects in two countries. Five of them are fine, and the ship is waiting for the sixth.",
+        "links": [
+          {
+            "name": "Seabed survey",
+            "note": "Done"
+          },
+          {
+            "name": "Landing permit",
+            "note": "45 days late"
+          }
+        ]
+      },
+      {
+        "name": "0 of 2,300 km laid",
+        "figure": "0",
+        "unit": "km laid, 600 were planned by now",
+        "text": "The cable is on the ship and the ship is in port. Every day there is paid for.",
+        "links": [
+          {
+            "name": "Cable ship",
+            "note": "In port since 14 April"
+          },
+          {
+            "name": "Next reading",
+            "note": "30 June"
+          }
+        ]
+      },
+      {
+        "name": "Landing permit is 45 days late",
+        "figure": "45",
+        "unit": "days late",
+        "text": "Every report said “on track”. Put on one calendar, you can see the permit is late and that two more projects are waiting behind it.",
+        "links": [
+          {
+            "name": "Shore landing",
+            "note": "Can’t start yet"
+          },
+          {
+            "name": "Laying the cable",
+            "note": "Can’t start yet"
+          }
+        ]
+      },
+      {
+        "name": "SAR 18 million a year is waiting",
+        "figure": "18",
+        "unit": "million riyals a year, already booked",
+        "text": "Other companies have booked space on the cable. None of that money comes in until it’s live.",
+        "links": [
+          {
+            "name": "Booked space",
+            "note": "SAR 18 million a year"
+          },
+          {
+            "name": "First payment",
+            "note": "August, if the ship sails"
+          }
+        ]
+      },
+      {
+        "name": "The permit is in another country’s hands",
+        "figure": "6",
+        "unit": "weeks without an answer",
+        "text": "An authority abroad gives it, and nobody had written that down. Now it has an owner here, a contact there and a date.",
+        "links": [
+          {
+            "name": "Omar Khalid",
+            "note": "Calls them every Sunday"
+          },
+          {
+            "name": "Agreed date",
+            "note": "14 June"
+          }
+        ]
+      },
+      {
+        "name": "Salary day has to work",
+        "figure": "4",
+        "unit": "nights with a problem this year",
+        "text": "On the 27th everyone opens the bank’s app at once. If it stops that morning, it’s in the news by lunch.",
+        "links": [
+          {
+            "name": "Core banking 2.0",
+            "note": "Kept away from salary day"
+          },
+          {
+            "name": "Instant transfers",
+            "note": "100 of 100 checks passed"
+          }
+        ]
+      },
+      {
+        "name": "Keep transfers open 99.9% of the month",
+        "figure": "99.8%",
+        "unit": "in May",
+        "text": "99.9% leaves about 43 minutes a month for everything that can go wrong. One night in May used more than that.",
+        "links": [
+          {
+            "name": "Transfers are down",
+            "note": "Fixed in 1 hour 17 minutes"
+          },
+          {
+            "name": "Core banking 2.0",
+            "note": "Has a planned way back"
+          }
+        ]
+      },
+      {
+        "name": "77 minutes without transfers",
+        "figure": "77",
+        "unit": "minutes, and 43 is the limit",
+        "text": "No money moved from 01:10 to 02:27. The cause, the fix and the person who did it are on one page.",
+        "links": [
+          {
+            "name": "Transfers are down",
+            "note": "Fixed by Lina at 02:27"
+          },
+          {
+            "name": "Add a check for settings",
+            "note": "In progress"
+          }
+        ]
+      },
+      {
+        "name": "A supplier changes things and tells nobody",
+        "figure": "9",
+        "unit": "minutes from the change to the alarm",
+        "text": "They changed one setting at 01:01. Now supplier changes go on the calendar first, and the night team can see them.",
+        "links": [
+          {
+            "name": "Supplier change, 01:01",
+            "note": "Linked to the incident"
+          },
+          {
+            "name": "Supplier contract",
+            "note": "Notice period added"
+          }
+        ]
+      },
+      {
+        "name": "Licences take too long",
+        "figure": "17",
+        "unit": "days today, 30 in January",
+        "text": "People take a morning off work to ask where their licence is. A shop that can’t open still pays its rent.",
+        "links": [
+          {
+            "name": "Shop licences online",
+            "note": "The law starts on 30 June"
           },
           {
             "name": "Send people a message",
@@ -151,23 +311,23 @@
         ]
       },
       {
-        "name": "Answer requests in 10 days, not 30",
+        "name": "A licence in 10 days, not 30",
         "figure": "17",
         "unit": "days, and the target is 10",
-        "text": "The number is coming down. The last part depends on one project that is late.",
+        "text": "The number is coming down. What’s left depends on one review that is taking too long.",
         "links": [
           {
-            "name": "Status messages",
+            "name": "Application form",
             "note": "Done"
           },
           {
-            "name": "Identity check",
-            "note": "45 days late"
+            "name": "Owner ID check",
+            "note": "In progress"
           }
         ]
       },
       {
-        "name": "17 days to answer a request",
+        "name": "17 days to get a licence",
         "figure": "17",
         "unit": "days, 19 were planned by now",
         "text": "A little ahead of the plan. The figure is read every month and keeps its source, so nobody argues about it in the meeting.",
@@ -183,178 +343,18 @@
         ]
       },
       {
-        "name": "Identity check is 45 days late",
-        "figure": "45",
-        "unit": "days late",
-        "text": "Every report said “on track”. Put on one calendar, you can see it’s late and that two more projects are waiting behind it.",
-        "links": [
-          {
-            "name": "Fee payment",
-            "note": "Can’t start yet"
-          },
-          {
-            "name": "Visit booking",
-            "note": "Can’t start yet"
-          }
-        ]
-      },
-      {
-        "name": "SAR 3 million was counted twice",
-        "figure": "3",
-        "unit": "million riyals, in two reports",
-        "text": "Three departments claimed 12 million. Some of it was the same saving, so 9 million is what Finance can confirm.",
-        "links": [
-          {
-            "name": "Fewer visits",
-            "note": "SAR 5 million confirmed"
-          },
-          {
-            "name": "Online payments",
-            "note": "SAR 2 million confirmed"
-          }
-        ]
-      },
-      {
-        "name": "We are waiting for a system we don’t own",
-        "figure": "6",
-        "unit": "weeks without an answer",
-        "text": "It belongs to another organisation, and nobody had written that down. Now it has an owner here, a contact there and a date.",
-        "links": [
-          {
-            "name": "Omar Khalid",
-            "note": "Calls them every Sunday"
-          },
-          {
-            "name": "Agreed date",
-            "note": "14 June"
-          }
-        ]
-      },
-      {
-        "name": "The app goes down when everyone needs it",
-        "figure": "4",
-        "unit": "nights with a problem this year",
-        "text": "Salary day, a launch, the last day to apply. Everyone comes at once, and that is when it breaks.",
-        "links": [
-          {
-            "name": "Release 2.0",
-            "note": "Kept away from salary day"
-          },
-          {
-            "name": "New payment page",
-            "note": "100 of 100 checks passed"
-          }
-        ]
-      },
-      {
-        "name": "Keep the app open 99.9% of the month",
-        "figure": "99.8%",
-        "unit": "in March",
-        "text": "99.9% leaves about 43 minutes a month for everything that can go wrong. One night in March used more than that.",
-        "links": [
-          {
-            "name": "Nobody can sign in",
-            "note": "Fixed in 1 hour 17 minutes"
-          },
-          {
-            "name": "Release 2.0",
-            "note": "Has a planned way back"
-          }
-        ]
-      },
-      {
-        "name": "77 minutes down in one night",
-        "figure": "77",
-        "unit": "minutes, and 43 is the limit",
-        "text": "Nobody could sign in from 02:14 to 03:31. The cause, the fix and the person who did it are on one page.",
-        "links": [
-          {
-            "name": "Nobody can sign in",
-            "note": "Fixed by Lina at 03:31"
-          },
-          {
-            "name": "Add a check for settings",
-            "note": "In progress"
-          }
-        ]
-      },
-      {
-        "name": "A supplier changes things and tells nobody",
-        "figure": "9",
-        "unit": "minutes from the change to the alarm",
-        "text": "They changed one setting at 02:05. Now supplier changes go on the calendar first, and the night team can see them.",
-        "links": [
-          {
-            "name": "Supplier change, 02:05",
-            "note": "Linked to the incident"
-          },
-          {
-            "name": "Supplier contract",
-            "note": "Notice period added"
-          }
-        ]
-      },
-      {
-        "name": "The rules change, and proof is hard to find",
-        "figure": "11",
-        "unit": "departments were sent the same PDF",
-        "text": "A year later somebody asks what you did about it, and the answer is in the inbox of a person who has left.",
-        "links": [
-          {
-            "name": "New privacy rule",
-            "note": "Split into 8 pieces of work"
-          },
-          {
-            "name": "Two signatures: why",
-            "note": "Every version is kept"
-          }
-        ]
-      },
-      {
-        "name": "Close 20 audit findings by 30 June",
-        "figure": "15",
-        "unit": "of 20 are closed",
-        "text": "Each finding has an owner, a date and its proof attached. You can open it in front of the auditors.",
-        "links": [
-          {
-            "name": "Remove old access",
-            "note": "Closed by Sara, with proof"
-          },
-          {
-            "name": "Contract records",
-            "note": "Fahad, due Thursday"
-          }
-        ]
-      },
-      {
-        "name": "5 findings are past their date",
-        "figure": "5",
-        "unit": "findings are late",
-        "text": "Omar had nine of the 20. The work was handed out in messages, so nobody could see that he had too much.",
-        "links": [
-          {
-            "name": "Four of Omar’s tasks",
-            "note": "Moved to people with time"
-          },
-          {
-            "name": "Overdue list",
-            "note": "Opened every Sunday"
-          }
-        ]
-      },
-      {
-        "name": "New privacy rule: 30 days left",
+        "name": "New licence law: 30 days left",
         "figure": "30",
         "unit": "days left",
-        "text": "Building took two days, and the review has taken six. You can see whose desk it is on, while there is still time.",
+        "text": "Building took two days, and Legal has had it for six. You can see whose desk it’s on, while there is still time.",
         "links": [
           {
-            "name": "Ask for consent",
+            "name": "Apply online",
             "note": "Done"
           },
           {
-            "name": "Delete my data",
-            "note": "Waiting for review"
+            "name": "Inspect the shop",
+            "note": "Waiting for Legal"
           }
         ]
       }
@@ -373,19 +373,6 @@
       "done": "Done",
       "doing": "In progress",
       "todo": "To do"
-    },
-    "target": "Target"
-  },
-  "goal": {
-    "title": "Answer requests in 10 days",
-    "unit": "days today",
-    "work": [
-      "Online form",
-      "Identity check",
-      "Fee payment",
-      "Status messages",
-      "Visit booking",
-      "Approval screen"
-    ]
+    }
   }
 }
