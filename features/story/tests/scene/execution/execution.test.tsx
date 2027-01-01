@@ -13,5 +13,5 @@ it("fills the stage for its own chapter only", async () => {
   expect(seen[0]).toBe(0);
   expect(seen[2]).toBeGreaterThan(seen[1] ?? 0);
   expect(seen[3]).toBe(0);
-  expect(written()).toContain("متأخر 45 يوماً");
+  expect(written()).toContain("متأخر ٤٥ يوماً");
 });

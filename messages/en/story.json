@@ -11,7 +11,7 @@
     {
       "label": "Before Catalyst",
       "title": "The strategy is spread over eight files.",
-      "body": "Picture an organisation that wants to approve permits in 10 days. Today it takes 30. The goal is in one file, the results are in another, and nobody can say what is slipping."
+      "body": "Leadership made one promise: every request gets an answer in 10 days. A licence, an account, a new line, whatever people ask for, it takes 30 today. The promise is in one file and the results are in another, so nobody can say where it slips."
     },
     {
       "label": "STRATA: Strategy Management",
@@ -20,43 +20,43 @@
     },
     {
       "label": "STRATA: Strategy Management",
-      "title": "Now the weak point is easy to see.",
-      "body": "A permit still takes 30 days, so that goal is off track and its theme is at risk. Leaders and teams see the same map. Let’s follow that goal."
+      "title": "Now you can see which goal is slipping.",
+      "body": "An answer still takes 30 days, so that goal is off track and the theme above it is at risk. The people at the top and the people doing the work see the same map. Let’s follow that goal."
     },
     {
       "label": "Before Catalyst",
-      "title": "Six projects. All of them say “on track”.",
-      "body": "Six projects are meant to bring the 30 days down. Each reports from its own plan, and each report looks fine. But the goal is still late, and nobody knows why."
+      "title": "Six projects. Every report says “on track”.",
+      "body": "Six projects are meant to bring the 30 days down. Each one reports in its own format, and each report is green. The goal is still late, and the next committee will ask why."
     },
     {
       "label": "STRATA: Strategy Execution",
-      "title": "First, put them on one calendar.",
-      "body": "Each project gets a card with its dates and its status. For the first time, all six can be read side by side."
+      "title": "So put all six on one calendar.",
+      "body": "Each project gets a card with its dates and its status. Nobody had seen them side by side before, including the ones a supplier or another department runs."
     },
     {
       "label": "STRATA: Strategy Execution",
-      "title": "Now the real delay shows.",
-      "body": "Document check will finish 45 days late. Fee payment and Site visit booking cannot start until it does. One late project is holding back two more."
+      "title": "Here is the delay.",
+      "body": "Identity check will finish 45 days late. It needs a system that belongs to another organisation, and nobody had written that down. Fee payment and Visit booking can’t start until it’s done."
     },
     {
       "label": "STRATA: Strategy Execution",
-      "title": "Fix that one, and the rest move.",
-      "body": "The team clears the blocker, and the dates move back. The first plan stays as a thin line under each bar, so you can always compare. One by one, the projects finish."
+      "title": "Give it an owner and a date, and the rest can move.",
+      "body": "The other side agrees to a date, and the bars move back. The first plan stays as a thin line under each bar, so you can compare it with what really happened. One by one, the projects finish."
     },
     {
       "label": "Before Catalyst",
-      "title": "Three teams claim SAR 12 million.",
-      "body": "The projects are done. Were they worth it? Three teams each report what they saved, and together it comes to 12 million. It sounds great, but nobody has checked it."
+      "title": "Three departments claim SAR 12 million.",
+      "body": "The projects are done, and Finance asks what they brought in. Three departments each send a number. Together it comes to 12 million, and nobody has checked it."
     },
     {
       "label": "STRATA: Value Management",
       "title": "Some of it is the same money.",
-      "body": "Paying online means fewer visits, and fewer visits means less paper. So the teams counted some of the same savings. In STRATA, a gain claimed twice is marked as an overlap, for everyone to see."
+      "body": "People who pay online visit less, and fewer visits need less paper. So the same saving sits in more than one report. STRATA marks a gain that is claimed twice as an overlap, where everyone can see it."
     },
     {
       "label": "STRATA: Value Management",
-      "title": "So it is counted only once.",
-      "body": "The marked money goes back to the benefit it belongs to. SAR 12 million becomes 9. It is a smaller number, but one you can defend in front of the board."
+      "title": "So it is counted once.",
+      "body": "The overlap goes back to the benefit it belongs to, and 12 million becomes 9. The number is smaller, and you can explain every riyal of it when the auditors ask."
     },
     {
       "label": "STRATA: Value Management",
@@ -65,8 +65,8 @@
     },
     {
       "label": "Before Catalyst",
-      "title": "Five teams, five kinds of score.",
-      "body": "Now the big question: is the organisation doing well? One team says 92%, one says 4.1 out of 5, and another says B+. You cannot add these up."
+      "title": "Five departments, five kinds of score.",
+      "body": "How is the organisation doing? One department says 92%, one says 4.1 out of 5, and another says B+. Somebody will spend a week turning that into one slide."
     },
     {
       "label": "STRATA: Balanced Scorecard",
@@ -76,12 +76,12 @@
     {
       "label": "STRATA: Balanced Scorecard",
       "title": "Then one score, with the reasons behind it.",
-      "body": "Every perspective is scored out of 100, and together they make 64. Operations is in red, at 55. So you know the score, and you know what is pulling it down."
+      "body": "Every perspective is scored out of 100, and together they make 64. Operations is the red one, at 55. When someone asks why the score isn’t higher, you open it and show them."
     },
     {
       "label": "STRATA: Balanced Scorecard",
-      "title": "And you can see it improve.",
-      "body": "At the end of each quarter, the score is saved as a snapshot that never changes. 64, then 71, then 78. Nobody has to remember how it was."
+      "title": "Each quarter stays on the record.",
+      "body": "At the end of a quarter the score is saved and never changes after that. 64, then 71, then 78. If the whole team changes next year, the history is still here."
     },
     {
       "label": "Around STRATA",
@@ -91,7 +91,7 @@
     {
       "label": "The result",
       "title": "30 days became 10.",
-      "body": "The map showed which goal was slipping. The calendar showed why. The value was counted once, and the score went from 64 to 78. One goal, followed from start to finish."
+      "body": "The map showed which goal was slipping, and the calendar showed why. The savings were counted once, and the score went from 64 to 78. That was one goal. You probably have a few more."
     }
   ],
   "scene": {
@@ -112,7 +112,7 @@
     },
     "cards": [
       {
-        "name": "Faster public services",
+        "name": "Faster service",
         "value": "2 OKRs",
         "file": "strategy-final-v3.pptx"
       },
@@ -122,7 +122,7 @@
         "file": "savings-plan.xlsx"
       },
       {
-        "name": "Approve permits in 10 days",
+        "name": "Answer requests in 10 days",
         "value": "0%",
         "file": "goals-new.docx"
       },
@@ -137,9 +137,9 @@
         "file": "payments.pptx"
       },
       {
-        "name": "Days to approve a permit",
+        "name": "Days to answer a request",
         "value": "30",
-        "file": "permits-v3.xlsx"
+        "file": "requests-v3.xlsx"
       },
       {
         "name": "Visits for each request",

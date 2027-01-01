@@ -31,7 +31,7 @@ function Board({ name }: { readonly name: string }) {
   );
 }
 
-/** Payments in a minute: the line that falls when the night goes wrong, and climbs again when it is put right. */
+/** Sign-ins in a minute: the line that falls when the night goes wrong, and climbs again when it is put right. */
 export function Rate({ words }: RateProps) {
   return (
     <>

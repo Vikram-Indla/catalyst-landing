@@ -3,13 +3,13 @@ import { ramp, span } from "../easing";
 /** How long the fix may take, and how long it took, in minutes. */
 export const clock = { allowed: 240, taken: 77 } as const;
 
-/** Payments in a minute through the night: they stop, and come back. In scene units. */
+/** Sign-ins in a minute through the night: they stop, and come back. In scene units. */
 export const night = {
   stops: [1.5, 1.62, 1.45, 1.58, 1.5, 1.6, 0.25, 0.05, 0.05],
   returns: [0.05, 0.05, 0.12, 0.9, 1.42, 1.55, 1.62, 1.52, 1.6],
 } as const;
 
-/** Payment incidents in a month, before and after the lasting fix. */
+/** Sign-in incidents in a month, before and after the lasting fix. */
 export const months: readonly number[] = [5, 6, 5, 2, 1, 1];
 
 /** Where the three things that happened lie on the line of the night, from 0 to 1. */

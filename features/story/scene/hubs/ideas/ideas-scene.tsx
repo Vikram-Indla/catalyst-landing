@@ -5,7 +5,7 @@ import { Idea } from "./idea";
 import { Matrix } from "./matrix";
 import { Votes } from "./votes";
 
-/** One idea from the front desk: found, joined by its repeats, weighed, decided, and felt in the numbers. */
+/** One idea from the counter: found, joined by its repeats, weighed, decided, and felt in the numbers. */
 export function IdeasScene({ words, ...frame }: HubSceneProps<"ideas">) {
   return (
     <HubStage {...frame}>

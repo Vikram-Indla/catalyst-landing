@@ -30,7 +30,7 @@ function homePose(t: number, seconds: number): Pose {
   return { ...pose, x: (pose.x ?? 0) * (1 - back) };
 }
 
-/** The idea itself, carried through the whole story from the front desk to the day it is delivered. */
+/** The idea itself, carried through the whole story from the counter to the day it is delivered. */
 export function Idea({ words }: IdeaProps) {
   return (
     <Move pose={homePose}>

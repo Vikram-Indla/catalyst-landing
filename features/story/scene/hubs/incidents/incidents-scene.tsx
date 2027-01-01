@@ -6,7 +6,7 @@ import { LastingFix } from "./lasting-fix";
 import { Owner } from "./owner";
 import { Rate } from "./rate";
 
-/** A night when payments stop: the alarm, the clock, one owner, the cause, the fix, and the fix that lasts. */
+/** A night when nobody can sign in: the alarm, the clock, one owner, the cause, the fix, and the fix that lasts. */
 export function IncidentsScene({ words, ...frame }: HubSceneProps<"incidents">) {
   return (
     <HubStage {...frame}>
