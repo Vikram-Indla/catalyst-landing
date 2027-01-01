@@ -17,7 +17,7 @@ export function IncidentsScene({ words, ...frame }: HubSceneProps<"incidents">) 
       <Owner words={words} />
       <Cause words={words} />
       <LastingFix words={words} />
-      <Errand hub="incidents" />
+      <Errand hub="incidents" names={words.signs} />
     </HubStage>
   );
 }

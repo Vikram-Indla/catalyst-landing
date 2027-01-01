@@ -1,6 +1,6 @@
 const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
 const arabicSigns: Readonly<Record<string, string>> = { ".": "٫", ",": "٬", "%": "٪" };
-const figure = /([A-Za-z][\w.+-]*(?: \d+)?)|\d+(?:[.,]\d+)*%?|%/g;
+const figure = /(\d+[A-Za-z]\w*|[A-Za-z][\w.+-]*(?: \d+)?)|\d+(?:[.,]\d+)*%?|%/g;
 
 /**
  * A text with its figures in the digits and signs of its language: in Arabic 1,250.5% reads ١٬٢٥٠٫٥٪. Every number the

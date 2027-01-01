@@ -33,5 +33,5 @@ it("opens the product screen on a page that its own menu names", () => {
 
 it("writes every figure in Arabic digits, apart from those inside a Latin name", () => {
   for (const text of textsOf(ar))
-    expect(text.replace(/[A-Za-z][\w.+-]*(?: \d+)?/g, "")).not.toMatch(/[0-9%]/);
+    expect(text.replace(/\d+[A-Za-z]+|[A-Za-z][\w.+-]*(?: \d+)?/g, "")).not.toMatch(/[0-9%]/);
 });

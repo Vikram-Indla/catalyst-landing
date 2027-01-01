@@ -2,6 +2,7 @@ import { along } from "../../../logic/along";
 import { during, span } from "../../../logic/easing";
 import { finishedAt, work } from "../../../logic/hubs/projects";
 import { kinds } from "../../../logic/kinds";
+import { Chip } from "../../parts/chip";
 import { Count } from "../../parts/count";
 import { Fill } from "../../parts/fill";
 import { Label } from "../../parts/label";
@@ -25,7 +26,7 @@ export function Epic({ words }: EpicProps) {
         pose={(t, seconds) => ({
           y: along(t, 0, [1.02, 2.1], [5.02, 0.75]) + Math.sin(seconds * 0.7) * 0.04,
           z: along(t, 0.6, [1.02, 0]),
-          size: along(t, 1.72, [1.02, 1]) * Math.max(1 - span(t, 1.98, 2.16), span(t, 4.98, 5.2)),
+          size: along(t, 1.35, [1.02, 1]) * Math.max(1 - span(t, 1.98, 2.16), span(t, 4.98, 5.2)),
           turn: along(t, -0.14, [1.02, 0]),
         })}
       >
@@ -42,6 +43,9 @@ export function Epic({ words }: EpicProps) {
           <Slab size={[3.1, 0.1, 0.03]} tone="frame" />
           <Fill size={[3.1, 0.1, 0.05]} tone="green" share={shareDone} at={[0, 0, 0.01]} />
         </group>
+        <Move pose={(t) => ({ y: -0.9, z: 0.1, size: 1 - span(t, 0.9, 1.04) })}>
+          <Chip states={[{ text: words.due, tone: "warn" }]} size={0.15} />
+        </Move>
       </Move>
       <Move pose={(t) => ({ y: 2.25, size: during(t, 5.05, 7) })}>
         <Plate wide={3.1} tall={0.62} title={words.goal} mark={kinds.goal} letters={0.16} />

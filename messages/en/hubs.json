@@ -118,9 +118,56 @@
       ],
       "days": "Days in each status",
       "stuck": "Waiting for Legal",
-      "done": "Done",
       "goal": "A licence in 10 days",
-      "pieces": "pieces done"
+      "pieces": "pieces done",
+      "due": "Due 30 June, by law",
+      "workBy": [
+        "Noura, web",
+        "Khalid, payments",
+        "Abeer, inspectors",
+        "Noura, web",
+        "Khalid, payments",
+        "Badr, mobile",
+        "Noura, web",
+        "Abeer, inspectors"
+      ],
+      "held": [
+        "Privacy text",
+        "Fee table",
+        "Appeal form"
+      ],
+      "heldBy": "On Legal’s desk",
+      "results": [
+        "4,120 applied",
+        "3,890 paid",
+        "2,310 visited"
+      ],
+      "offices": [
+        {
+          "name": "Municipality",
+          "says": "“Not our job”"
+        },
+        {
+          "name": "Fire safety",
+          "says": "No answer yet"
+        },
+        {
+          "name": "Tax office",
+          "says": "“Send it again”"
+        },
+        {
+          "name": "Health",
+          "says": "Lost the PDF"
+        },
+        {
+          "name": "Legal",
+          "says": "Away until Sunday"
+        },
+        {
+          "name": "IT",
+          "says": "“Which law?”"
+        }
+      ]
     }
   },
   "products": {
@@ -238,9 +285,32 @@
       ],
       "law": "Keep your number",
       "fresh": "New",
-      "delivered": "Delivered",
       "next": "Next",
-      "kept": "delivered"
+      "kept": "delivered",
+      "askedBy": [
+        "1,900 complaints",
+        "The shops",
+        "Field engineers",
+        "Home internet",
+        "Call centre",
+        "Marketing",
+        "Sales",
+        "Young customers",
+        "Someone senior"
+      ],
+      "reasons": [
+        "1,900 complaints a month",
+        "Fewer people leave us",
+        "People travel in June",
+        "Small change, easy to undo"
+      ],
+      "lawBy": "The regulator",
+      "results": [
+        "Complaints down to 310",
+        "Switch in one day",
+        "New line in 4 minutes",
+        "212 weak spots fixed"
+      ]
     }
   },
   "ideas": {
@@ -365,6 +435,40 @@
         "May",
         "Jun",
         "Jul"
+      ],
+      "questions": [
+        "“Where is my licence?”",
+        "“Is it ready yet?”",
+        "“Who has my papers?”",
+        "“Do I come back tomorrow?”",
+        "“Did I forget something?”",
+        "“Why so long?”"
+      ],
+      "comment": "“Same here, all day.”",
+      "commentBy": "Yousef, call centre",
+      "twinsBy": [
+        "Call centre, 9 votes",
+        "Small office, 6 votes"
+      ],
+      "others": [
+        "Online booking",
+        "One app",
+        "New chairs",
+        "Paper leaflets",
+        "Archive room",
+        "New head office",
+        "Queue screen"
+      ],
+      "stageDays": [
+        "Sunday",
+        "Monday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "drafts": [
+        "Papers arrived",
+        "Being checked",
+        "Licence ready"
       ]
     }
   },
@@ -480,7 +584,25 @@
         "Get money back"
       ],
       "none": "No tests",
-      "ready": "Ready"
+      "ready": "Ready",
+      "examples": [
+        "Salary at midnight",
+        "No signal halfway",
+        "Wrong PIN, 3 times"
+      ],
+      "badNote": "The money went twice",
+      "fixes": [
+        "Sign-in broke",
+        "Card limits fixed",
+        "Still sent twice",
+        "All fixed"
+      ],
+      "added": [
+        "One wrong digit",
+        "Closed account",
+        "Refunded twice",
+        "Name is different"
+      ]
     }
   },
   "releases": {
@@ -594,7 +716,7 @@
         "F",
         "S"
       ],
-      "frozen": "Frozen",
+      "frozen": "Frozen: salaries",
       "tonight": "Tonight",
       "runbook": [
         "Back up the accounts",
@@ -606,8 +728,35 @@
       ],
       "planned": "Planned minutes",
       "actual": "Actual minutes",
-      "failed": "Failed",
-      "live": "Live"
+      "failed": "Failed: 2 totals differ",
+      "live": "Live",
+      "teams": [
+        "Payments team",
+        "Payments team",
+        "Cards team",
+        "App team",
+        "Cards team",
+        "App team"
+      ],
+      "signers": [
+        "Reem: 96 tests pass",
+        "Faisal: no open risk",
+        "Nadia: branches know"
+      ],
+      "owners": [
+        "Reem, 15 min",
+        "Faisal, 5 min",
+        "Reem, 15 min",
+        "Badr, 15 min",
+        "Nadia, 10 min",
+        "Faisal, 10 min"
+      ],
+      "notesTitle": "Release notes, drafted by AI",
+      "notes": [
+        "See transfers as they happen",
+        "Faster on salary day",
+        "Arabic dates are right"
+      ]
     }
   },
   "incidents": {
@@ -739,7 +888,14 @@
         "Slow evenings",
         "214 complaints",
         "“Is it just me?”"
-      ]
+      ],
+      "followersFrom": [
+        "Mobile towers",
+        "Call centre",
+        "Partner abroad",
+        "The shops"
+      ],
+      "detour": "Sent through the second cable"
     }
   },
   "tasks": {
@@ -851,7 +1007,7 @@
         "Close the accounts",
         "Attach the proof"
       ],
-      "linked": "Belongs to: Audit finding 12",
+      "linked": "Audit finding 12: people who left can still log in",
       "late": "Overdue tasks",
       "done": "done",
       "streams": [
@@ -859,7 +1015,47 @@
         "Contracts",
         "Records"
       ],
-      "healthy": "Healthy"
+      "roles": [
+        "IT",
+        "Branches",
+        "Contracts",
+        "Archive"
+      ],
+      "todo": "to do",
+      "names": [
+        "Close old access",
+        "Shared logins",
+        "Visitor list",
+        "ATM cash counts",
+        "Loan files",
+        "Unsigned forms",
+        "Old ID copies",
+        "Complaints",
+        "Camera records",
+        "Vault key list",
+        "Fire drill",
+        "Branch key list",
+        "Expired contract",
+        "Supplier list",
+        "Cleaning firm",
+        "Insurance",
+        "Rent renewals",
+        "Old invoices",
+        "Scan old files",
+        "Archive labels"
+      ],
+      "state": "In progress",
+      "cleared": [
+        "ATM cash counts",
+        "Loan files, forms",
+        "ID copies",
+        "Expired contract"
+      ],
+      "proof": [
+        "6 closed, with proof",
+        "6 closed, with proof",
+        "8 closed, with proof"
+      ]
     }
   },
   "folio": {
@@ -958,15 +1154,15 @@
       "answer": "Nothing above 20 metres.",
       "links": [
         {
-          "type": "Project",
+          "type": "Project, 3 streets",
           "name": "City coverage"
         },
         {
-          "type": "Story",
+          "type": "Story, answered 3 May",
           "name": "Ask the airport"
         },
         {
-          "type": "Release",
+          "type": "Release, live since June",
           "name": "Coverage map 1.4"
         }
       ],
@@ -990,7 +1186,44 @@
       "arabic": "الأبراج قرب المطار",
       "arabicAnswer": "لا شيء أعلى من 20 متراً.",
       "english": "English",
-      "arabicName": "العربية"
+      "arabicName": "العربية",
+      "body": [
+        "Planes land right over this roof.",
+        "The airport set the limit on 3 May.",
+        "Low antennas may be allowed.",
+        "Ask again every January.",
+        "Ask for airport safety."
+      ],
+      "arabicBody": [
+        "تهبط الطائرات فوق هذا السطح.",
+        "حدد المطار الارتفاع في 3 مايو.",
+        "قد يُسمح بالهوائيات المنخفضة.",
+        "اسأل مجدداً كل يناير.",
+        "اسأل عن قسم سلامة المطار."
+      ],
+      "rows": [
+        [
+          "Market St",
+          "8 m",
+          "Good"
+        ],
+        [
+          "School St",
+          "9 m",
+          "Good"
+        ],
+        [
+          "Harbour St",
+          "7 m",
+          "Fair"
+        ]
+      ],
+      "rules": [
+        "Nothing above 25 metres.",
+        "Nothing above 20 metres.",
+        "20 metres. Ask every year.",
+        "Street-light antennas are fine."
+      ]
     }
   }
 }

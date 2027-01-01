@@ -16,13 +16,15 @@ import { Tally } from "../../parts/tally";
 import { Tinted } from "../../parts/tinted";
 import { Wire } from "../../parts/wire";
 import type { HubSceneProps } from "../hub-stage";
-import { heightAt, roadAt } from "./course";
+import { heightAt, roadAt } from "../../../logic/hubs/course";
 
 type RoadProps = Pick<HubSceneProps<"products">, "words">;
 
 interface StopProps extends RoadProps {
   readonly place: number;
 }
+
+const across = (k: number) => lerp(-3.3, 3.3, k);
 
 const toneAt = (place: number, t: number): Tone => {
   if (place < room && t > deliveredAt(place)) return "green";
@@ -55,11 +57,11 @@ function Stop({ place, words }: StopProps) {
       <Move pose={(t) => ({ x, y: card + (isUp ? 0.48 : -0.48), z: 0.2, size: span(t, 5, 5.05) })}>
         <Chip
           states={[
-            { text: words.delivered, tone: "good" },
+            { text: nth(words.results, Math.min(place, room - 1)), tone: "good" },
             { text: words.next, tone: "info" },
           ]}
           now={(t) => (place === room ? 1 : t > deliveredAt(place) ? 0 : -1)}
-          size={0.12}
+          size={0.105}
         />
       </Move>
     </>
@@ -78,10 +80,9 @@ export function Road({ words }: RoadProps) {
         z={0.02}
         tone="frame"
         drawn={(t) => span(t, 3.02, 3.4)}
-        lay={(ribbon, _, share) => {
-          const across = (k: number) => lerp(-3.3, 3.3, k);
-          ribbon.lay({ x: (k) => lead * across(k), y: (k) => heightAt(across(k)), to: share });
-        }}
+        lay={(ribbon, _, share) =>
+          ribbon.lay({ x: (k) => lead * across(k), y: (k) => heightAt(across(k)), to: share })
+        }
       />
       {range(room + 1).map((place) => (
         <Stop key={place} place={place} words={words} />
@@ -94,7 +95,14 @@ export function Road({ words }: RoadProps) {
           size: span(t, 4.06, 4.2) * 0.96,
         })}
       >
-        <Plate wide={2.02} tall={0.52} title={words.law} mark={kinds.urgent} letters={0.135} />
+        <Plate
+          wide={2.02}
+          tall={0.52}
+          title={words.law}
+          note={words.lawBy}
+          mark={kinds.urgent}
+          letters={0.135}
+        />
         <Move pose={(t) => ({ x: -0.693, z: 0.12, size: t > deliveredAt(1) ? 1 : 0 })}>
           <Badge mark={kinds.done} size={0.285} />
         </Move>

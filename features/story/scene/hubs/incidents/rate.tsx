@@ -3,6 +3,7 @@ import { range } from "@/shared/functions/list/list";
 import { during, ramp, span } from "../../../logic/easing";
 import { night } from "../../../logic/hubs/incidents";
 import { useSetting } from "../../kit/setting";
+import { Chip } from "../../parts/chip";
 import { Label } from "../../parts/label";
 import { Move } from "../../parts/move";
 import { Slab } from "../../parts/slab";
@@ -78,6 +79,9 @@ export function Rate({ words }: RateProps) {
           drawn={(t) => 0.2 + 0.8 * span(t, 4.1, 4.56)}
           tone={(t) => (t > 4.3 ? "green" : "red")}
         />
+        <Move pose={(t) => ({ x: 1.2, y: 0.55, z: 0.15, size: span(t, 4.4, 4.54) })}>
+          <Chip states={[{ text: words.detour, tone: "info" }]} size={0.13} />
+        </Move>
       </Move>
     </>
   );

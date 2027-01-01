@@ -1,4 +1,6 @@
 import { Errand } from "../../robot/errand";
+import { nth } from "@/shared/functions/list/list";
+
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Answers } from "./answers";
 import { Order } from "./order";
@@ -13,7 +15,7 @@ export function ProductsScene({ words, ...frame }: HubSceneProps<"products">) {
       <Order words={words} />
       <Road words={words} />
       {words.requests.map((name, n) => (
-        <Request key={name} n={n} name={name} />
+        <Request key={name} n={n} name={name} by={nth(words.askedBy, n)} />
       ))}
       <Errand hub="products" />
     </HubStage>

@@ -10,7 +10,7 @@ import { Votes } from "./votes";
 export function IdeasScene({ words, ...frame }: HubSceneProps<"ideas">) {
   return (
     <HubStage {...frame}>
-      <Desk />
+      <Desk words={words} />
       <Votes words={words} />
       <Matrix words={words} />
       <Decision words={words} />

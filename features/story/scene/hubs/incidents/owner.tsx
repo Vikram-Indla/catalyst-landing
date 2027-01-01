@@ -39,7 +39,7 @@ export function Owner({ words }: OwnerProps) {
                 size: during(t, 2.22 + n * 0.05, 2.94) * 0.95,
               })}
             >
-              <Person name={name} tone="dim" />
+              <Person name={name} note={nth(words.followersFrom, n)} tone="dim" />
             </Move>
           </group>
         );

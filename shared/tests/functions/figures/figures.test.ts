@@ -7,6 +7,6 @@ it("writes figures and their signs in the digits of the language", () => {
 });
 
 it("leaves names in Latin letters as they are", () => {
-  const names = "requests-v3.xlsx و Resource 360";
+  const names = "requests-v3.xlsx و Resource 360 و 5G";
   expect(figuresIn("ar", names)).toBe(names);
 });

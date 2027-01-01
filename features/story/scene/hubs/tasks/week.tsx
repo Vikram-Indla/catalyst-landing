@@ -32,8 +32,8 @@ export function Week({ words }: WeekProps) {
           at={[lead * 3.15, 0.18, 0]}
         />
       </Move>
-      <Move pose={() => ({ x: 0, y: 2.3, z: 0.1 })}>
-        <Person name={nth(words.people, 1)} tone="blue" />
+      <Move pose={() => ({ x: 0, y: 2.45, z: 0.1 })}>
+        <Person name={nth(words.people, 1)} note={nth(words.roles, 1)} tone="blue" />
       </Move>
     </Move>
   );

@@ -10,8 +10,8 @@ type LanguagesProps = Pick<HubSceneProps<"folio">, "words">;
 /** The page in both languages, turned from one to the other with its layout. */
 export function Languages({ words }: LanguagesProps) {
   const sides = [
-    { heading: words.heading, text: words.answer, isBack: false },
-    { heading: words.arabic, text: words.arabicAnswer, isBack: true },
+    { heading: words.heading, text: words.answer, body: words.body, isBack: false },
+    { heading: words.arabic, text: words.arabicAnswer, body: words.arabicBody, isBack: true },
   ];
   return (
     <>
@@ -23,7 +23,7 @@ export function Languages({ words }: LanguagesProps) {
           size: during(t, 5.04, 7) * 1.12,
         })}
       >
-        {sides.map(({ heading, text, isBack }) => (
+        {sides.map(({ heading, text, body, isBack }) => (
           <Move
             key={heading}
             pose={(t) => ({
@@ -32,7 +32,7 @@ export function Languages({ words }: LanguagesProps) {
               size: turnedAt(t) > 0.5 === isBack ? 1 : 0,
             })}
           >
-            <Sheet heading={heading} text={text} lines={5} letters={0.24} isTurned={isBack} />
+            <Sheet heading={heading} text={text} body={body} letters={0.24} isTurned={isBack} />
           </Move>
         ))}
       </Move>

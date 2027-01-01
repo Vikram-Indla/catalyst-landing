@@ -1,5 +1,3 @@
-import { range } from "@/shared/functions/list/list";
-
 import { useSetting } from "../../kit/setting";
 import { Label } from "../../parts/label";
 import { Slab } from "../../parts/slab";
@@ -7,7 +5,7 @@ import { Slab } from "../../parts/slab";
 interface SheetProps {
   readonly heading: string;
   readonly text: string;
-  readonly lines: number;
+  readonly body: readonly string[];
   readonly letters?: number | undefined;
   readonly isTurned?: boolean | undefined;
 }
@@ -15,10 +13,8 @@ interface SheetProps {
 /** The size of a page of the wiki in the scene. */
 export const sheet = { wide: 3.1, tall: 4.1 } as const;
 
-const lengths = [2.5, 2.2, 2.45, 1.6, 2.3];
-
 /** A page of the wiki: its heading, the sentence that matters, and lines of text. `isTurned` sets it for the other way of reading. */
-export function Sheet({ heading, text, lines, letters = 0.21, isTurned = false }: SheetProps) {
+export function Sheet({ heading, text, body, letters = 0.21, isTurned = false }: SheetProps) {
   const { lead, start, end, isRtl } = useSetting();
   const way = isTurned ? !isRtl : isRtl;
   const side = isTurned ? -lead : lead;
@@ -47,17 +43,18 @@ export function Sheet({ heading, text, lines, letters = 0.21, isTurned = false }
         room={2.5}
         at={[edge + side * 0.12, 0.98, 0.09]}
       />
-      {range(lines).map((line) => {
-        const long = lengths[line % lengths.length] ?? 2;
-        return (
-          <Slab
-            key={line}
-            size={[long, 0.09, 0.02]}
-            tone="dim"
-            at={[edge + (side * long) / 2, 0.42 - line * 0.29, 0.06]}
-          />
-        );
-      })}
+      {body.map((line, n) => (
+        <Label
+          key={line}
+          text={line}
+          size={0.125}
+          ink="soft"
+          isRtl={way}
+          align={align}
+          room={sheet.wide - 0.56}
+          at={[edge, 0.44 - n * 0.3, 0.065]}
+        />
+      ))}
     </group>
   );
 }

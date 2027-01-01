@@ -24,21 +24,28 @@ function roomBelow({ width, height }: View): number {
   return Math.max(height * 0.25, height - words - longer - foot);
 }
 
-function reachFor(view: View, isNarrow: boolean, fov: number): number {
+interface Lens {
+  readonly isNarrow: boolean;
+  readonly fov: number;
+  readonly closest: number;
+}
+
+function reachFor(view: View, { isNarrow, fov, closest }: Lens): number {
   const { width, height } = view;
   const tall = 2 * Math.tan((fov * Math.PI) / 360) * distance;
-  const underTheBar = (0.93 * height) / Math.max(bar, height - bar);
+  const underTheBar = (0.93 * closest * height) / Math.max(bar, height - bar);
   const besideAll = (across * height) / (tall * width);
   if (isNarrow) return Math.max(1, besideAll * Math.max(1, (tallness * width) / roomBelow(view)));
-  return Math.max(1, underTheBar, besideAll / 0.52);
+  return Math.max(closest, underTheBar, besideAll / 0.52);
 }
 
 interface RigProps {
   readonly zoomAt: (t: number) => number;
+  readonly closest?: number | undefined;
 }
 
-/** Follows the scroll and moves one steady camera: beside the words on a wide page, below them on a narrow one. */
-export function Rig({ zoomAt }: RigProps) {
+/** Follows the scroll and moves one steady camera: beside the words on a wide page, below them on a narrow one. `closest` under 1 lets it come nearer where there is room. */
+export function Rig({ zoomAt, closest = 1 }: RigProps) {
   const { lead, isNarrow } = useSetting();
   const camera = useThree((state) => state.camera);
   const speed = useRef(0);
@@ -56,7 +63,11 @@ export function Rig({ zoomAt }: RigProps) {
     if (!(camera instanceof PerspectiveCamera)) return;
     const { width, height } = size;
     const zoom = isNarrow ? Math.min(1, zoomAt(story.t)) : zoomAt(story.t);
-    camera.position.set(0, 0, (distance * reachFor(size, isNarrow, camera.fov)) / zoom);
+    camera.position.set(
+      0,
+      0,
+      (distance * reachFor(size, { isNarrow, fov: camera.fov, closest })) / zoom,
+    );
     const x = isNarrow ? 0 : -width * aside * lead;
     const y = isNarrow ? (roomBelow(size) - height) / 2 + foot : -bar / 2;
     camera.setViewOffset(width, height, x, y, width, height);

@@ -27,7 +27,13 @@ function Table({ words }: PageProps) {
               })}
             >
               <Slab size={[0.82, 0.25, 0.03]} round={0.06} tone="tile" />
-              <Slab size={[0.5, 0.07, 0.02]} tone="mute" at={[0, 0, 0.02]} />
+              <Label
+                text={nth(nth(words.rows, row), column)}
+                size={0.115}
+                align="center"
+                room={0.74}
+                at={[0, 0, 0.025]}
+              />
             </Move>
           ))}
         </Move>
@@ -48,7 +54,7 @@ export function Page({ words }: PageProps) {
           size: during(t, 2.02, 3.94) * along(t, 0.98, [3.02, 1.16]),
         })}
       >
-        <Sheet heading={words.heading} text={words.answer} lines={4} />
+        <Sheet heading={words.heading} text={words.answer} body={words.body.slice(0, 3)} />
         <Table words={words} />
         <Move pose={(t) => ({ y: 0.98, z: 0.16, size: span(t, 3.46, 3.6) })}>
           <Slab size={[2.8, 0.6, 0.08]} round={0.1} tone="green" />

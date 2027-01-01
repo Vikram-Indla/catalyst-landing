@@ -1,9 +1,10 @@
-import { range } from "@/shared/functions/list/list";
+import { nth, range } from "@/shared/functions/list/list";
 
 import { Errand } from "../../robot/errand";
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Epic } from "./epic";
 import { Lanes } from "./lanes";
+import { Offices } from "./offices";
 import { Story } from "./story";
 import { Waiting } from "./waiting";
 import { WorkCard } from "./work-card";
@@ -12,9 +13,10 @@ import { WorkCard } from "./work-card";
 export function ProjectsScene({ words, ...frame }: HubSceneProps<"projects">) {
   return (
     <HubStage {...frame}>
+      <Offices words={words} />
       <Epic words={words} />
       {words.stories.map((name, n) => (
-        <Story key={name} n={n} name={name} done={words.done} />
+        <Story key={name} n={n} name={name} done={nth(words.results, n)} />
       ))}
       <Lanes words={words} />
       {range(words.work.length).map((n) => (

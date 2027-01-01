@@ -21,6 +21,7 @@ export interface SceneFrame {
 
 interface SceneProps extends SceneFrame {
   readonly zoomAt: (t: number) => number;
+  readonly closest?: number | undefined;
   readonly children: ReactNode;
 }
 
@@ -31,7 +32,8 @@ function loopFor(isLive: boolean, isStill: boolean): "never" | "demand" | "alway
 
 /** A story in 3D: one canvas behind the page's words. It draws only while the visitor can see it. */
 export function Scene(props: SceneProps) {
-  const { zoomAt, children, theme, isLive, isStill, isRtl, isNarrow, quality, onReady } = props;
+  const { zoomAt, closest, children, theme, isLive, isStill, isRtl, isNarrow, quality, onReady } =
+    props;
   const [isSlow, setSlow] = useState(false);
   const onSlow = useCallback(() => {
     setSlow(true);
@@ -47,7 +49,7 @@ export function Scene(props: SceneProps) {
       aria-hidden
     >
       <SettingScope isRtl={isRtl} isNarrow={isNarrow}>
-        <Rig zoomAt={zoomAt} />
+        <Rig zoomAt={zoomAt} closest={closest} />
         {isStill ? null : <Pace onSlow={onSlow} />}
         <World
           key={`${theme}-${String(isNarrow)}`}

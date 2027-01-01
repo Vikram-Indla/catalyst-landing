@@ -10,6 +10,7 @@ import { Count } from "../../parts/count";
 import { Label } from "../../parts/label";
 import { Move } from "../../parts/move";
 import { Slab } from "../../parts/slab";
+import { Notes } from "./notes";
 import { TimeBar } from "./time-bar";
 import type { HubSceneProps } from "../hub-stage";
 
@@ -25,11 +26,12 @@ function toneOf(step: number, t: number): Tone {
 interface RowProps {
   readonly n: number;
   readonly name: string;
+  readonly owner: string;
   readonly failed: string;
 }
 
-function Row({ n, name, failed }: RowProps) {
-  const { lead, start } = useSetting();
+function Row({ n, name, owner, failed }: RowProps) {
+  const { lead, start, end } = useSetting();
   const from = 3.05 + n * 0.04;
   const isBad = n === failure.step;
   return (
@@ -48,6 +50,7 @@ function Row({ n, name, failed }: RowProps) {
         align={start}
         at={[-lead * 3.1, 0.13, 0.07]}
       />
+      <Label text={owner} size={0.135} ink="soft" align={end} at={[lead * 3.1, 0.13, 0.07]} />
       <TimeBar
         tone={() => "dim"}
         from={() => startOf(n, minutes.planned)}
@@ -63,11 +66,11 @@ function Row({ n, name, failed }: RowProps) {
         y={-0.12}
       />
       {isBad ? (
-        <Move pose={() => ({ x: 2.55, y: 0.14, z: 0.09 })}>
+        <Move pose={() => ({ x: 0.55, y: 0.14, z: 0.09 })}>
           <Chip
             states={[{ text: failed, tone: "bad" }]}
             now={(t) => (isFailing(t) ? 0 : -1)}
-            size={0.13}
+            size={0.11}
           />
         </Move>
       ) : null}
@@ -84,8 +87,9 @@ export function Runbook({ words }: RunbookProps) {
   return (
     <Move pose={(t) => ({ y: along(t, 0.55, [5.02, -0.45]), size: during(t, 3.02, 7) })}>
       {words.runbook.map((name, n) => (
-        <Row key={name} n={n} name={name} failed={words.failed} />
+        <Row key={name} n={n} name={name} owner={nth(words.owners, n)} failed={words.failed} />
       ))}
+      <Notes words={words} />
       <Move pose={(t) => ({ y: 2.62, size: span(t, 5.06, 5.24) })}>
         {facts.map(({ label, value, x }) => (
           <Move key={label} pose={() => ({ x })}>

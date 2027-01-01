@@ -7,11 +7,12 @@ import { kinds } from "../../../logic/kinds";
 import { Badge } from "../../parts/badge";
 import { Move, type Pose } from "../../parts/move";
 import { Plate } from "../../parts/plate";
-import { roadAt } from "./course";
+import { roadAt } from "../../../logic/hubs/course";
 
 interface RequestProps {
   readonly n: number;
   readonly name: string;
+  readonly by: string;
 }
 
 const isKept = (n: number) => placeOf(n, true) < room;
@@ -55,10 +56,10 @@ function poseOf(n: number, t: number, seconds: number): Pose {
 }
 
 /** One request: in the pile where all are urgent, then in its place in the order, then on the road. */
-export function Request({ n, name }: RequestProps) {
+export function Request({ n, name, by }: RequestProps) {
   return (
     <Move pose={(t, seconds) => poseOf(n, t, seconds)}>
-      <Plate wide={2.02} tall={0.52} title={name} mark={kinds.urgent} letters={0.135}>
+      <Plate wide={2.02} tall={0.52} title={name} note={by} mark={kinds.urgent} letters={0.135}>
         <Move pose={(t) => ({ x: -0.693, z: 0.04, size: t > 2.2 ? 1 : 0 })}>
           <Badge mark={kinds.change} size={0.285} />
         </Move>

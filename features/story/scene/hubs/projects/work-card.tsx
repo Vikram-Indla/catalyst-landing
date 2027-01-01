@@ -39,6 +39,7 @@ export function WorkCard({ n, words }: WorkCardProps) {
         wide={2.12}
         tall={0.54}
         title={nth(words.work, n)}
+        note={nth(words.workBy, n)}
         mark={kinds[nth(work, n).kind]}
         letters={0.135}
       />

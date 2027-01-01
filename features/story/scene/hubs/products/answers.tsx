@@ -15,12 +15,33 @@ type AnswersProps = Pick<HubSceneProps<"products">, "words">;
 
 const long = 3;
 
-function Answer({ n, question }: { readonly n: number; readonly question: string }) {
+function Answer({
+  n,
+  question,
+  reason,
+}: {
+  readonly n: number;
+  readonly question: string;
+  readonly reason: string;
+}) {
   const { lead, start } = useSetting();
   const risen = (t: number) => span(t, 1.24 + n * 0.07, 1.46 + n * 0.07);
   return (
     <group position={[-lead * 1.6, 1 - n * 0.88, 0]}>
-      <Label text={question} size={0.16} align={start} at={[-lead * (long / 2), 0.24, 0]} />
+      <Label
+        text={question}
+        size={0.16}
+        align={start}
+        weight={600}
+        at={[-lead * (long / 2), 0.25, 0]}
+      />
+      <Label
+        text={reason}
+        size={0.13}
+        ink="soft"
+        align={start}
+        at={[-lead * (long / 2), -0.26, 0]}
+      />
       <Slab size={[long, 0.16, 0.06]} tone="frame" />
       <Fill
         size={[long, 0.16, 0.14]}
@@ -41,7 +62,7 @@ export function Answers({ words }: AnswersProps) {
       <Tallies words={words} />
       <Move pose={(t) => ({ y: -0.35, size: during(t, 1.1, 1.94) })}>
         {words.questions.map((question, n) => (
-          <Answer key={question} n={n} question={question} />
+          <Answer key={question} n={n} question={question} reason={nth(words.reasons, n)} />
         ))}
         <Move pose={() => ({ x: 1.95, y: -0.3 })}>
           <Dial

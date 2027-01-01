@@ -44,7 +44,7 @@ export function Story({ n, name, done }: StoryProps) {
         <Chip
           states={[{ text: done, tone: "good" }]}
           now={(t) => (t > 5.3 + late ? 0 : -1)}
-          size={0.12}
+          size={0.125}
           at={[0, -0.52, 0.05]}
         />
       </Move>

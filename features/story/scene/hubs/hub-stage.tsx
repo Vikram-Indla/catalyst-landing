@@ -18,7 +18,7 @@ const steady = () => 1;
 /** The stage of a hub's own story, seen from one steady distance. */
 export function HubStage({ children, ...frame }: HubStageProps) {
   return (
-    <Scene {...frame} zoomAt={steady}>
+    <Scene {...frame} zoomAt={steady} closest={0.84}>
       {children}
     </Scene>
   );

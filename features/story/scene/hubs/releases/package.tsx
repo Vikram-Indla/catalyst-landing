@@ -1,3 +1,5 @@
+import { nth } from "@/shared/functions/list/list";
+
 import { along } from "../../../logic/along";
 import { arc, span } from "../../../logic/easing";
 import { kinds } from "../../../logic/kinds";
@@ -9,7 +11,15 @@ import { gateAt } from "./places";
 
 type PackageProps = Pick<HubSceneProps<"releases">, "words">;
 
-function Change({ n, name }: { readonly n: number; readonly name: string }) {
+function Change({
+  n,
+  name,
+  team,
+}: {
+  readonly n: number;
+  readonly name: string;
+  readonly team: string;
+}) {
   return (
     <Move
       pose={(t, seconds) => {
@@ -22,7 +32,7 @@ function Change({ n, name }: { readonly n: number; readonly name: string }) {
         };
       }}
     >
-      <Plate wide={2.8} tall={0.68} title={name} mark={kinds.change} letters={0.17} />
+      <Plate wide={2.8} tall={0.68} title={name} note={team} mark={kinds.change} letters={0.17} />
     </Move>
   );
 }
@@ -50,7 +60,7 @@ export function Package({ words }: PackageProps) {
         <Plate wide={3.6} tall={0.8} title={words.name} mark={kinds.release} letters={0.24} />
       </Move>
       {words.changes.map((name, n) => (
-        <Change key={name} n={n} name={name} />
+        <Change key={name} n={n} name={name} team={nth(words.teams, n)} />
       ))}
     </>
   );

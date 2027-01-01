@@ -27,11 +27,7 @@ function Version({ n, words }: VersionsProps & { readonly n: number }) {
         };
       }}
     >
-      <Sheet
-        heading={words.heading}
-        text={n === last ? words.callout : words.answer}
-        lines={2 + n}
-      />
+      <Sheet heading={words.heading} text={nth(words.rules, n)} body={words.body.slice(0, 2 + n)} />
       <Move pose={(t) => ({ x: 0.75, y: 2.05, z: 0.12, size: nearness(n, t) })}>
         <Chip
           states={[{ text: nth(words.versions, n), tone: n === last ? "good" : "info" }]}

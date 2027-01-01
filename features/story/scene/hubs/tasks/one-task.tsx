@@ -50,6 +50,12 @@ export function OneTask({ words }: OneTaskProps) {
           align={start}
           at={[-lead * 2.44, 0.68, 0.1]}
         />
+        <Chip
+          states={[{ text: words.state, tone: "info" }]}
+          size={0.145}
+          align={start}
+          at={[-lead * 0.5, 0.68, 0.1]}
+        />
         <Move pose={() => ({ x: 2.1, y: 0.95, z: 0.12 })}>
           <Person name={words.owner} tone="blue" />
         </Move>
@@ -63,7 +69,7 @@ export function OneTask({ words }: OneTaskProps) {
         drawn={(t) => span(t, 3.3, 3.44) * (1 - span(t, 3.92, 4))}
       />
       <Move pose={(t) => ({ y: -2.12, size: during(t, 3.36, 3.94) })}>
-        <Plate wide={4.6} tall={0.62} title={words.linked} mark={kinds.project} letters={0.16} />
+        <Plate wide={5.6} tall={0.62} title={words.linked} mark={kinds.project} letters={0.16} />
       </Move>
     </>
   );

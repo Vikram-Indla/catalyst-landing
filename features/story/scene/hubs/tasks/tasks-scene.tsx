@@ -1,4 +1,6 @@
 import { Errand } from "../../robot/errand";
+import { nth } from "@/shared/functions/list/list";
+
 import { type HubSceneProps, HubStage } from "../hub-stage";
 import { Heaps } from "./heaps";
 import { Late } from "./late";
@@ -12,7 +14,7 @@ export function TasksScene({ words, ...frame }: HubSceneProps<"tasks">) {
   return (
     <HubStage {...frame}>
       {tasks.map(({ before }, n) => (
-        <Tile key={[before.person, before.row].join()} n={n} />
+        <Tile key={[before.person, before.row].join()} n={n} name={nth(words.names, n)} />
       ))}
       <Heaps words={words} />
       <Week words={words} />

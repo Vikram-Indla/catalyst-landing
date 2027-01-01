@@ -5,6 +5,7 @@ import { arc, span } from "../../../logic/easing";
 import { doneAt, tasks, week } from "../../../logic/hubs/tasks";
 import type { Tone } from "../../kit/palette";
 import { Glyph } from "../../parts/glyph";
+import { Label } from "../../parts/label";
 import { Move, type Pose } from "../../parts/move";
 import { Tinted } from "../../parts/tinted";
 import { doneSpot, pileAt, weekAt } from "./places";
@@ -32,7 +33,7 @@ function poseOf(n: number, t: number, seconds: number): Pose {
     x: along(t, first.x, [1.02, middle.x], [goes, last.x], [4.9, end.x]),
     y: along(t, first.y, [1.02, middle.y], [goes, last.y], [4.9, end.y]),
     z: 0.1 + arc(span(t, goes, goes + 0.42)) * (isMoved ? 0.9 : 0.1),
-    size: sizeOf(isBusy, t),
+    size: sizeOf(isBusy, t) * (isBusy ? along(t, 1, [1.02, 0.79], [goes, 1]) : 1),
     tilt: isBusy
       ? Math.sin(seconds * 0.9 + before.row * 0.5) * 0.012 * before.row * (t < 1 ? 1 : 0)
       : 0,
@@ -47,12 +48,21 @@ function toneOf(n: number, t: number): Tone {
 }
 
 /** One task: in someone's pile, in a day of the week, in its fair place, and done. */
-export function Tile({ n }: { readonly n: number }) {
+export function Tile({ n, name }: { readonly n: number; readonly name: string }) {
   return (
     <Move pose={(t, seconds) => poseOf(n, t, seconds)}>
-      <Tinted size={[1.15, 0.36, 0.3]} round={0.12} tone={(t) => toneOf(n, t)} />
-      <Move pose={(t) => ({ z: 0.17, size: t > 5 && n < doneAt(t) ? 1 : 0 })}>
-        <Glyph icon="check-mark" size={0.24} ink="on-tone" />
+      <Tinted size={[1.56, 0.37, 0.26]} round={0.12} tone={(t) => toneOf(n, t)} />
+      <Label
+        text={name}
+        size={0.122}
+        weight={600}
+        ink="on-tone"
+        align="center"
+        room={1.2}
+        at={[0, 0, 0.145]}
+      />
+      <Move pose={(t) => ({ x: 0.68, z: 0.17, size: t > 5 && n < doneAt(t) ? 1 : 0 })}>
+        <Glyph icon="check-mark" size={0.16} ink="on-tone" />
       </Move>
     </Move>
   );

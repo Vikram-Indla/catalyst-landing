@@ -2,6 +2,7 @@ import { range } from "@/shared/functions/list/list";
 
 import { during, span } from "../../../logic/easing";
 import { month } from "../../../logic/hubs/releases";
+import { useSetting } from "../../kit/setting";
 import { Glyph } from "../../parts/glyph";
 import { Label } from "../../parts/label";
 import { Move } from "../../parts/move";
@@ -54,6 +55,7 @@ function Day({ date, tonight }: { readonly date: number; readonly tonight: strin
 
 /** The month, with the frozen days at its end and tonight, which is free. */
 export function Month({ words }: MonthProps) {
+  const { lead } = useSetting();
   const frozen = dayAt(lastFrozen);
   return (
     <Move pose={(t) => ({ y: 0.1, size: during(t, 2.02, 2.94) })}>
@@ -66,9 +68,9 @@ export function Month({ words }: MonthProps) {
       {range(month.days).map((index) => (
         <Day key={index} date={index + 1} tonight={words.tonight} />
       ))}
-      <Move pose={(t) => ({ x: frozen.x + 1.75, y: frozen.y, size: span(t, 2.34, 2.5) })}>
-        <Slab size={[1.7, 0.42, 0.1]} round={0.12} tone="sky" />
-        <Move pose={() => ({ x: -0.58, z: 0.06 })}>
+      <Move pose={(t) => ({ x: frozen.x + 2, y: frozen.y, size: span(t, 2.34, 2.5) })}>
+        <Slab size={[2.3, 0.42, 0.1]} round={0.12} tone="sky" />
+        <Move pose={() => ({ x: -0.92, z: 0.06 })}>
           <Glyph icon="status-warning" size={0.2} ink="on-tone" />
         </Move>
         <Label
@@ -77,7 +79,8 @@ export function Month({ words }: MonthProps) {
           weight={600}
           ink="on-tone"
           align="center"
-          at={[0, 0, 0.07]}
+          room={1.6}
+          at={[lead * 0.12, 0, 0.07]}
         />
       </Move>
     </Move>

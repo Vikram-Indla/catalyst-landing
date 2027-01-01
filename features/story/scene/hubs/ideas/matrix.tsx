@@ -72,6 +72,7 @@ export function Matrix({ words }: MatrixProps) {
           })}
         >
           <Slab size={[0.3, 0.3, 0.2]} round={0.15} tone={spot[1] > 0.5 ? "blue" : "dim"} />
+          <Label text={nth(words.others, n)} size={0.115} align="center" at={[0, 0.27, 0.05]} />
         </Move>
       ))}
       <Move pose={(t) => ({ ...best, z: 0.2, size: span(t, 3.3, 3.5) })}>

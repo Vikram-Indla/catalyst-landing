@@ -27,6 +27,11 @@ export function Runs({ words }: RunsProps) {
           tone: nth(runs, n) === checks.first ? "green" : "sky",
         }))}
       />
+      {words.fixes.map((name, n) => (
+        <Move key={name} pose={() => ({ x: (n - 1.5) * 1.5, y: -0.5, z: 0.19 })}>
+          <Label text={name} size={0.135} weight={600} align="center" room={1.42} />
+        </Move>
+      ))}
       <Label
         text={words.inRuns}
         size={0.17}

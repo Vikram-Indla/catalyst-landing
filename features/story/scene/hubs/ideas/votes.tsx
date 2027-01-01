@@ -54,10 +54,12 @@ function Heap({ n, name }: { readonly n: number; readonly name: string }) {
 function Twin({
   n,
   name,
+  by,
   merged,
 }: {
   readonly n: number;
   readonly name: string;
+  readonly by: string;
   readonly merged: string;
 }) {
   const side = n === 0 ? -1 : 1;
@@ -71,7 +73,15 @@ function Twin({
         tilt: along(t, side * 0.12, [2.24 + n * 0.1, 0]),
       })}
     >
-      <Plate wide={4.2} tall={0.95} title={name} mark={kinds.idea} letters={0.17} tone="tile" />
+      <Plate
+        wide={4.2}
+        tall={0.95}
+        title={name}
+        note={by}
+        mark={kinds.idea}
+        letters={0.17}
+        tone="tile"
+      />
       <Chip
         states={[{ text: `+${String(nth(joined, n))}`, tone: "info" }]}
         now={(t) => (t < 2.3 + n * 0.1 ? 0 : -1)}
@@ -104,8 +114,18 @@ export function Votes({ words }: VotesProps) {
       {words.weights.map((name, n) => (
         <Heap key={name} n={n} name={name} />
       ))}
+      <Move
+        pose={(t) => ({
+          x: 2.12,
+          y: 0.35,
+          z: 0.3,
+          size: span(t, 1.5, 1.62) * (1 - span(t, 1.94, 2.06)),
+        })}
+      >
+        <Plate wide={2.5} tall={0.74} title={words.comment} note={words.commentBy} letters={0.15} />
+      </Move>
       {words.twins.map((name, n) => (
-        <Twin key={name} n={n} name={name} merged={words.merged} />
+        <Twin key={name} n={n} name={name} by={nth(words.twinsBy, n)} merged={words.merged} />
       ))}
     </>
   );

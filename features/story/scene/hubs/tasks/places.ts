@@ -20,5 +20,5 @@ export const fullDay = floor - 0.4 + 4.5 * 0.56;
 
 /** The place of a task among those that are done. */
 export function doneSpot(n: number): Spot {
-  return { x: ((n % 5) - 2) * 1.25, y: 0.95 - Math.floor(n / 5) * 0.68 };
+  return { x: ((n % 4) - 1.5) * 1.68, y: 1.18 - Math.floor(n / 4) * 0.54 };
 }

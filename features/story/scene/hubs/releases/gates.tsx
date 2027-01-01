@@ -1,3 +1,5 @@
+import { nth } from "@/shared/functions/list/list";
+
 import { during, span } from "../../../logic/easing";
 import { Chip } from "../../parts/chip";
 import { Label } from "../../parts/label";
@@ -28,7 +30,15 @@ function Gate({ n, name, words }: GatesProps & { readonly n: number; readonly na
         </Move>
         <Slab size={[0.34, 0.34, 0.24]} round={0.16} tone="mute" />
       </Move>
-      <Label text={name} size={0.2} weight={650} align="center" at={[0, 2.3, 0.1]} />
+      <Label text={name} size={0.2} weight={650} align="center" at={[0, 2.42, 0.1]} />
+      <Label
+        text={nth(words.signers, n)}
+        size={0.135}
+        ink="soft"
+        align="center"
+        room={2.05}
+        at={[0, 2.1, 0.1]}
+      />
       <Chip
         states={[
           { text: words.wait, tone: "warn" },

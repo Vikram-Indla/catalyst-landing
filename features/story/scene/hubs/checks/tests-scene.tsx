@@ -13,7 +13,7 @@ export function TestsScene({ words, ...frame }: HubSceneProps<"tests">) {
       <FailedCase words={words} />
       <Runs words={words} />
       <Coverage words={words} />
-      <Errand hub="tests" />
+      <Errand hub="tests" names={words.added} />
     </HubStage>
   );
 }

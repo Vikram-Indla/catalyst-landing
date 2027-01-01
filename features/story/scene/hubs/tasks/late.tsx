@@ -16,6 +16,7 @@ type LateProps = Pick<HubSceneProps<"tasks">, "words">;
 const [wide, step] = [5.2, 0.62];
 
 function Falling({ words }: LateProps) {
+  const { lead } = useSetting();
   return (
     <Move pose={(t) => ({ y: -1.6, size: during(t, 4.04, 4.94) })}>
       <Slab size={[6.6, 4.9, 0.1]} round={0.2} at={[0, 1.5, -0.08]} />
@@ -43,6 +44,13 @@ function Falling({ words }: LateProps) {
             align="center"
             at={[0, nth(late, day) * step + 0.36, 0.05]}
           />
+          {day === 0 ? null : (
+            <Chip
+              states={[{ text: nth(words.cleared, day - 1), tone: "good" }]}
+              size={0.105}
+              at={[day < 4 ? lead * 0.45 : 0, nth(late, day) * step + 0.74, 0.07]}
+            />
+          )}
         </Move>
       ))}
     </Move>
@@ -70,15 +78,15 @@ export function Late({ words }: LateProps) {
           key={name}
           pose={(t) => ({
             x: (n - 1) * 2.2,
-            y: -2.1,
+            y: -2.25,
             size: span(t, 5.4 + n * 0.05, 5.54 + n * 0.05),
           })}
         >
           <Slab size={[2.05, 0.95, 0.1]} round={0.14} />
           <Label text={name} size={0.165} weight={600} align="center" at={[0, 0.2, 0.07]} />
           <Chip
-            states={[{ text: words.healthy, tone: "good" }]}
-            size={0.125}
+            states={[{ text: nth(words.proof, n), tone: "good" }]}
+            size={0.1}
             at={[0, -0.18, 0.08]}
           />
         </Move>

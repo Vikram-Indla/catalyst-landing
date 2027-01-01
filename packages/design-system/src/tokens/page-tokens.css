@@ -1,11 +1,12 @@
 :root {
-  --c1-page-width: 76rem;
+  --c1-page-width: clamp(76rem, 86vw, 120rem);
+  --c1-font-page-root-size: clamp(100%, calc(43.75% + 0.625vw), 150%);
   --c1-page-gutter: clamp(1.25rem, 4vw, 3rem);
   --c1-page-measure: 44rem;
   --c1-page-lede-measure: 36rem;
-  --c1-page-bar: 64px;
+  --c1-page-bar: 4rem;
   --c1-z-page: 1;
-  --c1-page-control: 44px;
+  --c1-page-control: 2.75rem;
   --c1-page-view: 100svh;
   --c1-page-story: 1900vh;
   --c1-page-story-short: 720vh;
@@ -38,6 +39,35 @@
   --c1-font-tight-line-height: 1.2;
   --c1-font-price-size: 2.1rem;
   --c1-font-initials-size: 0.625rem;
+  --c1-font-body-large-line-height: 1.5rem;
+  --c1-font-body-medium-line-height: 1.25rem;
+  --c1-font-body-small-line-height: 1rem;
+  --c1-font-code-line-height: 1.25rem;
+  --c1-font-heading-large-line-height: 1.75rem;
+  --c1-font-heading-medium-line-height: 1.5rem;
+  --c1-font-heading-small-line-height: 1.25rem;
+  --c1-font-heading-xlarge-line-height: 2rem;
+  --c1-font-heading-xsmall-line-height: 1.25rem;
+  --c1-font-heading-xxlarge-line-height: 2.25rem;
+  --c1-font-heading-xxsmall-line-height: 1rem;
+  --c1-font-metric-large-line-height: 2rem;
+  --c1-font-metric-medium-line-height: 1.75rem;
+  --c1-font-metric-small-line-height: 1.25rem;
+  --c1-space-050: 0.25rem;
+  --c1-space-075: 0.375rem;
+  --c1-space-100: 0.5rem;
+  --c1-space-1000: 5rem;
+  --c1-space-125: 0.625rem;
+  --c1-space-150: 0.75rem;
+  --c1-space-175: 0.875rem;
+  --c1-space-200: 1rem;
+  --c1-space-250: 1.25rem;
+  --c1-space-300: 1.5rem;
+  --c1-space-350: 1.75rem;
+  --c1-space-400: 2rem;
+  --c1-space-500: 2.5rem;
+  --c1-space-600: 3rem;
+  --c1-space-800: 4rem;
   --c1-scene-board: #ffffff;
   --c1-scene-frame: #e4e6ea;
   --c1-scene-tile: #f5f6f8;
@@ -105,6 +135,19 @@
 }
 
 :root:lang(ar) {
+  --c1-font-body-large-line-height: 1.75rem;
+  --c1-font-body-medium-line-height: 1.5rem;
+  --c1-font-body-small-line-height: 1.25rem;
+  --c1-font-heading-large-line-height: 2rem;
+  --c1-font-heading-medium-line-height: 1.75rem;
+  --c1-font-heading-small-line-height: 1.5rem;
+  --c1-font-heading-xlarge-line-height: 2.25rem;
+  --c1-font-heading-xsmall-line-height: 1.5rem;
+  --c1-font-heading-xxlarge-line-height: 2.5rem;
+  --c1-font-heading-xxsmall-line-height: 1.25rem;
+  --c1-font-metric-large-line-height: 2.25rem;
+  --c1-font-metric-medium-line-height: 2rem;
+  --c1-font-metric-small-line-height: 1.5rem;
   --c1-font-display-line-height: 1.35;
   --c1-font-display-spacing: 0;
   --c1-font-title-line-height: 1.35;

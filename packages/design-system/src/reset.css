@@ -5,6 +5,7 @@
 }
 
 html {
+  font-size: var(--c1-font-page-root-size);
   scroll-behavior: smooth;
   scroll-padding-block-start: calc(var(--c1-page-bar) + var(--c1-space-200));
   color: var(--c1-color-text);
