@@ -34,5 +34,13 @@
   {
     "file": "packages/design-system/src/base/top-bar/menu.client.tsx",
     "reason": "Opens and closes the group of pages in the bar"
+  },
+  {
+    "file": "packages/design-system/src/base/product-window/strategy-map.client.tsx",
+    "reason": "Lights a card's line under the mouse and opens what is behind the chosen card"
+  },
+  {
+    "file": "packages/design-system/src/base/product-window/tilt.client.tsx",
+    "reason": "Leans the product's window towards the mouse"
   }
 ]

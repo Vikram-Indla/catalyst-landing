@@ -1,10 +1,18 @@
-import type { CardKind, MapCardContent } from "./content";
+import type { CardPlace } from "./content";
 
-/** The row each kind of card stands in, from the top. */
-export const rowOf: Readonly<Record<CardKind, number>> = { theme: 0, okr: 1, keyResult: 2 };
+/** A card's line: up through every card above it and down through every card below. */
+export function lineageOf(places: readonly CardPlace[], id: string): ReadonlySet<string> {
+  const above = (from: string): readonly string[] => {
+    const under = places.find((place) => place.id === from)?.under;
+    return under === undefined ? [] : [under, ...above(under)];
+  };
+  const below = (from: string): readonly string[] =>
+    places.filter(({ under }) => under === from).flatMap((place) => [place.id, ...below(place.id)]);
+  return new Set([id, ...above(id), ...below(id)]);
+}
 
-/** The curve from the card above to this one, across a strip 16 wide and 1 high. */
-export function linkPath({ column, under = column }: Pick<MapCardContent, "column" | "under">) {
-  const [from, to] = [under + 1, column + 1];
-  return `M${from} 0C${from} 0.6 ${to} 0.4 ${to} 1`;
+/** The curve between two cards, across a strip 8 wide and 1 high, its ends running under both. */
+export function linkPath(from: number, to: number): string {
+  const [start, end] = [from + 1, to + 1];
+  return `M${start} 0V0.25C${start} 0.6 ${end} 0.4 ${end} 0.75V1`;
 }

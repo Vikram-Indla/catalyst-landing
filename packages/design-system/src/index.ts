@@ -29,7 +29,10 @@ export { PlaceLink } from "./base/place-link";
 export { Point } from "./base/point";
 export { Price } from "./base/price";
 export { ProductWindow } from "./base/product-window";
-export type { MapCardContent as ProductCard } from "./base/product-window/content";
+export type {
+  MapCardContent as ProductCard,
+  MenuArea as ProductMenuArea,
+} from "./base/product-window/content";
 export { Section } from "./base/section";
 export { SectionHeading } from "./base/section-heading";
 export { SkipLink } from "./base/skip-link";

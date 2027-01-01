@@ -1,90 +1,61 @@
-import { Icon } from "../icon";
-import type { IconName } from "../icon/glyphs";
 import type { CardKind, CardStatus, MapCardContent } from "./content";
-import { Lozenge } from "./lozenge";
+import type { ScreenIconName } from "../icon/screen-glyphs";
 import styles from "./map.module.css";
+import { ScreenIcon } from "./screen-icon";
 
-interface MapCardProps {
-  readonly card: MapCardContent;
+interface KindProps {
+  readonly card: Pick<MapCardContent, "kind" | "kindName">;
 }
 
-const kindIcons: Readonly<Record<CardKind, IconName>> = {
+interface StatusProps {
+  readonly card: Pick<MapCardContent, "status" | "statusName">;
+}
+
+const kindIcons: Readonly<Record<CardKind, ScreenIconName>> = {
   theme: "theme",
   okr: "objective",
-  keyResult: "key-result",
-};
-
-const statusIcons: Readonly<Record<CardStatus, IconName>> = {
-  good: "status-success",
+  kpi: "target",
+  project: "project",
+  dependency: "link",
+  benefit: "goal",
   risk: "status-warning",
 };
 
-function Bar({ bar }: Pick<MapCardContent, "bar">) {
-  const starts = bar.map((_, index) =>
-    bar.slice(0, index).reduce((sum, { share }) => sum + share, 0),
-  );
+const statusIcons: Readonly<Record<CardStatus, ScreenIconName>> = {
+  good: "status-success",
+  risk: "status-warning",
+  off: "status-error",
+};
+
+/** The small label that says what a card is. */
+export function KindLabel({ card }: KindProps) {
   return (
-    <svg className={styles.bar} viewBox="0 0 100 2" preserveAspectRatio="none">
-      {bar.map(({ share, tone }, index) => (
-        <rect
-          key={starts[index]}
-          className={styles.part}
-          data-tone={tone}
-          x={(starts[index] ?? 0) * 100}
-          width={share * 100 - 1}
-          height="2"
-        />
-      ))}
-    </svg>
+    <span className={styles.kind} data-kind={card.kind}>
+      <ScreenIcon name={kindIcons[card.kind]} size="small" />
+      {card.kindName}
+    </span>
   );
 }
 
-function Head({ card }: MapCardProps) {
-  const { kind, kindName, name, state, owner } = card;
+/** Where a card stands, in a sign and in words. */
+export function StatusLine({ card }: StatusProps) {
   return (
-    <>
-      <p className={styles.kind} data-kind={kind}>
-        <Icon name={kindIcons[kind]} size="small" />
-        {kindName}
-      </p>
-      <p className={styles.name}>{name}</p>
-      {state === undefined ? null : (
-        <p className={styles.line}>
-          <Lozenge>{state}</Lozenge>
-          {owner}
-        </p>
-      )}
-    </>
+    <span className={styles.status} data-status={card.status}>
+      <ScreenIcon name={statusIcons[card.status]} size="small" />
+      {card.statusName}
+    </span>
   );
 }
 
-/** One card of the map: what it is, how it stands, and what it asks for next. */
-export function MapCard({ card }: MapCardProps) {
-  const { status, statusName, beside, expected, bar, summary, next, isCalm } = card;
+/** One card of the map: a small label, the problem in its own words, and where it stands. */
+export function MapCard({ card }: { readonly card: MapCardContent }) {
   return (
-    <div
-      className={styles.card}
-      data-kind={card.kind}
-      data-column={card.column}
-      data-perspective={card.perspective}
-      data-under={card.under !== undefined}
-      data-followed={card.isFollowed}
-    >
-      <Head card={card} />
-      <p className={styles.line}>
-        <span className={styles.status} data-status={status}>
-          <Icon name={statusIcons[status]} size="small" />
-          {statusName}
-        </span>
-        {beside}
-      </p>
-      {expected === undefined ? null : <p className={styles.line}>{expected}</p>}
-      <Bar bar={bar} />
-      <p className={styles.line}>{summary}</p>
-      <p className={styles.next} data-calm={isCalm}>
-        <Icon name={isCalm ? "check-circle" : "arrow-right"} size="small" isTurned={!isCalm} />
-        {next}
-      </p>
-    </div>
+    <span className={styles.card} data-status={card.status}>
+      <span className={styles.face}>
+        <KindLabel card={card} />
+        <span className={styles.name}>{card.name}</span>
+        <StatusLine card={card} />
+      </span>
+    </span>
   );
 }

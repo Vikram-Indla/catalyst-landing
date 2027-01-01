@@ -1,36 +1,39 @@
-import { Icon } from "../icon";
-import type { IconName } from "../icon/glyphs";
+import { useId } from "react";
+
 import type { WindowContent } from "./content";
-import styles from "./index.module.css";
+import styles from "./menu.module.css";
+import { ScreenIcon } from "./screen-icon";
 
-const icons: readonly IconName[] = ["dashboard", "timeline", "shapes", "objective", "feedback"];
+type SideMenuProps = Pick<WindowContent, "hub" | "areas" | "current">;
 
-/** The hub's areas, the first one open. */
-export function SideMenu({
-  hub,
-  areas,
-  menu,
-  current,
-}: Pick<WindowContent, "hub" | "areas" | "menu" | "current">) {
+/** The hub's menu as the product has it: one area open at a time, and a line that leads to the page it is on. */
+export function SideMenu({ hub, areas, current }: SideMenuProps) {
+  const group = useId();
   return (
-    <div className={styles.menu}>
+    <div className={styles.root}>
       <p className={styles.hub}>
         <span className={styles.tile} />
         {hub}
       </p>
-      {areas.map((area, place) => (
-        <div key={area}>
-          <p className={styles.area} data-open={place === 0}>
-            {area}
-          </p>
-          {(place === 0 ? menu : []).map((name, index) => (
-            <p key={name} className={styles.item} data-current={name === current}>
-              <Icon name={icons[index] ?? "dashboard"} />
+      {areas.map(({ name, pages }) => {
+        const isHere = pages.some((page) => page.name === current);
+        return (
+          <details key={name} name={group} open={isHere}>
+            <summary className={styles.area} data-here={isHere}>
               {name}
-            </p>
-          ))}
-        </div>
-      ))}
+              <ScreenIcon name="chevron-down" size="small" />
+            </summary>
+            <ul className={styles.pages}>
+              {pages.map((page) => (
+                <li key={page.name} className={styles.page} data-current={page.name === current}>
+                  <ScreenIcon name={page.icon} />
+                  {page.name}
+                </li>
+              ))}
+            </ul>
+          </details>
+        );
+      })}
     </div>
   );
 }

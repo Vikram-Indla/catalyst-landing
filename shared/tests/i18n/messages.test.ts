@@ -27,5 +27,11 @@ it("keeps every placeholder of a sentence in both languages", () => {
 });
 
 it("opens the product screen on a page that its own menu names", () => {
-  for (const { opening } of [en, ar]) expect(opening.screen.menu).toContain(opening.screen.current);
+  for (const { opening } of [en, ar])
+    expect(opening.screen.areas[0]?.pages).toContain(opening.screen.current);
+});
+
+it("writes every figure in Arabic digits, apart from those inside a Latin name", () => {
+  for (const text of textsOf(ar))
+    expect(text.replace(/[A-Za-z][\w.+-]*(?: \d+)?/g, "")).not.toMatch(/[0-9%]/);
 });

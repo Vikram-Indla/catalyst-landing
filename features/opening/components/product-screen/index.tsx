@@ -4,30 +4,34 @@ import { useMessages } from "next-intl";
 import { nth } from "@/shared/functions/list/list";
 
 import { cards, example } from "../../logic/example";
+import { menuIcons } from "../../logic/menu";
 
-/** The product open on its Command Centre, with the goal that the story below follows on the map. */
+/** The product open on its strategy map, each card a problem that large organisations know, with what is behind it. */
 export function ProductScreen() {
-  const { kinds, statuses, calm, map, cards: words, ...screen } = useMessages().opening.screen;
+  const { kinds, statuses, map, areas, cards: words, ...screen } = useMessages().opening.screen;
   return (
     <ProductWindow
       content={{
         ...screen,
         person: example.person,
+        areas: areas.map(({ name, pages }, area) => ({
+          name,
+          pages: pages.map((page, index) => ({
+            name: page,
+            icon: nth(nth(menuIcons, area), index),
+          })),
+        })),
         map: {
           ...map,
-          cards: cards.map((card, index) => {
-            const { name, owner, beside, expected, summary, next } = nth(words, index);
+          start: example.start,
+          cards: cards.map(({ icons, ...card }, index) => {
+            const { links, ...said } = nth(words, index);
             return {
               ...card,
+              ...said,
               kindName: kinds[card.kind],
-              name,
-              state: owner === undefined ? undefined : screen.state,
-              owner,
               statusName: statuses[card.status],
-              beside,
-              expected,
-              summary,
-              next: next ?? calm,
+              links: links.map((link, place) => ({ ...link, icon: nth(icons, place) })),
             };
           }),
         },

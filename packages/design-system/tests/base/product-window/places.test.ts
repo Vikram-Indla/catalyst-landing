@@ -1,11 +1,14 @@
-import { linkPath, rowOf } from "../../../src/base/product-window/places";
+import { lineageOf, linkPath } from "../../../src/base/product-window/places";
+import { cards } from "./example";
 
-it("runs a line from the middle of the card above to the middle of this one", () => {
-  expect(linkPath({ column: 1, under: 3 })).toBe("M4 0C4 0.6 2 0.4 2 1");
-  expect(linkPath({ column: 13 })).toBe("M14 0C14 0.6 14 0.4 14 1");
+const places = Object.values(cards);
+
+it("follows a card up to its theme and down to all that hangs from it", () => {
+  expect([...lineageOf(places, "okr")]).toEqual(["okr", "theme"]);
+  expect([...lineageOf(places, "theme")].toSorted()).toEqual(["okr", "project", "theme"]);
 });
 
-it("stands themes over OKRs over key results", () => {
-  expect(rowOf.theme).toBeLessThan(rowOf.okr);
-  expect(rowOf.okr).toBeLessThan(rowOf.keyResult);
+it("draws a line from the middle of one card to the middle of the other", () => {
+  expect(linkPath(0, 0)).toMatch(/^M1 0.*1 0\.75V1$/);
+  expect(linkPath(1, 4)).toMatch(/^M2 0.*5 0\.75V1$/);
 });

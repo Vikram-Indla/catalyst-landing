@@ -1,21 +1,21 @@
 import { render, screen } from "@testing-library/react";
 
-import { MapCard } from "../../../src/base/product-window/map-card";
+import { KindLabel, MapCard, StatusLine } from "../../../src/base/product-window/map-card";
 import { cards } from "./example";
 
-it("says what a theme is, who owns it and what it asks for", () => {
-  const { container } = render(<MapCard card={cards.theme} />);
-  expect(screen.getByText("Faster services")).toBeVisible();
-  expect(screen.getByText("Activated").parentElement).toHaveTextContent("ActivatedSara");
-  expect(screen.getByText("At risk")).toHaveAttribute("data-status", "risk");
-  expect(screen.getByText("Review 1 OKR")).toHaveAttribute("data-calm", "false");
-  const parts = [...container.querySelectorAll(".part")];
-  expect(parts.map((part) => part.getAttribute("x"))).toEqual(["0", "50"]);
+it("leads with the problem, under a small label that says what it is", () => {
+  render(<MapCard card={cards.project} />);
+  expect(screen.getByText("45 days late")).toBeVisible();
+  expect(screen.getByText("Project card")).toHaveAttribute("data-kind", "project");
+  expect(screen.getByText("Off track")).toHaveAttribute("data-status", "off");
 });
 
-it("shows a key result with its expected value and no owner", () => {
-  render(<MapCard card={cards.keyResult} />);
-  expect(screen.getByText("Expected by May 31: 19")).toBeVisible();
-  expect(screen.queryByText("Activated")).toBeNull();
-  expect(screen.getByText("Nothing needs you")).toHaveAttribute("data-calm", "true");
+it("has a sign for the label and for the status", () => {
+  const { container } = render(
+    <>
+      <KindLabel card={cards.okr} />
+      <StatusLine card={cards.okr} />
+    </>,
+  );
+  expect(container.querySelectorAll("svg")).toHaveLength(2);
 });

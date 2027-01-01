@@ -1,8 +1,10 @@
 import { Icon } from "../icon";
+import { CardPanel } from "./card-panel";
 import type { WindowContent } from "./content";
 import styles from "./index.module.css";
 import { Lozenge } from "./lozenge";
-import { StrategyMap } from "./strategy-map";
+import { MapCard } from "./map-card";
+import { StrategyMap } from "./strategy-map.client";
 
 interface CommandCentreProps {
   readonly content: WindowContent;
@@ -14,7 +16,7 @@ export function CommandCentre({ content }: CommandCentreProps) {
   return (
     <div className={styles.page}>
       <p className={styles.quiet}>
-        {areas[0]} / {current}
+        {areas[0]?.name} / {current}
       </p>
       <div className={styles.head}>
         <p className={styles.title}>
@@ -39,7 +41,20 @@ export function CommandCentre({ content }: CommandCentreProps) {
           {filter}
         </span>
       </p>
-      <StrategyMap map={map} />
+      <StrategyMap
+        label={map.label}
+        start={map.start}
+        close={map.close}
+        cards={map.cards.map((card) => ({
+          id: card.id,
+          row: card.row,
+          column: card.column,
+          under: card.under,
+          isFollowed: card.isFollowed,
+          face: <MapCard card={card} />,
+          panel: <CardPanel card={card} behind={map.behind} />,
+        }))}
+      />
     </div>
   );
 }

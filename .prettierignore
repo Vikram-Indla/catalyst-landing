@@ -1,6 +1,7 @@
 package-lock.json
 packages/design-system/src/tokens/tokens.css
 packages/design-system/src/base/icon/glyphs.ts
+packages/design-system/src/base/icon/screen-glyphs.ts
 /coverage/
 .cache/
 .next/

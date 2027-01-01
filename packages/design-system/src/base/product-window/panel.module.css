@@ -1,0 +1,58 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--c1-space-100);
+  align-items: stretch;
+  font-size: var(--c1-font-body-small-size);
+  line-height: var(--c1-font-body-small-line-height);
+}
+
+.name {
+  font-size: var(--c1-font-heading-small-size);
+  font-weight: var(--c1-font-heading-weight);
+  line-height: var(--c1-font-heading-small-line-height);
+}
+
+.group {
+  display: grid;
+  gap: var(--c1-space-100);
+  padding: var(--c1-space-150);
+  color: var(--c1-color-text-subtle);
+  border: var(--c1-border-width-default) solid var(--c1-color-border);
+  border-radius: var(--c1-radius-large);
+}
+
+.number {
+  display: block;
+  font-size: var(--c1-font-heading-xlarge-size);
+  font-weight: var(--c1-font-heading-weight);
+  line-height: var(--c1-font-heading-xlarge-line-height);
+  color: var(--c1-color-text);
+}
+
+.behind {
+  font-weight: var(--c1-font-weight-bold);
+  color: var(--c1-color-text);
+}
+
+.links {
+  display: grid;
+  gap: var(--c1-space-100);
+}
+
+.link {
+  display: flex;
+  gap: var(--c1-space-100);
+}
+
+.link svg {
+  flex: none;
+  margin-block-start: var(--c1-space-025);
+  color: var(--c1-color-icon-subtle);
+}
+
+.linkName {
+  display: block;
+  font-weight: var(--c1-font-weight-medium);
+  color: var(--c1-color-text);
+}

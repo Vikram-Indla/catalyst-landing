@@ -64,8 +64,8 @@ test("opens the menu with the keyboard and closes it with Escape", async ({
 
 test("keeps one question open at a time", async ({ page, locale }) => {
   await page.goto(`/${locale}`);
-  const questions = page.locator("details");
+  const questions = page.locator("#questions details");
   await questions.nth(2).locator("summary").click();
-  await expect(page.locator("details[open]")).toHaveCount(1);
+  await expect(page.locator("#questions details[open]")).toHaveCount(1);
   await expect(questions.nth(2)).toHaveAttribute("open", "");
 });

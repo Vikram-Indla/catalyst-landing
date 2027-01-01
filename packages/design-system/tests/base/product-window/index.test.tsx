@@ -1,11 +1,11 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 
 import { ProductWindow } from "../../../src/base/product-window";
 import { example } from "./example";
 
-it("is one picture to a screen reader, with the whole screen inside", () => {
+it("is one named object with its map inside, ready to use", () => {
   render(<ProductWindow content={example} />);
-  const picture = screen.getByRole("img", { name: "The product" });
-  expect(picture).toHaveTextContent("Approve permits");
-  for (const part of picture.children) expect(part).toHaveAttribute("aria-hidden", "true");
+  const product = screen.getByRole("group", { name: "The product" });
+  expect(within(product).getAllByRole("radio")).toHaveLength(example.map.cards.length);
+  expect(product).toHaveTextContent("Command Centre");
 });

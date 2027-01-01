@@ -1,0 +1,11 @@
+.root {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.root::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--c1-color-border-bold);
+}

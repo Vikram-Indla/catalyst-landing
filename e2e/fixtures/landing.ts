@@ -33,10 +33,12 @@ export const test = base.extend<Landing>({
     const { length } = words.story.steps;
     await give(async (step) => {
       await page.locator("#story").evaluate(
-        (story, share) => {
+        async (story, share) => {
           const room = story.clientHeight - window.innerHeight;
           const top = story.getBoundingClientRect().top + window.scrollY;
           window.scrollTo({ top: top + room * share, behavior: "instant" });
+          for (let frame = 0; frame < 2; frame += 1)
+            await new Promise((drawn) => requestAnimationFrame(drawn));
         },
         (step + 0.6) / length,
       );

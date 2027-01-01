@@ -4,27 +4,105 @@
   "primary": "Request access",
   "secondary": "Follow one goal",
   "screen": {
-    "label": "The Command Centre in Catalyst: a map of the strategy, from each theme to its OKRs and their key results, with the status of each.",
+    "label": "The Command Centre in Catalyst, with the strategy map: problems, and the goals, projects and people behind them. Choose a card to see more.",
     "search": "Search catalyst",
     "create": "Create",
     "hub": "STRATA",
     "areas": [
-      "Strategy Management",
-      "Strategy Execution",
-      "Value Management",
-      "Balanced Scorecard",
-      "Measurement",
-      "Governance",
-      "Integration",
-      "Reporting",
-      "Administration"
-    ],
-    "menu": [
-      "Command Centre",
-      "Cycles & periods",
-      "Themes",
-      "OKRs",
-      "Executive Review"
+      {
+        "name": "Strategy Management",
+        "pages": [
+          "Command Centre",
+          "Cycles & periods",
+          "Themes",
+          "OKRs",
+          "Executive Review"
+        ]
+      },
+      {
+        "name": "Strategy Execution",
+        "pages": [
+          "Project cards",
+          "Dependencies"
+        ]
+      },
+      {
+        "name": "Value Management",
+        "pages": [
+          "Portfolios",
+          "Benefits",
+          "Value Position",
+          "Reconciliation findings"
+        ]
+      },
+      {
+        "name": "Balanced Scorecard",
+        "pages": [
+          "Scorecards",
+          "Performance overview",
+          "Snapshot and governance",
+          "Framework and Perspectives"
+        ]
+      },
+      {
+        "name": "Measurement",
+        "pages": [
+          "KPI library",
+          "KPI types",
+          "Actuals",
+          "Assignments",
+          "Calculated results",
+          "Tasks"
+        ]
+      },
+      {
+        "name": "Governance",
+        "pages": [
+          "Overview",
+          "Forums",
+          "Decisions & actions",
+          "Board packs",
+          "Tasks",
+          "Audit & history"
+        ]
+      },
+      {
+        "name": "Integration",
+        "pages": [
+          "Overview and runs",
+          "Sources & references",
+          "File import",
+          "Findings & reconciliation",
+          "Evidence and audit"
+        ]
+      },
+      {
+        "name": "Reporting",
+        "pages": [
+          "Reports & dashboards"
+        ]
+      },
+      {
+        "name": "Administration",
+        "pages": [
+          "Contracts and access",
+          "Users and roles",
+          "Business units",
+          "Change and approval",
+          "Thresholds",
+          "Formulas",
+          "Upload templates",
+          "Workflow library",
+          "Project Card configuration",
+          "Notifications",
+          "Evidence templates",
+          "Registry and terminology",
+          "Connector controls",
+          "Authority register",
+          "Records controls",
+          "Reconciliation"
+        ]
+      }
     ],
     "current": "Command Centre",
     "state": "Activated",
@@ -38,69 +116,247 @@
     "kinds": {
       "theme": "Theme",
       "okr": "OKR",
+      "kpi": "KPI",
+      "project": "Project card",
+      "dependency": "Dependency",
+      "benefit": "Benefit",
+      "risk": "Risk",
       "keyResult": "Key result"
     },
     "statuses": {
       "good": "On track",
-      "risk": "At risk"
+      "risk": "At risk",
+      "off": "Off track"
     },
-    "calm": "Nothing needs you now",
     "map": {
-      "overview": "Map overview",
-      "zoom": "100%",
-      "legend": {
-        "customer": "Customer",
-        "financial": "Financial",
-        "link": "Theme to OKR"
-      }
+      "label": "Cards on the strategy map",
+      "behind": "Connected to",
+      "close": "Close"
     },
     "cards": [
       {
-        "name": "Faster public services",
-        "owner": "Sara Al-Harbi",
-        "beside": "60% of the cycle",
-        "summary": "1 on track, 1 needs attention, 0 awaiting data",
-        "next": "Review 1 OKR needing attention"
+        "name": "People wait too long for an answer",
+        "figure": "17",
+        "unit": "days today, 30 in January",
+        "text": "A licence, an account, a new line. Whatever they ask for, people judge you by how long it takes.",
+        "links": [
+          {
+            "name": "Online form",
+            "note": "Live since March"
+          },
+          {
+            "name": "Send people a message",
+            "note": "An idea with 46 votes, approved"
+          }
+        ]
       },
       {
-        "name": "Approve permits in 10 days",
-        "owner": "Sara Al-Harbi",
-        "summary": "2 of 2 key results measured, 64% achieved"
+        "name": "Answer requests in 10 days, not 30",
+        "figure": "17",
+        "unit": "days, and the target is 10",
+        "text": "The number is coming down. The last part depends on one project that is late.",
+        "links": [
+          {
+            "name": "Status messages",
+            "note": "Done"
+          },
+          {
+            "name": "Identity check",
+            "note": "45 days late"
+          }
+        ]
       },
       {
-        "name": "Average days to approve a permit",
-        "beside": "Actual 17",
-        "expected": "Expected by May 31: 19",
-        "summary": "Weight 60%, Read May 31"
+        "name": "17 days to answer a request",
+        "figure": "17",
+        "unit": "days, 19 were planned by now",
+        "text": "A little ahead of the plan. The figure is read every month and keeps its source, so nobody argues about it in the meeting.",
+        "links": [
+          {
+            "name": "Figure for May",
+            "note": "Checked by Sara"
+          },
+          {
+            "name": "Next reading",
+            "note": "30 June"
+          }
+        ]
       },
       {
-        "name": "Permits decided on time (%)",
-        "beside": "Actual 79",
-        "expected": "Expected by May 31: 77",
-        "summary": "Weight 40%, Read May 31"
+        "name": "Identity check is 45 days late",
+        "figure": "45",
+        "unit": "days late",
+        "text": "Every report said “on track”. Put on one calendar, you can see it’s late and that two more projects are waiting behind it.",
+        "links": [
+          {
+            "name": "Fee payment",
+            "note": "Can’t start yet"
+          },
+          {
+            "name": "Visit booking",
+            "note": "Can’t start yet"
+          }
+        ]
       },
       {
-        "name": "Halve repeat visits to service centres",
-        "owner": "Omar Khalid",
-        "summary": "1 of 1 key results measured, 40% achieved",
-        "next": "Review the key results off course"
+        "name": "SAR 3 million was counted twice",
+        "figure": "3",
+        "unit": "million riyals, in two reports",
+        "text": "Three departments claimed 12 million. Some of it was the same saving, so 9 million is what Finance can confirm.",
+        "links": [
+          {
+            "name": "Fewer visits",
+            "note": "SAR 5 million confirmed"
+          },
+          {
+            "name": "Online payments",
+            "note": "SAR 2 million confirmed"
+          }
+        ]
       },
       {
-        "name": "Average visits for each request",
-        "beside": "Actual 1.6",
-        "expected": "Expected by May 31: 1.4",
-        "summary": "Weight 100%, Read May 31"
+        "name": "We are waiting for a system we don’t own",
+        "figure": "6",
+        "unit": "weeks without an answer",
+        "text": "It belongs to another organisation, and nobody had written that down. Now it has an owner here, a contact there and a date.",
+        "links": [
+          {
+            "name": "Omar Khalid",
+            "note": "Calls them every Sunday"
+          },
+          {
+            "name": "Agreed date",
+            "note": "14 June"
+          }
+        ]
       },
       {
-        "name": "Lower cost to serve",
-        "owner": "Lina Mansour",
-        "beside": "40% of the cycle",
-        "summary": "1 on track, 0 need attention, 0 awaiting data"
+        "name": "The app goes down when everyone needs it",
+        "figure": "4",
+        "unit": "nights with a problem this year",
+        "text": "Salary day, a launch, the last day to apply. Everyone comes at once, and that is when it breaks.",
+        "links": [
+          {
+            "name": "Release 2.0",
+            "note": "Kept away from salary day"
+          },
+          {
+            "name": "New payment page",
+            "note": "100 of 100 checks passed"
+          }
+        ]
       },
       {
-        "name": "Move payments online",
-        "owner": "Lina Mansour",
-        "summary": "1 of 1 key results measured, 70% achieved"
+        "name": "Keep the app open 99.9% of the month",
+        "figure": "99.8%",
+        "unit": "in March",
+        "text": "99.9% leaves about 43 minutes a month for everything that can go wrong. One night in March used more than that.",
+        "links": [
+          {
+            "name": "Nobody can sign in",
+            "note": "Fixed in 1 hour 17 minutes"
+          },
+          {
+            "name": "Release 2.0",
+            "note": "Has a planned way back"
+          }
+        ]
+      },
+      {
+        "name": "77 minutes down in one night",
+        "figure": "77",
+        "unit": "minutes, and 43 is the limit",
+        "text": "Nobody could sign in from 02:14 to 03:31. The cause, the fix and the person who did it are on one page.",
+        "links": [
+          {
+            "name": "Nobody can sign in",
+            "note": "Fixed by Lina at 03:31"
+          },
+          {
+            "name": "Add a check for settings",
+            "note": "In progress"
+          }
+        ]
+      },
+      {
+        "name": "A supplier changes things and tells nobody",
+        "figure": "9",
+        "unit": "minutes from the change to the alarm",
+        "text": "They changed one setting at 02:05. Now supplier changes go on the calendar first, and the night team can see them.",
+        "links": [
+          {
+            "name": "Supplier change, 02:05",
+            "note": "Linked to the incident"
+          },
+          {
+            "name": "Supplier contract",
+            "note": "Notice period added"
+          }
+        ]
+      },
+      {
+        "name": "The rules change, and proof is hard to find",
+        "figure": "11",
+        "unit": "departments were sent the same PDF",
+        "text": "A year later somebody asks what you did about it, and the answer is in the inbox of a person who has left.",
+        "links": [
+          {
+            "name": "New privacy rule",
+            "note": "Split into 8 pieces of work"
+          },
+          {
+            "name": "Two signatures: why",
+            "note": "Every version is kept"
+          }
+        ]
+      },
+      {
+        "name": "Close 20 audit findings by 30 June",
+        "figure": "15",
+        "unit": "of 20 are closed",
+        "text": "Each finding has an owner, a date and its proof attached. You can open it in front of the auditors.",
+        "links": [
+          {
+            "name": "Remove old access",
+            "note": "Closed by Sara, with proof"
+          },
+          {
+            "name": "Contract records",
+            "note": "Fahad, due Thursday"
+          }
+        ]
+      },
+      {
+        "name": "5 findings are past their date",
+        "figure": "5",
+        "unit": "findings are late",
+        "text": "Omar had nine of the 20. The work was handed out in messages, so nobody could see that he had too much.",
+        "links": [
+          {
+            "name": "Four of Omar’s tasks",
+            "note": "Moved to people with time"
+          },
+          {
+            "name": "Overdue list",
+            "note": "Opened every Sunday"
+          }
+        ]
+      },
+      {
+        "name": "New privacy rule: 30 days left",
+        "figure": "30",
+        "unit": "days left",
+        "text": "Building took two days, and the review has taken six. You can see whose desk it is on, while there is still time.",
+        "links": [
+          {
+            "name": "Ask for consent",
+            "note": "Done"
+          },
+          {
+            "name": "Delete my data",
+            "note": "Waiting for review"
+          }
+        ]
       }
     ],
     "months": [
@@ -121,15 +377,15 @@
     "target": "Target"
   },
   "goal": {
-    "title": "Approve permits in 10 days",
+    "title": "Answer requests in 10 days",
     "unit": "days today",
     "work": [
-      "Application form",
-      "Document check",
+      "Online form",
+      "Identity check",
       "Fee payment",
       "Status messages",
-      "Site visit booking",
-      "Reviewer screen"
+      "Visit booking",
+      "Approval screen"
     ]
   }
 }

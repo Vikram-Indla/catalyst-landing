@@ -1,55 +1,50 @@
 import type { MapCardContent, WindowContent } from "../../../src/base/product-window/content";
 
 const theme: MapCardContent = {
+  id: "theme",
   kind: "theme",
   kindName: "Theme",
-  column: 6,
-  perspective: "customer",
+  row: 1,
+  column: 0,
   isFollowed: true,
-  name: "Faster services",
-  state: "Activated",
-  owner: "Sara",
+  name: "People wait",
   status: "risk",
   statusName: "At risk",
-  beside: "60% of the cycle",
-  bar: [
-    { share: 0.5, tone: "good" },
-    { share: 0.5, tone: "off" },
-  ],
-  summary: "1 on track, 1 needs attention",
-  next: "Review 1 OKR",
-  isCalm: false,
+  figure: "17",
+  unit: "days today",
+  text: "It was 30",
+  links: [{ icon: "project", name: "Online form", note: "Done" }],
 };
 
 const okr: MapCardContent = {
   ...theme,
+  id: "okr",
   kind: "okr",
   kindName: "OKR",
-  column: 3,
-  under: 6,
-  name: "Approve permits",
+  row: 2,
+  under: "theme",
+  name: "Answer in 10 days",
   status: "good",
   statusName: "On track",
-  beside: undefined,
-  next: "Nothing needs you",
-  isCalm: true,
 };
 
-const keyResult: MapCardContent = {
-  ...okr,
-  kind: "keyResult",
-  kindName: "Key result",
-  column: 1,
-  under: 3,
-  perspective: "financial",
-  name: "Days to approve",
-  state: undefined,
-  owner: undefined,
-  expected: "Expected by May 31: 19",
+const project: MapCardContent = {
+  ...theme,
+  id: "project",
+  kind: "project",
+  kindName: "Project card",
+  row: 2,
+  column: 2,
+  under: "theme",
+  isFollowed: false,
+  name: "45 days late",
+  status: "off",
+  statusName: "Off track",
+  figure: "45",
 };
 
-/** One card of each kind, each under the one before it. */
-export const cards = { theme, okr, keyResult };
+/** A card with two under it. */
+export const cards = { theme, okr, project };
 
 /** A small product screen for the tests of its parts. */
 export const example: WindowContent = {
@@ -58,17 +53,26 @@ export const example: WindowContent = {
   create: "Create",
   person: "SA",
   hub: "STRATA",
-  areas: ["Strategy", "Reporting"],
-  menu: ["Command Centre", "Themes"],
+  areas: [
+    {
+      name: "Strategy",
+      pages: [
+        { name: "Command Centre", icon: "dashboard" },
+        { name: "Themes", icon: "shapes" },
+      ],
+    },
+    { name: "Reporting", pages: [{ name: "Reports", icon: "files" }] },
+  ],
   current: "Command Centre",
   state: "Activated",
   views: ["Strategy Map", "Executive"],
   cycle: "FY2027",
   filter: "Filter",
   map: {
-    cards: [theme, okr, keyResult],
-    overview: "Map overview",
-    zoom: "100%",
-    legend: { customer: "Customer", financial: "Financial", link: "Theme to OKR" },
+    label: "Cards",
+    behind: "Connected to",
+    close: "Close",
+    start: "okr",
+    cards: [theme, okr, project],
   },
 };
